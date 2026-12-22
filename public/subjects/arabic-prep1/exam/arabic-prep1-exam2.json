@@ -1,0 +1,533 @@
+{
+  "examId": "arabic-prep1-exam2",
+  "titleAr": "تقييم الوحدة الثانية (الجزء الأول): أَصْنَعُ مُسْتَقْبَلِي",
+  "titleEn": "Unit 2 Part 1 Official Exam",
+  "totalMarks": 20,
+  "suggestedMinutes": 35,
+  "source": "كتاب الطالب — الصف الأول الإعدادي (الوحدة الثانية ص ٥٠–٧٢)",
+  "sections": [
+    {
+      "sectionId": "sec-u2-reading",
+      "titleEn": "Section 1: Reading & Literary Appreciation",
+      "titleAr": "أولاً: القراءة والاستماع والتذوق الجمالي (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex2-q1",
+          "lessonId": "u2-l1",
+          "kcId": "kc-u2-gem-design",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 52,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «المتحف المصري الكبير»: إلام يرمز التصميم المثلث لواجهة المتحف؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أهرامات الجيزة العريقة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "نهر النيل بأسوان"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "قلعة قايتباي"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l1-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "يرمز التصميم المثلث إلى أهرامات الجيزة."
+            }
+          ],
+          "explanationAr": "المتحف المصري الكبير ص ٥٢."
+        },
+        {
+          "itemId": "ex2-q2",
+          "lessonId": "u2-l2a",
+          "kcId": "kc-u2-aqqad-success",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 56,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «أشياء صنعت مني كاتباً»: ما أركان النجاح الثلاثة التي حدّدها عباس محمود العقاد؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "التشجيع + الظروف المساعدة + الرغبة الكامنة والمثابرة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "السفر والغنى والراحة فقط"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الحظ وحده دون جهد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2a-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التشجيع، الظروف المساعدة، والرغبة الكامنة والمثابرة."
+            }
+          ],
+          "explanationAr": "نص العقاد ص ٥٦."
+        },
+        {
+          "itemId": "ex2-q3",
+          "lessonId": "u2-l2a",
+          "kcId": "kc-u2-khabari-inshai",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 59,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "«مَا أَجْدَرَ هَذَا أَنْ يَكُونَ كَاتِبًا بَعْدُ!». ما نوع هذا الأسلوب وما غرضه البلاغي؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أسلوب إنشائي (تعجب) لجذب الانتباه وإظهار الإعجاب"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أسلوب خبري للتقرير فقط"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أسلوب نهي للتحذير"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2a-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "أسلوب إنشائي (تعجب) يُظهر إعجاب الإمام محمد عبده بموهبة العقاد."
+            }
+          ],
+          "explanationAr": "التذوق الجمالي ص ٥٩."
+        },
+        {
+          "itemId": "ex2-q4",
+          "lessonId": "u2-l3a",
+          "kcId": "kc-u2-champions-values",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 70,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «بطولات مصرية»: مَن البطل المصري الذي حقق ذهبية أولمبياد باريس ٢٠٢٤م في الخماسي الحديث؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أحمد الجندي"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "علي فرج"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "محمد صلاح"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l3a-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "أحمد الجندي بطل الخماسي الحديث بذهبية باريس ٢٠٢٤م."
+            }
+          ],
+          "explanationAr": "نص بطولات مصرية ص ٧٠."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-u2-grammar",
+      "titleEn": "Section 2: Sound Verbs & Hamza on Waw",
+      "titleAr": "ثانياً: الفعل الصحيح والإملاء على الواو (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex2-q5",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-sahih-verbs",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 61,
+          "figureAsset": "art/exam2-sahih-map.svg",
+          "figureAlt": "خريطة أنواع الفعل الصحيح لتقييم الوحدة الثانية",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي خريطة الفعل الصحيح ثم حدّدي نوع الفعل «أَخَذَ» والفعل «مَدَّ» على الترتيب:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "مهموز — ومضعّف ثلاثي"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "سالم — ومهموز"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "مضعّف رباعي — وسالم"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«أَخَذَ» صحيح مهموز، و«مَدَّ» صحيح مضعّف ثلاثي."
+            }
+          ],
+          "explanationAr": "أنواع الفعل الصحيح ص ٦١."
+        },
+        {
+          "itemId": "ex2-q6",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-sahih-verbs",
+          "format": "tap_extract",
+          "difficulty": 0.3,
+          "sourcePage": 62,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اضغطي على الفعل الصحيح السالم من الجملة التالية:"
+            }
+          ],
+          "extractRuleLabelAr": "فعلاً صحيحاً سالماً (خالي من الهمزة والتضعيف)",
+          "passageTokens": [
+            "أَمَرَ",
+            "المُعَلِّمُ",
+            "طُلَّابَهُ",
+            "أَنْ",
+            "يَصْنَعُوا",
+            "مُسْتَقْبَلَهُمْ",
+            "وَيَمُدُّوا",
+            "يَدَ",
+            "العَوْنِ"
+          ],
+          "extractTargetIndices": [
+            4
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«يَصْنَعُوا» ← أصله «صَنَعَ» (صحيح سالم)."
+            }
+          ],
+          "explanationAr": "«أمر» مهموز و«يمدوا ← مدّ» مضعّف، أما «صنع» فسالم."
+        },
+        {
+          "itemId": "ex2-q7",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-hamza-waw",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 63,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ الإملائي في الجملة التالية:"
+            }
+          ],
+          "passageTokens": [
+            "المأمن",
+            "القوي",
+            "يحب",
+            "العمل",
+            "والمثابرة"
+          ],
+          "wrongTokenIndex": 0,
+          "acceptedCorrections": [
+            "المؤمن",
+            "المُؤْمِن"
+          ],
+          "supportCorrections": [
+            "المؤمن",
+            "المأمن",
+            "المئمن"
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «المُؤْمِن» — همزة ساكنة بعد ضم تُكتب على واو."
+            }
+          ],
+          "explanationAr": "قاعدة الهمزة المتوسطة الساكنة بعد ضم ص ٦٣."
+        },
+        {
+          "itemId": "ex2-q8",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-hamza-waw",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 63,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي الكلمة الناقصة بالهمزة الصحيحة على الواو:"
+            }
+          ],
+          "dictationSpeechAr": "يَسْعَى المُجْتَهِدُ بِتَفَاؤُلٍ وَثِقَةٍ. اكتبي كلمة تَفَاؤُل أو سُؤَال. هنا نريد كلمة سُؤَال.",
+          "dictationPromptHintAr": "أَجَابَتْ سِنْدْرِيلَا عَنْ كُلِّ سُـ(ـ؟ـ)ـالٍ — اكتبي كلمة «سُؤَال» بالهمزة الصحيحة:",
+          "acceptedAnswers": [
+            "سؤال",
+            "سُؤَال"
+          ],
+          "dictationWordBank": [
+            "سؤال",
+            "سأل",
+            "سئال",
+            "سءال"
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«سُؤَال» — همزة متوسطة مفتوحة بعد ضم فتُكتب على واو."
+            }
+          ],
+          "explanationAr": "الضمة أقوى من الفتحة فتُكتب الهمزة على واو."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-u2-writing",
+      "titleEn": "Section 3: Biography Writing",
+      "titleAr": "ثالثاً: التعبير الكتابي — السيرة الغيرية (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "ex2-q9",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-biography",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 66,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي سيرة غيرية موجزة (بضمير الغائب) عن شخصية مصرية مُلهمة درستِها (مثل الرافعي أو علي فرج أو أحمد الجندي):"
+            }
+          ],
+          "writingChecklistAr": [
+            "استخدام ضمير الغائب (هو / وُلدَ / حقّقَ)",
+            "التعريف بالشخصية ومجالها",
+            "ذكر تحدٍ أو إنجاز بارز",
+            "خاتمة توضح ما نتعلمه منه"
+          ],
+          "minWords": 12,
+          "promptHintAr": "هو بطل مصري عظيم نجح بالمثابرة وتنظيم الوقت وحقق إنجازات لمصر",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "اسم الشخصية وضمير الغائب",
+                "any": [
+                  "هو",
+                  "ولد",
+                  "رافعي",
+                  "صلاح",
+                  "فرج",
+                  "جندي",
+                  "عقاد",
+                  "زويل",
+                  "منسي"
+                ]
+              },
+              {
+                "labelAr": "الإنجاز أو التحدي",
+                "any": [
+                  "انجاز",
+                  "بطل",
+                  "بطول",
+                  "ذهبي",
+                  "عالم",
+                  "كتاب",
+                  "صمم",
+                  "هندس",
+                  "وقت",
+                  "اولمبياد"
+                ]
+              },
+              {
+                "labelAr": "القيمة أو الخاتمة",
+                "any": [
+                  "نتعلم",
+                  "قدو",
+                  "مثابر",
+                  "تنظيم",
+                  "مصر",
+                  "وطن",
+                  "نجاح",
+                  "ختام"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "علي فرج بطل مصري عالمي في الإسكواش، تخرّج في كلية الهندسة وتُوّج ببطولة العالم ٢٠٢٤م بفضل تنظيم الوقت وترتيب الأولويات، وهو قدوة لنا في المثابرة."
+          },
+          "interventionCardIds": [
+            "u2-l2b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة غيرية مكتملة بضمير الغائب (مقدمة + موضوع + خاتمة)."
+            }
+          ],
+          "explanationAr": "تقييم السيرة الغيرية في الوحدة الثانية."
+        }
+      ]
+    }
+  ]
+}

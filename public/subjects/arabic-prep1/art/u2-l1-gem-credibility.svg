@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="مهارة الاستماع والمصداقية">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="100%" stop-color="#F1F5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
+  <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">مهارة الاستماع والمصداقية</text>
+  <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ٢ · استيعاب المسموع</text>
+  
+  
+  <rect x="246" y="68" width="100" height="68" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+  <circle cx="332" cy="82" r="10" fill="#4F46E5"/>
+  <text x="332" y="86" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">١</text>
+  <text x="292" y="99" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">الإنصات الجيد</text>
+  <text x="296" y="121" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">تحديد الفكرة العامة</text>
+
+  <rect x="130" y="68" width="100" height="68" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <circle cx="216" cy="82" r="10" fill="#0D9488"/>
+  <text x="216" y="86" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">٢</text>
+  <text x="176" y="99" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">المصداقية</text>
+  <text x="180" y="121" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">التحقق من المعلومات</text>
+
+  <rect x="14" y="68" width="100" height="68" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <circle cx="100" cy="82" r="10" fill="#059669"/>
+  <text x="100" y="86" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">٣</text>
+  <text x="60" y="99" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0F172A">نقل المعرفة</text>
+  <text x="64" y="121" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#475569">بأمانة ودقة ووضوح</text>
+  <!-- RTL Arrows (pointing left) -->
+  <path d="M244 102 L233 102 M237 98 L232 102 L237 106" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+  <path d="M128 102 L117 102 M121 98 L116 102 L121 106" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Example Bar -->
+  <rect x="12" y="144" width="336" height="30" rx="10" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="180" y="163" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="800" fill="#312E81">المصداقية في نقل المعلومات تحمي تاريخنا وتبني ثقة العالم فينا</text>
+
+  <!-- Trap Bar -->
+  <rect x="12" y="182" width="336" height="28" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="180" y="200" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#9F1239">انتبهي: لا ننقل أي معلومة تاريخية قبل التأكد من مصدرها الموثوق!</text>
+  
+</svg>

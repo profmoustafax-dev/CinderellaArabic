@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "termKcId": "term-lazim",
+      "termEn": "الفعل اللازم",
+      "arGloss": "فعل يكتفي بفاعله ولا يحتاج مفعولاً به",
+      "simpleExplainAr": "الفعل اللازم يا سندريلا بيكتفي بالفاعل بتاعه والمعنى بيكمل من غير مفعول به، زي: نشأَ البطلُ في الشرقية.",
+      "phoneticHintAr": "اللَّازِم",
+      "audioSrc": "",
+      "confusables": ["الفعل المتعدي"],
+      "unitId": "unit-01",
+      "lessonId": "u1-l2b"
+    },
+    {
+      "termKcId": "term-mutaadi",
+      "termEn": "الفعل المتعدي",
+      "arGloss": "فعل لا يكتفي بفاعله ويحتاج مفعولاً به",
+      "simpleExplainAr": "الفعل المتعدي بيعدّي الفاعل ويدوّر على مفعول به عشان المعنى يكمل، ودايماً يقبل ضمير الهاء زي: جمعَه، خدمَه.",
+      "phoneticHintAr": "المُتَعَدِّي",
+      "audioSrc": "",
+      "confusables": ["الفعل اللازم"],
+      "unitId": "unit-01",
+      "lessonId": "u1-l2b"
+    },
+    {
+      "termKcId": "term-mujarrad",
+      "termEn": "الفعل المجرد",
+      "arGloss": "فعل كل حروفه أصلية في الماضي المفرد المذكر",
+      "simpleExplainAr": "الفعل المجرد يعني في صورته الماضية مع «هو» مافيهوش ولا حرف زيادة، يا إما ٣ حروف زي (جمع) أو ٤ حروف زي (زلزل).",
+      "phoneticHintAr": "المُجَرَّد",
+      "audioSrc": "",
+      "confusables": ["الفعل المزيد"],
+      "unitId": "unit-01",
+      "lessonId": "u1-l3b"
+    },
+    {
+      "termKcId": "term-mazid",
+      "termEn": "الفعل المزيد",
+      "arGloss": "فعل زيد على حروفه الأصلية حرف أو اثنان أو ثلاثة",
+      "simpleExplainAr": "الفعل المزيد بنلاقي عليه حرف أو اتنين أو تلاتة زيادة فوق أصله في الماضي مع «هو»، زي (أكرم) مزيد بالهمزة، و(استخرج) مزيد بالألف والسين والتاء.",
+      "phoneticHintAr": "المَزِيد",
+      "audioSrc": "",
+      "confusables": ["الفعل المجرد"],
+      "unitId": "unit-01",
+      "lessonId": "u1-l3b"
+    },
+    {
+      "termKcId": "term-tashbih",
+      "termEn": "التشبيه",
+      "arGloss": "عقد مقارنة بين شيئين اشتركا في صفة",
+      "simpleExplainAr": "التشبيه ليه ٤ أركان: المشبّه والمشبّه به (دول الأساس)، وأداة التشبيه (زي الكاف أو مثل)، ووجه الشبه (الصفة المشتركة).",
+      "phoneticHintAr": "التَّشْبِيه",
+      "audioSrc": "",
+      "confusables": [],
+      "unitId": "unit-01",
+      "lessonId": "u1-l4"
+    },
+    {
+      "termKcId": "term-sahih",
+      "termEn": "الفعل الصحيح",
+      "arGloss": "فعل خلت حروفه الأصلية من حروف العلة (ا، و، ي)",
+      "simpleExplainAr": "الفعل الصحيح بعد ما نرجّعه للماضي مع «هو» مابيكونش فيه ألف ولا واو ولا ياء، وأنواعه ٣: سالم، مهموز، مضعّف.",
+      "phoneticHintAr": "الصَّحِيح",
+      "audioSrc": "",
+      "confusables": ["الفعل المعتل"],
+      "unitId": "unit-02",
+      "lessonId": "u2-l2b"
+    },
+    {
+      "termKcId": "term-khabari",
+      "termEn": "الأسلوب الخبري",
+      "arGloss": "كلام يحتمل الصدق أو الكذب لغرض التقرير والتوكيد",
+      "simpleExplainAr": "الأسلوب الخبري بيديكي معلومة أو خبر، وغرضه في مواطن الجمال التقرير والتوكيد.",
+      "phoneticHintAr": "الخَبَرِيّ",
+      "audioSrc": "",
+      "confusables": ["الأسلوب الإنشائي"],
+      "unitId": "unit-02",
+      "lessonId": "u2-l2a"
+    },
+    {
+      "termKcId": "term-inshai",
+      "termEn": "الأسلوب الإنشائي",
+      "arGloss": "أسلوب مثل الأمر والنهي والاستفهام والنداء والتعجب",
+      "simpleExplainAr": "الأسلوب الإنشائي مش خبر؛ ده أمر أو نهي أو استفهام أو نداء أو تعجب، وغرضه جذب الانتباه وإثارة الذهن.",
+      "phoneticHintAr": "الإِنْشَائِيّ",
+      "audioSrc": "",
+      "confusables": ["الأسلوب الخبري"],
+      "unitId": "unit-02",
+      "lessonId": "u2-l2a"
+    }
+  ]
+}

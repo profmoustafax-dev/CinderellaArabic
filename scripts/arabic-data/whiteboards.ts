@@ -1,0 +1,722 @@
+import fs from 'fs';
+import path from 'path';
+
+/**
+ * Generates 38 color-coded Annotated RTL Visual Whiteboards (viewBox="0 0 360 220")
+ * for 100% of Prep 1 Arabic Batch 1 lesson cards (36) + 2 visual official exam diagrams.
+ *
+ * Ergonomic invariants:
+ * - Portrait mobile 358px friendly (viewBox 0 0 360 220)
+ * - Top-right corner (x >= 272, y <= 38) kept strictly clear for the `Zoom` pill (`top-2 right-2`)
+ * - Semantic color system: Indigo (#4F46E5), Emerald (#059669), Amber (#D97706), Coral (#E11D48)
+ * - Zero overlapping Arabic text (fixed geometric bands & concise labels)
+ */
+
+const FONT = "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif";
+
+function esc(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function wrapSvg(titleAr: string, badgeAr: string, bodySvg: string): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="${esc(titleAr)}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="100%" stop-color="#F1F5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
+  <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(titleAr)}</text>
+  <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#4338CA">${esc(badgeAr)}</text>
+  ${bodySvg}
+</svg>`;
+}
+
+/** Layout 1: Two-Column Contrast (e.g. اللازم vs المتعدي، الخبري vs الإنشائي، الذاتية vs الغيرية) */
+function twoColSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  rightTitle: string;
+  rightSub: string;
+  rightLines: [string, string, string];
+  leftTitle: string;
+  leftSub: string;
+  leftLines: [string, string, string];
+  footerTip: string;
+}): string {
+  const body = `
+  <!-- Right Column (Emerald) -->
+  <rect x="184" y="66" width="164" height="114" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="184" y="66" width="164" height="26" rx="12" fill="#059669"/>
+  <text x="266" y="83" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(cfg.rightTitle)}</text>
+  <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#065F46">${esc(cfg.rightSub)}</text>
+  <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[0])}</text>
+  <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[1])}</text>
+  <text x="266" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#047857">${esc(cfg.rightLines[2])}</text>
+
+  <!-- Left Column (Indigo/Rose) -->
+  <rect x="12" y="66" width="164" height="114" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <rect x="12" y="66" width="164" height="26" rx="12" fill="#E11D48"/>
+  <text x="94" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(cfg.leftTitle)}</text>
+  <text x="94" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#9F1239">${esc(cfg.leftSub)}</text>
+  <text x="94" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[0])}</text>
+  <text x="94" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[1])}</text>
+  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#BE123C">${esc(cfg.leftLines[2])}</text>
+
+  <!-- Footer Golden Tip -->
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+/** Layout 2: Three Pillar Cards (RTL: Card 1 Right, Card 2 Middle, Card 3 Left) */
+function threePillarsSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  pillars: Array<{ head: string; line1: string; line2: string; color: string; bg: string; border: string }>;
+  footerTip: string;
+}): string {
+  const xs = [242, 127, 12]; // Right -> Middle -> Left (RTL order!)
+  const cards = cfg.pillars
+    .slice(0, 3)
+    .map((p, i) => {
+      const x = xs[i];
+      const cx = x + 53;
+      return `
+  <rect x="${x}" y="66" width="106" height="112" rx="12" fill="${p.bg}" stroke="${p.border}" stroke-width="1.5"/>
+  <rect x="${x}" y="66" width="106" height="26" rx="12" fill="${p.color}"/>
+  <text x="${cx}" y="83" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11" font-weight="800" fill="#FFFFFF">${esc(p.head)}</text>
+  <text x="${cx}" y="114" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(p.line1)}</text>
+  <line x1="${x + 14}" y1="126" x2="${x + 92}" y2="126" stroke="${p.border}" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="${cx}" y="148" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10" font-weight="700" fill="#334155">${esc(p.line2)}</text>
+  <circle cx="${cx}" cy="166" r="8" fill="${p.color}" opacity="0.18"/>
+  <text x="${cx}" y="170" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="800" fill="${p.color}">${i + 1}</text>`;
+    })
+    .join('\n');
+
+  const body = `
+  ${cards}
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+/** Layout 3: 3-Step RTL Pipeline (Step 1 Right -> Step 2 Mid -> Step 3 Left) + Example Bar */
+function pipelineSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  steps: [
+    { num: string; head: string; sub: string },
+    { num: string; head: string; sub: string },
+    { num: string; head: string; sub: string },
+  ];
+  exampleAr: string;
+  trapAr: string;
+}): string {
+  const xs = [246, 130, 14];
+  const colors = ['#4F46E5', '#0D9488', '#059669'];
+  const boxes = cfg.steps
+    .map((s, i) => {
+      const x = xs[i];
+      const cx = x + 50;
+      return `
+  <rect x="${x}" y="68" width="100" height="68" rx="12" fill="#FFFFFF" stroke="${colors[i]}" stroke-width="1.8"/>
+  <circle cx="${x + 86}" cy="82" r="10" fill="${colors[i]}"/>
+  <text x="${x + 86}" y="86" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="800" fill="#FFFFFF">${esc(s.num)}</text>
+  <text x="${cx - 4}" y="99" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(s.head)}</text>
+  <text x="${cx}" y="121" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#475569">${esc(s.sub)}</text>`;
+    })
+    .join('\n');
+
+  const body = `
+  ${boxes}
+  <!-- RTL Arrows (pointing left) -->
+  <path d="M244 102 L233 102 M237 98 L232 102 L237 106" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"/>
+  <path d="M128 102 L117 102 M121 98 L116 102 L121 106" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Example Bar -->
+  <rect x="12" y="144" width="336" height="30" rx="10" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="180" y="163" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11" font-weight="800" fill="#312E81">${esc(cfg.exampleAr)}</text>
+
+  <!-- Trap Bar -->
+  <rect x="12" y="182" width="336" height="28" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="180" y="200" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#9F1239">${esc(cfg.trapAr)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+/** Layout 4: Poetry / Sentence Annotation Card (Highlighted Phrase + 4 Pillars/Tags) */
+function annotatedQuoteSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  quoteLine1: string;
+  quoteLine2?: string;
+  tags: Array<{ label: string; value: string; color: string; bg: string }>;
+  footerTip: string;
+}): string {
+  const cols = cfg.tags.slice(0, 4);
+  const w = 164;
+  const positions = [
+    { x: 184, y: 118 },
+    { x: 12, y: 118 },
+    { x: 184, y: 152 },
+    { x: 12, y: 152 },
+  ];
+  const tagSvg = cols
+    .map((t, i) => {
+      const p = positions[i];
+      return `
+  <rect x="${p.x}" y="${p.y}" width="${w}" height="28" rx="9" fill="${t.bg}" stroke="${t.color}" stroke-width="1.2"/>
+  <text x="${p.x + w / 2}" y="${p.y + 18}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.2" font-weight="800" fill="${t.color}">${esc(t.label)}: <tspan fill="#0F172A" font-weight="700">${esc(t.value)}</tspan></text>`;
+    })
+    .join('\n');
+
+  const body = `
+  <rect x="12" y="64" width="336" height="46" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.6"/>
+  <text x="180" y="${cfg.quoteLine2 ? 84 : 92}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="12" font-weight="800" fill="#1E1B4B">${esc(cfg.quoteLine1)}</text>
+  ${cfg.quoteLine2 ? `<text x="180" y="102" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11.5" font-weight="700" fill="#4338CA">${esc(cfg.quoteLine2)}</text>` : ''}
+  ${tagSvg}
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+/** Layout 5: 4-Node Hub/Timeline Grid (RTL 2x2) */
+function fourGridSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  cells: Array<{ head: string; detail: string; color: string; bg: string }>;
+  footerTip: string;
+}): string {
+  const pos = [
+    { x: 184, y: 66 },
+    { x: 12, y: 66 },
+    { x: 184, y: 124 },
+    { x: 12, y: 124 },
+  ];
+  const items = cfg.cells
+    .slice(0, 4)
+    .map((c, i) => {
+      const p = pos[i];
+      return `
+  <rect x="${p.x}" y="${p.y}" width="164" height="50" rx="11" fill="${c.bg}" stroke="${c.color}" stroke-width="1.4"/>
+  <text x="${p.x + 82}" y="${p.y + 20}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="10.5" font-weight="800" fill="${c.color}">${esc(c.head)}</text>
+  <text x="${p.x + 82}" y="${p.y + 39}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.2" font-weight="700" fill="#0F172A">${esc(c.detail)}</text>`;
+    })
+    .join('\n');
+
+  const body = `
+  ${items}
+  <rect x="12" y="184" width="336" height="26" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#312E81">${esc(cfg.footerTip)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+/** Layout 6: Visual Exam Numbered Whiteboard (for official Exam diagram/figure questions) */
+function examMapSvg(cfg: {
+  titleAr: string;
+  badgeAr: string;
+  centerLabel: string;
+  nodes: Array<{ num: string; label: string; sub: string; color: string }>;
+  footerTip: string;
+}): string {
+  const pos = [
+    { x: 242, y: 112 },
+    { x: 127, y: 112 },
+    { x: 12, y: 112 },
+  ];
+  const nodeSvg = cfg.nodes
+    .slice(0, 3)
+    .map((n, i) => {
+      const p = pos[i];
+      const cx = p.x + 53;
+      return `
+  <line x1="180" y1="96" x2="${cx}" y2="112" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <rect x="${p.x}" y="${p.y}" width="106" height="64" rx="12" fill="#FFFFFF" stroke="${n.color}" stroke-width="1.8"/>
+  <circle cx="${cx}" cy="${p.y + 16}" r="10" fill="${n.color}"/>
+  <text x="${cx}" y="${p.y + 20}" text-anchor="middle" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(n.num)}</text>
+  <text x="${cx}" y="${p.y + 41}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(n.label)}</text>
+  <text x="${cx}" y="${p.y + 56}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#475569">${esc(n.sub)}</text>`;
+    })
+    .join('\n');
+
+  const body = `
+  <rect x="86" y="64" width="188" height="32" rx="12" fill="#4F46E5"/>
+  <text x="180" y="84" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="12" font-weight="800" fill="#FFFFFF">${esc(cfg.centerLabel)}</text>
+  ${nodeSvg}
+  <rect x="12" y="184" width="336" height="26" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
+  `;
+  return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
+}
+
+export function generateAllWhiteboards(outDir: string): string[] {
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const svgs: Record<string, string> = {
+    // ================= UNIT 1 =================
+    // u1-l1: مصر مهد العلم (3 cards)
+    'u1-l1-zewail-profile.svg': fourGridSvg({
+      titleAr: 'د. أحمد زويل — بطاقة العالِم',
+      badgeAr: 'وحدة ١ · نص استماع',
+      cells: [
+        { head: 'الميلاد والنشأة', detail: 'محافظة البحيرة ١٩٤٦م', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'جائزة نوبل', detail: 'الكيمياء عام ١٩٩٩م', color: '#059669', bg: '#ECFDF5' },
+        { head: 'أشهر مؤلفاته', detail: 'عصر العلم · الزمن · الحضارات', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'رسالته للشباب', detail: 'إلهام الأجيال للسباق مع الزمن', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'توفي د. زويل عام ٢٠١٦م وظل فخراً لمصر والعالم',
+    }),
+    'u1-l1-nobel-isis.svg': annotatedQuoteSvg({
+      titleAr: 'ميدالية نوبل وقصة إيزيس',
+      badgeAr: 'وحدة ١ · د. أحمد زويل',
+      quoteLine1: '«تَظْهَرُ عَلَى المِيدَالِيَةِ إِيزِيسُ تَرْفَعُ الحِجَابَ عَنْ وَجْهِ الطَّبِيعَةِ»',
+      tags: [
+        { label: 'إيزيس', value: 'رمز الحكمة والعلوم', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'رفع الحجاب', value: 'العلم يكشف الأسرار', color: '#059669', bg: '#ECFDF5' },
+        { label: 'المناسبة', value: 'تسلّم جائزة نوبل', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'الأثر', value: 'فخر زويل بحضارة مصر', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'العلاقة في الامتحان: العلم يكشف أسرار الطبيعة الخفية',
+    }),
+    'u1-l1-egypt-science.svg': threePillarsSvg({
+      titleAr: 'ريادة مصر العلمية عبر التاريخ',
+      badgeAr: 'وحدة ١ · مصر مهد العلم',
+      pillars: [
+        { head: 'بزوغ الحضارة', line1: 'منذ ٦٠٠٠ سنة', line2: 'بداية تاريخ العلم', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'التقاويم الفلكية', line1: 'دقة علمية مذهلة', line2: 'سبقت العالم القديم', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'مكانة العلماء', line1: 'تقدير واحترام كبير', line2: 'دفع للتقدم والسباق', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'الفكرة العامة: مصر كانت ولا تزال مهداً للعلم والعلماء',
+    }),
+
+    // u1-l2a: البطل أحمد منسي (4 cards)
+    'u1-l2a-mansi-birth.svg': fourGridSvg({
+      titleAr: 'البطل أحمد منسي — النشأة والتربية',
+      badgeAr: 'وحدة ١ · قراءة ص ١٥',
+      cells: [
+        { head: 'تاريخ الميلاد', detail: '٤ أكتوبر ١٩٧٨م', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'محل الميلاد', detail: 'بني قريش · منيا القمح · الشرقية', color: '#059669', bg: '#ECFDF5' },
+        { head: 'دور الأسرة', detail: 'غرست القيم الدينية وحب الوطن', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'المبدأ الذهبي', detail: 'إنساناً قبل أن يكون جندياً', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'الانتماء ليس كلمات تُقال بل مواقف وتضحيات حقيقية',
+    }),
+    'u1-l2a-mansi-traits.svg': threePillarsSvg({
+      titleAr: 'التسلّح بالعلم وصفات القائد',
+      badgeAr: 'وحدة ١ · أحمد منسي',
+      pillars: [
+        { head: 'العلم العسكري', line1: 'الكلية الحربية', line2: 'صاعقة + ماجستير', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'إنسانية القائد', line1: 'تواضع وإخوة', line2: 'لا يأكل قبل جنوده', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'البر والعطاء', line1: 'بارّ بوالديه', line2: 'خير عون للمحتاج', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'القائد الناجح يجمع بين الشجاعة والعلم لخدمة وطنه',
+    }),
+    'u1-l2a-mansi-battles.svg': twoColSvg({
+      titleAr: 'بطولات منسي في سيناء',
+      badgeAr: 'وحدة ١ · مواقف البطولة',
+      rightTitle: 'تطهير الشيخ زويد',
+      rightSub: 'عملية عسكرية ناجحة',
+      rightLines: ['القضاء على قيادات إرهابية', 'ضبط أسلحة ومتفجرات', 'حماية أمن سيناء'],
+      leftTitle: 'كمين البرث برفح',
+      leftSub: '٧ يوليو ٢٠١٧م (٤ ساعات)',
+      leftLines: ['هجوم إرهابي غادر', 'صعد سطح المبنى ليشغلهم', 'منح جنوده فرصة للإنقاذ'],
+      footerTip: 'استشهد بطلاً وهو يحمي جنوده ووطنه بشجاعة نادرة',
+    }),
+    'u1-l2a-mansi-vocab.svg': fourGridSvg({
+      titleAr: 'مفاتيح مفردات «أسطورة مصرية»',
+      badgeAr: 'وحدة ١ · لغويات الامتحان',
+      cells: [
+        { head: 'تجلّت / اتّسمت', detail: 'تجلّت: ظهرت · اتسمت: اتصفت', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'خاض / يتسلّح', detail: 'خاض: دخل وشارك (ض: انسحب)', color: '#059669', bg: '#ECFDF5' },
+        { head: 'يمنح / غادر', detail: 'يمنح: يعطي · غادر: مفاجئ', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'الجموع والمفرد', detail: 'بؤر (بؤرة) · مرمى (مرامي)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'أهم سؤال في التقييم: «أسفرت عن» معناها «أدّت إلى»',
+    }),
+
+    // u1-l2b: اللازم والمتعدي + الهمزة على الألف + السيرة الذاتية (4 cards)
+    'u1-l2b-lazim-mutaadi.svg': twoColSvg({
+      titleAr: 'الفعل اللازم والفعل المتعدي',
+      badgeAr: 'وحدة ١ · نحو ص ٢١',
+      rightTitle: 'الفعل اللازم',
+      rightSub: 'يكتفي بفاعله فقط',
+      rightLines: ['لا يحتاج مفعولاً به', 'نَشَأَ البطلُ في الشرقية', 'زَادَت المشروعاتُ في مصر'],
+      leftTitle: 'الفعل المتعدي',
+      leftSub: 'يحتاج مفعولاً به',
+      leftLines: ['يتعدّى الفاعل لمفعول به', 'جَمَعَ الفلاحُ المحصولَ', 'خَدَمَ العالِمُ بلادَهُ'],
+      footerTip: 'حيلة نورا: جرّبي الهاء (جمعَه ✓ متعدٍ) — (نشأَه ✗ لازم)',
+    }),
+    'u1-l2b-test-trick.svg': pipelineSvg({
+      titleAr: 'اختبار ٣ خطوات: لازم ولا متعدٍ؟',
+      badgeAr: 'وحدة ١ · مهارة الإعراب',
+      steps: [
+        { num: '١', head: 'حدّدي الفعل', sub: 'اسألي: مَن فَعَل؟' },
+        { num: '٢', head: 'اسألي «ماذا؟»', sub: 'هل فيه إجابة؟' },
+        { num: '٣', head: 'اختبار «الهاء»', sub: 'قَبِل «ـه» = متعدٍ' },
+      ],
+      exampleAr: 'مثال: «ضَبَطَ كمياتٍ» ← ماذا ضبط؟ كميات (مفعول به) ← متعدٍ ✓',
+      trapAr: 'خدي بالك: الجار والمجرور (في/على/عن) مش مفعول به!',
+    }),
+    'u1-l2b-hamza-alif.svg': threePillarsSvg({
+      titleAr: 'كتابة الهمزة على الألف (أ / إ)',
+      badgeAr: 'وحدة ١ · إملاء ص ٢٣',
+      pillars: [
+        { head: 'أول الكلمة', line1: 'أَ / أُ فوق الألف', line2: 'إِ تحت الألف', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'وسط الكلمة', line1: 'سَأل · يَسْأل', line2: 'رَأس · مَأمَن', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'آخر الكلمة', line1: 'بعد حرف مفتوح', line2: 'نشَأ · قرَأ · مبدَأ', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'القاعدة الذهبية: الفتحة تكتب الهمزة على ألف، والكسرة أول الكلمة تحت الألف',
+    }),
+    'u1-l2b-autobio.svg': fourGridSvg({
+      titleAr: 'عناصر كتابة السيرة الذاتية',
+      badgeAr: 'وحدة ١ · تعبير كتابي ص ٢٥',
+      cells: [
+        { head: 'ضمير المتكلم', detail: 'أنا · وُلدتُ · نشأتُ · حققتُ', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'العنوان والمقدمة', detail: 'عنوان جذاب وتعريف سريع بنفسك', color: '#059669', bg: '#ECFDF5' },
+        { head: 'الموضوع', detail: 'الميلاد · التعليم · التحديات · الإنجازات', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'الخاتمة والطول', detail: 'رسالة وحكمة · من ١٣٠ إلى ١٧٠ كلمة', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'نماذج الكتاب: باقي زكي يوسف (أكتوبر ٧٣) ولطفية النادي (أول طيارة)',
+    }),
+
+    // u1-l3a: رسالة إلى المرأة المصرية (3 cards)
+    'u1-l3a-woman-nile.svg': threePillarsSvg({
+      titleAr: 'طابع وادي النيل في المرأة المصرية',
+      badgeAr: 'وحدة ١ · قراءة ص ٢٩',
+      pillars: [
+        { head: 'من النيل', line1: 'الوفاء والكرم', line2: 'عطاء بلا مقابل', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'من الأرض', line1: 'الخصب والإنتاج', line2: 'عمل وبناء مستمر', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'من الصحراء', line1: 'الصبر والشموخ', line2: 'عزة وإباء وقوة', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'الكاتبة: نعمات أحمد فؤاد (ولدت بمغاغة ١٩٢٤م — كتاب «إلى ابنتي»)',
+    }),
+    'u1-l3a-woman-strength.svg': annotatedQuoteSvg({
+      titleAr: 'قوة الشخصية ومعالم الكفاح',
+      badgeAr: 'وحدة ١ · تحليل النص',
+      quoteLine1: '«لَمْ تَخْدَعْهَا الأَضْوَاءُ، فَظَلَّتْ سَلِيمَةً نَقِيَّةً كَالمَعْدِنِ الكَرِيمِ»',
+      tags: [
+        { label: 'علاقة الجملة', value: 'نتيجة لما قبلها', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'لوّحت الشمس', value: 'سمرة آسرة بالطيبة', color: '#059669', bg: '#ECFDF5' },
+        { label: 'عرقت الأرض', value: 'يدان بمعالم الكفاح', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'ضوى الجفاف', value: 'شموخ إلهام للفن', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'أعطت أضعاف ما أخذت فكانت أقوى من الفقر والزمن',
+    }),
+    'u1-l3a-woman-vocab.svg': fourGridSvg({
+      titleAr: 'مفردات «رسالة إلى المرأة المصرية»',
+      badgeAr: 'وحدة ١ · لغويات مهمة',
+      cells: [
+        { head: 'آسر / النفيس', detail: 'آسر: جذاب · النفيس: الثمين (ض: الرخيص)', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'لوّحت / ضوى', detail: 'لوّحت: غيّرت · ضوى: أنحف وأضعف', color: '#059669', bg: '#ECFDF5' },
+        { head: 'أُسدي / الشروق', detail: 'أُسدي: أقدّم · الشروق (ض: الغروب)', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'الجموع والمفرد', detail: 'كرائم (كريمة) · فطرة (فِطَر) · سنابل (سنبلة)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'ركّزي على التضاد في الفقرة: «تأخذ ≠ تعطي» و«أعطت ≠ أخذت»',
+    }),
+
+    // u1-l3b: المجرد والمزيد (4 cards)
+    'u1-l3b-root-key.svg': pipelineSvg({
+      titleAr: 'المفتاح الذهبي للمجرد والمزيد',
+      badgeAr: 'وحدة ١ · نحو ص ٣٣',
+      steps: [
+        { num: '١', head: 'الماضي مع «هو»', sub: 'يخدمون ← خدم' },
+        { num: '٢', head: 'احذفي الزوائد', sub: 'أنيت · ت · الضمائر' },
+        { num: '٣', head: 'عدّي الحروف', sub: 'أصلية ولا زائدة؟' },
+      ],
+      exampleAr: 'مثال: «خَدَمَتْ» ← مع «هو»: خَدَمَ (٣ حروف أصلية) ← مجرد ثلاثي ✓',
+      trapAr: 'فخ الامتحان: حروف «أنيت» وتاء التأنيث والضمائر مش من أحرف الزيادة!',
+    }),
+    'u1-l3b-mujarrad.svg': twoColSvg({
+      titleAr: 'أنواع الفعل المجرد',
+      badgeAr: 'وحدة ١ · كل حروفه أصلية',
+      rightTitle: 'مجرد ثلاثي (٣ حروف)',
+      rightSub: 'الأكثر شيوعاً في اللغة',
+      rightLines: ['جَمَعَ · خَدَمَ · شَرَحَ', 'حَصَلَ · عَمِلَ · نَالَ', 'لا يُحذف منه حرف'],
+      leftTitle: 'مجرد رباعي (٤ حروف)',
+      leftSub: '٤ حروف أصلية ثابتة',
+      leftLines: ['زَلْزَلَ · دَحْرَجَ', 'طَمْأَنَ · زَخْرَفَ', 'حذف أي حرف يفسد المعنى'],
+      footerTip: 'أشهر أمثلة التقييم: شَرَحَ، حَصَلَ، عَمِلَ (مجرد ثلاثي)',
+    }),
+    'u1-l3b-mazid.svg': threePillarsSvg({
+      titleAr: 'الفعل المزيد الثلاثي وأحرف الزيادة',
+      badgeAr: 'وحدة ١ · ١ أو ٢ أو ٣ حروف',
+      pillars: [
+        { head: 'مزيد بحرف', line1: 'أدرك (أ) · علّم (ـّ)', line2: 'شارك (ا)', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'مزيد بحرفين', line1: 'انطلق (ا،ن) · انتقل (ا،ت)', line2: 'تقدّم (ت،ـّ) · تسامى', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'مزيد بـ ٣ حروف', line1: 'استخرج · استطاع', line2: 'الزيادة: (أ، س، ت)', color: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF' },
+      ],
+      footerTip: 'المزيد الرباعي: بحرف (تزلزل) أو بحرفين (اطمأنّ)',
+    }),
+    'u1-l3b-lutfiya-hamza.svg': twoColSvg({
+      titleAr: 'تطبيقات: لطفية النادي + الهمزة',
+      badgeAr: 'وحدة ١ · تقييمات ص ٢٠–٢٣',
+      rightTitle: 'سيرة لطفية النادي',
+      rightSub: 'أول طيارة مصرية ١٩٣٣م',
+      rightLines: ['ولدت بالقاهرة ١٩٠٧م', 'تدربت ٦٧ يوماً فقط', 'قادت طائرة بين القاهرة وإسكندرية'],
+      leftTitle: 'تدريب الهمزة على الألف',
+      leftSub: 'سبب الرسم بدقة',
+      leftLines: ['أقام / أدرك: أول الكلمة مفتوحة', 'إن / إنجازات: أول الكلمة مكسورة', 'مسألة: مفتوحة بعد ساكن'],
+      footerTip: '«سجّلت» مزيد بالتضعيف (حرف واحد) — انتبهي للشدّة!',
+    }),
+
+    // u1-l4: نص وجه الوطن + التشبيه (4 cards)
+    'u1-l4-poem-1-4.svg': annotatedQuoteSvg({
+      titleAr: 'وجه الوطن (الأبيات ١–٤) — فاروق جويدة',
+      badgeAr: 'وحدة ١ · نص شعري ص ٤٠',
+      quoteLine1: 'رَسَمْنَا عَلَى القَلْبِ وَجْهَ الوَطَنْ .. نَخِيلًا وَنِيلًا وَشَعْبًا أَصِيلَا',
+      quoteLine2: 'عَلَى كُلِّ أَرْضٍ تَرَكْنَا عَلَامَةْ .. قِلَاعًا مِنَ النُّورِ تَحْمِي الكَرَامَةْ',
+      tags: [
+        { label: 'صُنّاك', value: 'حفظناك (ض: ضيّعناك)', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'الكنانة', value: 'مصر (ج: الكنائن)', color: '#059669', bg: '#ECFDF5' },
+        { label: 'رسمنا على القلب', value: 'تصوير للحب العميق', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'قلاعاً من النور', value: 'تعبير عن الحضارة والعلم', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'الأبيات ١–٤ تتحدث عن حب الوطن وارتباط مصر بعروبتها',
+    }),
+    'u1-l4-poem-5-8.svg': annotatedQuoteSvg({
+      titleAr: 'وجه الوطن (الأبيات ٥–٨) — النيل والنصر',
+      badgeAr: 'وحدة ١ · نص شعري ص ٤١',
+      quoteLine1: 'وَتَنْسَابُ يَا نِيلُ حُرًّا طَلِيقَا .. لِتَحْكِي ضِفَافُكَ مَعْنَى النِّضَالْ',
+      quoteLine2: 'يَدُ اللَّهِ يَا مِصْرُ تَرْعَى سَمَاكِ .. وَفِي سَاحَةِ الحَقِّ يَعْلُو نِدَاكِ',
+      tags: [
+        { label: 'تنساب', value: 'تجري بسهولة', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'طليقاً', value: 'حراً (ض: مقيّداً)', color: '#059669', bg: '#ECFDF5' },
+        { label: 'لتحكي ضفافك', value: 'شبه الضفاف بإنسان يحكي', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'ترعى / الدهر', value: 'تحفظ / الزمن (ج: الدهور)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'مصر محفوظة بعناية الله وبصدق قلوب شعبها وعزم جيشها',
+    }),
+    'u1-l4-tashbih-4.svg': annotatedQuoteSvg({
+      titleAr: 'التشبيه وأركانه الأربعة',
+      badgeAr: 'وحدة ١ · تذوق جمالي ص ٤٥',
+      quoteLine1: '«الجُنْدِيُّ شُجَاعٌ كَالأَسَدِ»',
+      quoteLine2: '«تَبْقَى مَدَى الدَّهْرِ حِصْنًا عَرِيقًا» (تشبيه بليغ)',
+      tags: [
+        { label: '١. المشبّه', value: 'الجندي (ركن أساسي)', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: '٢. المشبّه به', value: 'الأسد (ركن أساسي)', color: '#059669', bg: '#ECFDF5' },
+        { label: '٣. أداة التشبيه', value: 'الكاف / مثل / كأن', color: '#D97706', bg: '#FFFBEB' },
+        { label: '٤. وجه الشبه', value: 'الشجاعة (الصفة المشتركة)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'المشبّه والمشبّه به ركنان أساسيان لا يُحذفان في التشبيه',
+    }),
+    'u1-l4-beauty-spots.svg': twoColSvg({
+      titleAr: 'مواطن الجمال الذهبية في «وجه الوطن»',
+      badgeAr: 'وحدة ١ · ليلة الامتحان',
+      rightTitle: 'التشبيهات في النص',
+      rightSub: 'صوّر الشاعر بوضوح',
+      rightLines: ['تبقى حصناً عريقاً (الوطن كالحصن)', 'قلاعاً من النور (الإبداع كالقلاع)', 'يا مصر أنتِ لنا أم (مصر كالأم)'],
+      leftTitle: 'التعبيرات الجميلة',
+      leftSub: 'النداء والتشخيص',
+      leftLines: ['يا مصر / يا نيل: نداء للتعظيم', 'لتحكي ضفافك: تشخيص للضفاف', 'يد الله ترعى: حفظ ورعاية إلهية'],
+      footerTip: 'أثر التشبيه في المعنى: يوضّح الفكرة ويقوّي المشاعر الوطنية',
+    }),
+
+    // ================= UNIT 2 (BATCH 1 READY) =================
+    // u2-l1: المتحف المصري الكبير (3 cards)
+    'u2-l1-gem-vision.svg': threePillarsSvg({
+      titleAr: 'المتحف المصري الكبير — رؤية وطنية',
+      badgeAr: 'وحدة ٢ · نص استماع ص ٥١',
+      pillars: [
+        { head: 'ربط الزمن', line1: 'الحاضر بالماضي', line2: 'أساس لبناء المستقبل', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'قيمة سياحية', line1: 'جذب ملايين الزوار', line2: 'دعم الاقتصاد الوطني', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'رسالة ثقافية', line1: 'صرح حضاري عالمي', line2: 'أكبر متحف لآثار مصر', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'تاريخنا ليس مجرد ذكريات بل أساس قوي نصنع به مستقبلنا',
+    }),
+    'u2-l1-gem-triangle.svg': twoColSvg({
+      titleAr: 'التصميم المثلث والبرامج التعليمية',
+      badgeAr: 'وحدة ٢ · المتحف المصري الكبير',
+      rightTitle: 'التصميم المعماري',
+      rightSub: 'إبداع هندسي مصري',
+      rightLines: ['واجهة مثلثة الأشكال', 'ترمز لأهرامات الجيزة', 'موقع فريد يطل على الأهرام'],
+      leftTitle: 'البرامج التفاعلية',
+      leftSub: 'للشباب والأطفال',
+      leftLines: ['تكنولوجيا عرض حديثة', 'أنشطة تعليمية وتفاعلية', 'تعميق الانتماء والوعي'],
+      footerTip: 'المتحف يجمع بين عراقة الأهرامات وتكنولوجيا المستقبل',
+    }),
+    'u2-l1-gem-credibility.svg': pipelineSvg({
+      titleAr: 'مهارة الاستماع والمصداقية',
+      badgeAr: 'وحدة ٢ · استيعاب المسموع',
+      steps: [
+        { num: '١', head: 'الإنصات الجيد', sub: 'تحديد الفكرة العامة' },
+        { num: '٢', head: 'المصداقية', sub: 'التحقق من المعلومات' },
+        { num: '٣', head: 'نقل المعرفة', sub: 'بأمانة ودقة ووضوح' },
+      ],
+      exampleAr: 'المصداقية في نقل المعلومات تحمي تاريخنا وتبني ثقة العالم فينا',
+      trapAr: 'انتبهي: لا ننقل أي معلومة تاريخية قبل التأكد من مصدرها الموثوق!',
+    }),
+
+    // u2-l2a: أشياء صنعت مني كاتباً (العقاد) + الخبري والإنشائي (4 cards)
+    'u2-l2a-aqqad-profile.svg': fourGridSvg({
+      titleAr: 'عباس محمود العقاد — «أشياء صنعت مني كاتباً»',
+      badgeAr: 'وحدة ٢ · قراءة ص ٥٥',
+      cells: [
+        { head: 'الميلاد والوفاة', detail: 'وُلد بأسوان ١٨٨٩م · توفي ١٩٦٤م', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'مصدر النص', detail: 'من كتابه الشهير «أنا»', color: '#059669', bg: '#ECFDF5' },
+        { head: 'شغف القراءة', detail: 'كان يشتري الكتب بمصروفه القليل', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'الأثر', detail: 'صار من أعظم كُتّاب ومفكري مصر', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'موهبة العقاد بدأت من الطفولة بالمثابرة وحب القراءة',
+    }),
+    'u2-l2a-success-pillars.svg': threePillarsSvg({
+      titleAr: 'أركان النجاح الثلاثة عند العقاد',
+      badgeAr: 'وحدة ٢ · وصفة التميز',
+      pillars: [
+        { head: '١. التشجيع', line1: 'كلمة صادقة تُلهم', line2: 'تشعل الثقة بالنفس', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٢. الظروف المساعدة', line1: 'البيئة والكتب', line2: 'فرص للتعلم والنمو', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٣. الرغبة والمثابرة', line1: 'الإرادة الداخلية', line2: 'اجتهاد لا يستسلم', color: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF' },
+      ],
+      footerTip: 'الركن الأهم: الرغبة الكامنة والمثابرة المستمرة مهما كانت الصعاب',
+    }),
+    'u2-l2a-imam-abduh.svg': annotatedQuoteSvg({
+      titleAr: 'زيارة الإمام محمد عبده لمدرسة أسوان',
+      badgeAr: 'وحدة ٢ · نقطة التحول',
+      quoteLine1: '«مَا أَجْدَرَ هَذَا أَنْ يَكُونَ كَاتِبًا بَعْدُ!»',
+      quoteLine2: 'شهادة الإمام محمد عبده في كراسة العقاد التلميذ',
+      tags: [
+        { label: 'دور المعلم', value: 'أستاذ العربية قدّم كراسته', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'أسلوب المقولة', value: 'أسلوب تعجب (إنشائي)', color: '#059669', bg: '#ECFDF5' },
+        { label: 'معنى أجدر', value: 'أحقّ وأولى', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'الأثر النفسي', value: 'أعطت العقاد ثقة وطموحاً', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'كلمة تشجيع واحدة في الوقت الصح قد تصنع كاتباً عظيماً',
+    }),
+    'u2-l2a-khabari-inshai.svg': twoColSvg({
+      titleAr: 'الأسلوب الخبري والأسلوب الإنشائي',
+      badgeAr: 'وحدة ٢ · تذوق جمالي ص ٥٩',
+      rightTitle: 'الأسلوب الخبري',
+      rightSub: 'يحتمل الصدق أو الكذب',
+      rightLines: ['يعرض معلومة أو حقيقة', 'وُلد العقاد في أسوان', 'غرضه: التقرير والتوكيد'],
+      leftTitle: 'الأسلوب الإنشائي',
+      leftSub: 'طلب أو شعور (لا يُكذَّب)',
+      leftLines: ['أمر · نهي · استفهام', 'نداء · تعجب (ما أجدر!)', 'غرضه: جذب الانتباه والإثارة'],
+      footerTip: 'حيلة نورا: لو الجملة فيها (؟ أو ! أو يا أو افعل/لا تفعل) ← إنشائي فوراً!',
+    }),
+
+    // u2-l2b: أنواع الفعل الصحيح + الهمزة على الواو + السيرة الغيرية (4 cards)
+    'u2-l2b-sahih-types.svg': threePillarsSvg({
+      titleAr: 'أنواع الفعل الصحيح (بدون ا · و · ي)',
+      badgeAr: 'وحدة ٢ · نحو ص ٦١',
+      pillars: [
+        { head: '١. سالم', line1: 'بلا همزة أو تضعيف', line2: 'صَنَعَ · كَتَبَ · جَهِلَ', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٢. مهموز', line1: 'أحد أصوله همزة', line2: 'أَمَرَ · سَأَلَ · نَشَأَ', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٣. مضعّف', line1: 'ثلاثي: مَدَّ · حَبَّ', line2: 'رباعي: زَلْزَلَ · وَسْوَسَ', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'أول خطوة دايماً: رجّعي الفعل للماضي مع «هو» قبل ما تحكمي!',
+    }),
+    'u2-l2b-sahih-trap.svg': pipelineSvg({
+      titleAr: 'إزاي تتأكدي إن الفعل صحيح؟',
+      badgeAr: 'وحدة ٢ · منع فخ الامتحان',
+      steps: [
+        { num: '١', head: 'الماضي مع هو', sub: 'يقرؤون ← قَرَأَ' },
+        { num: '٢', head: 'تأكدي من العلة', sub: 'مافيش ا / و / ي؟' },
+        { num: '٣', head: 'حدّدي النوع', sub: 'مهموز / مضعف / سالم' },
+      ],
+      exampleAr: '«يَكْتُبُونَ» ← كَتَبَ (سالم) · «يَأْخُذُ» ← أَخَذَ (مهموز) · «يَمُدُّ» ← مَدَّ (مضعّف)',
+      trapAr: 'فخ شهير: «أَكْرَمَ» أصله «كَرُمَ» (سالم) — الهمزة هنا زائدة مش أصلية!',
+    }),
+    'u2-l2b-hamza-waw.svg': twoColSvg({
+      titleAr: 'كتابة الهمزة على الواو (ؤ)',
+      badgeAr: 'وحدة ٢ · إملاء ص ٦٣',
+      rightTitle: 'في وسط الكلمة',
+      rightSub: 'الضمة أقوى من الفتحة والسكون',
+      rightLines: ['ساكنة بعد ضم: مُؤْمِن · يُؤْثِر', 'مفتوحة بعد ضم: فُؤَاد · سُؤَال', 'مضمومة بعد فتح/سكون: مَسْؤُول'],
+      leftTitle: 'في آخر الكلمة',
+      leftSub: 'متطرفة بعد حرف مضموم',
+      leftLines: ['يَجْرُؤ · تَبَاطُؤ', 'لُؤْلُؤ · تَكَافُؤ', 'تُكتب على واو لأن قبلها ضمة'],
+      footerTip: 'المعادلة السحرية: ضمة + (فتحة أو سكون أو ضمة) دون كسرة = همزة على واو (ؤ)!',
+    }),
+    'u2-l2b-biography.svg': twoColSvg({
+      titleAr: 'السيرة الغيرية vs السيرة الذاتية',
+      badgeAr: 'وحدة ٢ · تعبير كتابي ص ٦٥',
+      rightTitle: 'السيرة الغيرية',
+      rightSub: 'تكتبها عن شخصية أخرى',
+      rightLines: ['ضمير الغائب (هو / هي)', 'نموذج: مصطفى صادق الرافعي', 'وُلد ١٨٨٠م · ألف وحي القلم'],
+      leftTitle: 'السيرة الذاتية',
+      leftSub: 'يكتبها الشخص عن نفسه',
+      leftLines: ['ضمير المتكلم (أنا / وُلدتُ)', 'نموذج: لطفية النادي', 'نفس العناصر: مقدمة · موضوع · خاتمة'],
+      footerTip: 'الرافعي تحدّى الصمم ولم يكمل بعد الابتدائية وترك أعظم الكتب الأدبية',
+    }),
+
+    // u2-l3a: بطولات مصرية (3 cards)
+    'u2-l3a-salah.svg': fourGridSvg({
+      titleAr: 'محمد صلاح — الإصرار والإيثار',
+      badgeAr: 'وحدة ٢ · بطولات مصرية ص ٦٩',
+      cells: [
+        { head: 'البداية والنشأة', detail: 'قرية نجريج بمحافظة الغربية', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'إنجاز المنتخب', detail: 'التأهل لكأس العالم ٢٠١٨م', color: '#059669', bg: '#ECFDF5' },
+        { head: 'إنجاز الأندية', detail: 'دوري الأبطال والدوري الإنجليزي ٢٠١٩م', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'القيم الملهمة', detail: 'التفوق · الإيثار · التواضع · خدمة بلده', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'الحلم الكبير يبدأ من قرية بسيطة بالعمل الجاد والانضباط',
+    }),
+    'u2-l3a-farag-elgendy.svg': twoColSvg({
+      titleAr: 'علي فرج وأحمد الجندي — بطلان عالميان',
+      badgeAr: 'وحدة ٢ · قراءة ص ٧٠',
+      rightTitle: 'علي فرج (الإسكواش)',
+      rightSub: 'بطل العالم ٢٠٢٤م',
+      rightLines: ['جمع بين الرياضة والهندسة', 'تخرّج في كلية الهندسة', 'سرّه: ترتيب الأولويات وتنظيم الوقت'],
+      leftTitle: 'أحمد الجندي (الخماسي)',
+      leftSub: 'ذهبية أولمبياد باريس ٢٠٢٤م',
+      leftLines: ['الخماسي الحديث: ٥ رياضات', 'مبارزة · سباحة · خيل · رماية · جري', 'صبر وتدريب متنوع وشامل'],
+      footerTip: 'الرياضة والتفوق الدراسي يمشيان معاً بتنظيم الوقت',
+    }),
+    'u2-l3a-values-summary.svg': threePillarsSvg({
+      titleAr: 'المشترك بين أبطال مصر الثلاثة',
+      badgeAr: 'وحدة ٢ · خلاصة القيم',
+      pillars: [
+        { head: 'الانضباط', line1: 'تنظيم الوقت', line2: 'توازن العلم والرياضة', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'المثابرة', line1: 'تجاوز الصعاب', line2: 'استمرار التدريب', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: 'حب الوطن', line1: 'رفع علم مصر', line2: 'قدوة للأجيال القادمة', color: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF' },
+      ],
+      footerTip: 'البطولة الحقيقية تجمع بين الإنجاز العالمي والأخلاق الرفيعة',
+    }),
+
+    // ================= VISUAL OFFICIAL EXAM WHITEBOARDS =================
+    'exam1-grammar-map.svg': examMapSvg({
+      titleAr: 'خريطة النحو والإملاء — تقييم الوحدة ١',
+      badgeAr: 'تقييم رسمي · الوحدة الأولى',
+      centerLabel: 'تحليل الجملة والكلمة (الوحدة ١)',
+      nodes: [
+        { num: '١', label: 'اللازم والمتعدي', sub: 'يقبل «ـه» أم يكتفي بفاعله؟', color: '#4F46E5' },
+        { num: '٢', label: 'المجرد والمزيد', sub: 'الماضي المفرد مع «هو»', color: '#059669' },
+        { num: '٣', label: 'الهمزة على الألف', sub: 'أَ / أُ فوق · إِ تحت', color: '#D97706' },
+      ],
+      footerTip: 'تأمّلي الخريطة جيداً ثم أجيبي عن السؤال بدقة',
+    }),
+    'exam2-sahih-map.svg': examMapSvg({
+      titleAr: 'خريطة الفعل الصحيح والهمزة — تقييم الوحدة ٢',
+      badgeAr: 'تقييم رسمي · الوحدة الثانية',
+      centerLabel: 'الفعل الصحيح (خالٍ من ا · و · ي)',
+      nodes: [
+        { num: '١', label: 'سالم', sub: 'مثل: صنع · كتب', color: '#059669' },
+        { num: '٢', label: 'مهموز', sub: 'مثل: سأل · أخذ · قرأ', color: '#4F46E5' },
+        { num: '٣', label: 'مضعّف', sub: 'مثل: مدّ · زلزل', color: '#D97706' },
+      ],
+      footerTip: 'استعيني بالخريطة لتصنيف الأفعال والهمزة على الواو بدقة',
+    }),
+  };
+
+  const written: string[] = [];
+  for (const [filename, content] of Object.entries(svgs)) {
+    const outPath = path.join(outDir, filename);
+    fs.writeFileSync(outPath, content, 'utf-8');
+    written.push(filename);
+  }
+  return written;
+}

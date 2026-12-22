@@ -1,0 +1,514 @@
+{
+  "examId": "arabic-prep1-exam1",
+  "titleAr": "تقييم الوحدة الأولى الرسمي: أَنَا مِصْرِيٌّ",
+  "titleEn": "Unit 1 Official Exam (Ana Masry)",
+  "totalMarks": 20,
+  "suggestedMinutes": 35,
+  "source": "كتاب الطالب + الأداءات والتقييمات — الصف الأول الإعدادي (الوحدة الأولى ٢٠٢٦–٢٠٢٧)",
+  "sections": [
+    {
+      "sectionId": "sec-reading-poem",
+      "titleEn": "Section 1: Reading & Poetry Comprehension",
+      "titleAr": "أولاً: الاستماع والقراءة والنصوص (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-q1",
+          "lessonId": "u1-l1",
+          "kcId": "kc-u1-zewail-nobel",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 12,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «مصر مهد العلم»: ما الدلالة الرمزية لرفع «إيزيس» الحجاب عن وجه الطبيعة على ميدالية نوبل؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أن العلم يكشف أسرار الطبيعة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أن الحضارة المصرية لم تهتم بالفلك"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أن الجائزة خاصة بالأدب فقط"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "ترمز إلى أن العلم يكشف أسرار الطبيعة، وإيزيس رمز الحكمة والعلوم عند المصريين القدماء."
+            }
+          ],
+          "explanationAr": "من نص الاستماع «مصر مهد العلم» ص ١٢."
+        },
+        {
+          "itemId": "ex1-q2",
+          "lessonId": "u1-l2a",
+          "kcId": "kc-u1-mansi-heroism",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 17,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «البطل أحمد منسي»: «صَعِدَ مَنْسِيٌّ إِلَى سَطْحِ المَبْنَى لِيَشْغَلَ انْتِبَاهَ الإِرْهَابِيِّينَ وَيَمْنَحَ جُنُودَهُ فُرْصَةً لِنَقْلِ المُصَابِينَ». ما معنى «يَمْنَح» وما جمع «مَرْمَى»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يمنح: يعطي — وجمع مرمى: مرامي"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يمنح: يأخذ — وجمع مرمى: مرميات"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يمنح: يمنع — وجمع مرمى: رماة"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l2a-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "يمنح = يعطي، وجمع مرمى = مرامي."
+            }
+          ],
+          "explanationAr": "من تقييمات الأسبوع الأول ص ٨."
+        },
+        {
+          "itemId": "ex1-q3",
+          "lessonId": "u1-l3a",
+          "kcId": "kc-u1-woman-nature",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 29,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «رسالة إلى المرأة المصرية»: «لَمْ تَخْدَعْهَا الأَضْوَاءُ، فَظَلَّتْ كَمَا هِيَ سَلِيمَةً نَقِيَّةً كَالمَعْدِنِ الكَرِيمِ». ما علاقة جملة «فظلّت...» بما قبلها؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "نتيجة لما قبلها"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تضاد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "استدراك"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l3a-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "علاقة الجملة بما قبلها: نتيجة."
+            }
+          ],
+          "explanationAr": "من المراجعة العامة على الوحدة الأولى ص ٢٧."
+        },
+        {
+          "itemId": "ex1-q4",
+          "lessonId": "u1-l4",
+          "kcId": "kc-u1-tashbih",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 45,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «وجه الوطن»: «عَلَى كُلِّ أَرْضٍ تَرَكْنَا عَلَامَةْ .. قِلَاعًا مِنَ النُّورِ تَحْمِي الكَرَامَةْ». ما المقصود بـ «قلاعاً من النور» وما نوع الصورة؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إبداعات المصريين وعلمهم — تشبيه يبرز القوة والهداية"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الجبال الصحراوية فقط — أسلوب نهي"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "المباني المظلمة — تضاد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l4-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "المقصود إبداعات المصريين وحضارتهم، وفيها تشبيه يبرز عظمتها."
+            }
+          ],
+          "explanationAr": "من تقييم النص الشعري ص ٢٥."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-grammar-spelling",
+      "titleEn": "Section 2: Grammar, I'rab & Hamza Spelling",
+      "titleAr": "ثانياً: القواعد النحوية والإملائية (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-q5",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-lazim-mutaadi",
+          "format": "irab_stepper",
+          "difficulty": 0.2,
+          "sourcePage": 22,
+          "figureAsset": "art/exam1-grammar-map.svg",
+          "figureAlt": "خريطة النحو والإملاء لتقييم الوحدة الأولى",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي الخريطة النحوية ثم أعربي الكلمة التي تحتها خط:"
+            }
+          ],
+          "irabSentenceAr": "خَدَمَ العَالِمُ بِلَادَهُ بِعِلْمِهِ.",
+          "irabTargetWord": "بِلَادَهُ",
+          "irabRoleOptions": [
+            "مفعول به",
+            "فاعل",
+            "مبتدأ",
+            "خبر"
+          ],
+          "irabCorrectRole": "مفعول به",
+          "irabSignOptions": [
+            "منصوب وعلامة نصبه الفتحة",
+            "مرفوع وعلامة رفعه الضمة",
+            "مجرور وعلامة جره الكسرة"
+          ],
+          "irabCorrectSign": "منصوب وعلامة نصبه الفتحة",
+          "irabFullAccepted": [
+            "مفعول به منصوب وعلامة نصبه الفتحة",
+            "مفعول به منصوب بالفتحة"
+          ],
+          "interventionCardIds": [
+            "u1-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«بلادَهُ»: مفعول به منصوب وعلامة نصبه الفتحة (والهاء مضاف إليه)."
+            }
+          ],
+          "explanationAr": "الفعل «خدم» متعدٍ نصب المفعول به «بلادَه»."
+        },
+        {
+          "itemId": "ex1-q6",
+          "lessonId": "u1-l3b",
+          "kcId": "kc-u1-mujarrad-mazid",
+          "format": "tap_extract",
+          "difficulty": 0.3,
+          "sourcePage": 34,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "استخرجي من الفقرة التالية بالضغط مباشرة على الكلمة المطلوبة:"
+            }
+          ],
+          "extractRuleLabelAr": "فعلاً ثلاثياً مزيداً بثلاثة أحرف (أ، س، ت)",
+          "passageTokens": [
+            "أَدْرَكَ",
+            "الطُّلَّابُ",
+            "أَهَمِّيَّةَ",
+            "العِلْمِ،",
+            "فَاجْتَهَدُوا",
+            "ثُمَّ",
+            "اسْتَطَاعُوا",
+            "تَحْقِيقَ",
+            "النَّجَاحِ"
+          ],
+          "extractTargetIndices": [
+            6
+          ],
+          "interventionCardIds": [
+            "u1-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«اسْتَطَاعُوا» ← أصله «اسْتَطَاعَ» مزيد بالألف والسين والتاء."
+            }
+          ],
+          "explanationAr": "من تقييم الأسبوع ص ٢٢."
+        },
+        {
+          "itemId": "ex1-q7",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-hamza-alif",
+          "format": "tap_correct",
+          "difficulty": 0.2,
+          "sourcePage": 23,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ الإملائي في الجملة التالية:"
+            }
+          ],
+          "passageTokens": [
+            "أنسان",
+            "مصر",
+            "يصنع",
+            "الحضارة",
+            "بالعلم"
+          ],
+          "wrongTokenIndex": 0,
+          "acceptedCorrections": [
+            "إنسان",
+            "إِنْسَان"
+          ],
+          "supportCorrections": [
+            "إنسان",
+            "أنسان",
+            "آنسان"
+          ],
+          "interventionCardIds": [
+            "u1-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «إنسان» لأن الهمزة في أول الكلمة مكسورة فتُكتب تحت الألف."
+            }
+          ],
+          "explanationAr": "قاعدة الهمزة أول الكلمة المكسورة (إ)."
+        },
+        {
+          "itemId": "ex1-q8",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-hamza-alif",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 23,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "القواعد الإملائية: اكتبي الكلمة الناقصة بالهمزة الصحيحة على الألف:"
+            }
+          ],
+          "dictationSpeechAr": "نَشَأَ البَطَلُ فِي أُسْرَةٍ كَرِيمَةٍ. اكتبي كلمة نَشَأَ.",
+          "dictationPromptHintAr": "نَشَـ(ـ؟ـ) البَطَلُ فِي أُسْرَةٍ كَرِيمَةٍ — اكتبي الفعل بالهمزة المتطرفة الصحيحة:",
+          "acceptedAnswers": [
+            "نشأ",
+            "نَشَأَ",
+            "نَشَأ"
+          ],
+          "dictationWordBank": [
+            "نشأ",
+            "نشئ",
+            "نشؤ",
+            "نشء"
+          ],
+          "interventionCardIds": [
+            "u1-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«نَشَأَ» — همزة متطرفة على الألف لأن ما قبلها مفتوح."
+            }
+          ],
+          "explanationAr": "الهمزة المتطرفة بعد فتح تُكتب على ألف."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-writing",
+      "titleEn": "Section 3: Written Expression (Autobiography)",
+      "titleAr": "ثالثاً: التعبير الكتابي — السيرة الذاتية (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "ex1-q9",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-autobio",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 25,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي فقرة من سيرتك الذاتية بضمير المتكلم تتضمن: المقدمة، الميلاد والنشأة، التعليم أو الهواية، وخاتمة عن حلمك لمصر:"
+            }
+          ],
+          "writingChecklistAr": [
+            "ضمير المتكلم (أنا / وُلدتُ)",
+            "الميلاد والنشأة",
+            "التعليم والهوايات",
+            "خاتمة وحلم مستقبلي"
+          ],
+          "minWords": 12,
+          "promptHintAr": "أنا طالبة مصرية ولدت في مصر وأحب القراءة والعلوم وأحلم أن أخدم وطني",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "استخدام ضمير المتكلم",
+                "any": [
+                  "انا",
+                  "ولدت",
+                  "نشات",
+                  "اسمي",
+                  "احب",
+                  "احلم"
+                ]
+              },
+              {
+                "labelAr": "النشأة أو التعليم",
+                "any": [
+                  "مصر",
+                  "مدرس",
+                  "صف",
+                  "اعدادي",
+                  "تعليم",
+                  "اسر",
+                  "قاهر",
+                  "قري"
+                ]
+              },
+              {
+                "labelAr": "الهواية أو الحلم والخاتمة",
+                "any": [
+                  "حلم",
+                  "مستقبل",
+                  "هواي",
+                  "قراء",
+                  "علم",
+                  "وطن",
+                  "ختام",
+                  "هدف"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "أنا طالبة مصرية في الصف الأول الإعدادي، وُلدتُ ونشأتُ في أسرة تحب العلم والقراءة، وختاماً أحلم أن أكون عالمة أخدم وطني مصر."
+          },
+          "interventionCardIds": [
+            "u1-l2b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة ذاتية مكتملة بضمير المتكلم (مقدمة + موضوع + خاتمة)."
+            }
+          ],
+          "explanationAr": "تقييم التعبير الكتابي الرسمي للوحدة الأولى."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "engineRange": ">=1.0.0",
+  "packId": "arabic-prep1-t1-batch1",
+  "packVersion": 1,
+  "sha256": "arabic-prep1-2026-2027-term1-batch1-verified",
+  "subjectId": "arabic-prep1",
+  "subjectNameAr": "اللغة العربية — الصف الأول الإعدادي",
+  "subjectNameEn": "Prep 1 Arabic (Term 1)",
+  "grade": "prep1",
+  "schoolTrack": "official-language",
+  "term": 1,
+  "needsMath": false,
+  "instructionLanguage": "ar-EG",
+  "examLanguage": "ar",
+  "numerals": "arab",
+  "textbookAuthority": {
+    "officialTitleVerbatim": "اللغة العربية — الصف الأول الإعدادي — الفصل الدراسي الأول (وزارة التربية والتعليم 2026–2027)",
+    "editionYear": "2026-2027",
+    "sourceFiles": [
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__00_TOC_Intro_p1-6_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__01_UnitChunk_p7-28_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__02_UnitChunk_p29-50_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__03_UnitChunk_p51-72_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_Assessments__00_TOC_Intro_p1-6_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf"
+    ],
+    "tocHash": "moe-arabic-prep1-t1-2026-2027-b1",
+    "verificationStatus": "verified"
+  },
+  "units": [
+    {
+      "unitId": "unit-01",
+      "officialOrder": 1,
+      "officialTitleVerbatim": "الوحدة الأولى: أنا مصري",
+      "dataFile": "unit-01.json",
+      "status": "ready",
+      "lessons": [
+        {
+          "lessonId": "u1-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "نص الاستماع: مِصْرُ مَهْدُ العِلْمِ (د. أحمد زويل)",
+          "textbookPages": [11, 14],
+          "status": "ready",
+          "kcIds": ["kc-u1-zewail-nobel", "kc-u1-zewail-history"],
+          "audioFiles": ["audio/u1-l1-c1.m4a", "audio/u1-l1-c2.m4a", "audio/u1-l1-c3.m4a"]
+        },
+        {
+          "lessonId": "u1-l2a",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "قراءة: أُسْطُورَةٌ مِصْرِيَّةٌ — البَطَلُ أَحْمَدُ مَنْسِي",
+          "textbookPages": [15, 20],
+          "status": "ready",
+          "kcIds": ["kc-u1-mansi-life", "kc-u1-mansi-vocab", "kc-u1-mansi-heroism"],
+          "audioFiles": ["audio/u1-l2a-c1.m4a", "audio/u1-l2a-c2.m4a", "audio/u1-l2a-c3.m4a", "audio/u1-l2a-c4.m4a"]
+        },
+        {
+          "lessonId": "u1-l2b",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "نحو وإملاء وتعبير: اللازم والمتعدي · الهمزة على الألف · السيرة الذاتية",
+          "textbookPages": [21, 28],
+          "status": "ready",
+          "kcIds": ["kc-u1-lazim-mutaadi", "kc-u1-hamza-alif", "kc-u1-autobio"],
+          "audioFiles": ["audio/u1-l2b-c1.m4a", "audio/u1-l2b-c2.m4a", "audio/u1-l2b-c3.m4a", "audio/u1-l2b-c4.m4a"]
+        },
+        {
+          "lessonId": "u1-l3a",
+          "officialOrder": 4,
+          "officialTitleVerbatim": "قراءة: رِسَالَةٌ إِلَى المَرْأَةِ المِصْرِيَّةِ (نعمات أحمد فؤاد)",
+          "textbookPages": [29, 32],
+          "status": "ready",
+          "kcIds": ["kc-u1-woman-nature", "kc-u1-woman-vocab"],
+          "audioFiles": ["audio/u1-l3a-c1.m4a", "audio/u1-l3a-c2.m4a", "audio/u1-l3a-c3.m4a"]
+        },
+        {
+          "lessonId": "u1-l3b",
+          "officialOrder": 5,
+          "officialTitleVerbatim": "نحو وإملاء وتعبير: المجرد والمزيد · تطبيقات الهمزة والسيرة الذاتية",
+          "textbookPages": [33, 39],
+          "status": "ready",
+          "kcIds": ["kc-u1-mujarrad-mazid", "kc-u1-hamza-alif", "kc-u1-autobio"],
+          "audioFiles": ["audio/u1-l3b-c1.m4a", "audio/u1-l3b-c2.m4a", "audio/u1-l3b-c3.m4a", "audio/u1-l3b-c4.m4a"]
+        },
+        {
+          "lessonId": "u1-l4",
+          "officialOrder": 6,
+          "officialTitleVerbatim": "نص شعري: وَجْهُ الوَطَنِ (فاروق جويدة) + التشبيه وأركانه",
+          "textbookPages": [40, 49],
+          "status": "ready",
+          "kcIds": ["kc-u1-poem-watan", "kc-u1-tashbih", "kc-u1-poem-vocab"],
+          "audioFiles": ["audio/u1-l4-c1.m4a", "audio/u1-l4-c2.m4a", "audio/u1-l4-c3.m4a", "audio/u1-l4-c4.m4a"]
+        }
+      ]
+    },
+    {
+      "unitId": "unit-02",
+      "officialOrder": 2,
+      "officialTitleVerbatim": "الوحدة الثانية: أصنع مستقبلي",
+      "dataFile": "unit-02.json",
+      "status": "ready",
+      "lessons": [
+        {
+          "lessonId": "u2-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "نص الاستماع: تَارِيخُنَا... أَسَاسٌ لِمُسْتَقْبَلِنَا (المتحف المصري الكبير)",
+          "textbookPages": [51, 54],
+          "status": "ready",
+          "kcIds": ["kc-u2-gem-vision", "kc-u2-gem-design"],
+          "audioFiles": ["audio/u2-l1-c1.m4a", "audio/u2-l1-c2.m4a", "audio/u2-l1-c3.m4a"]
+        },
+        {
+          "lessonId": "u2-l2a",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "قراءة وتذوق: أَشْيَاءُ صَنَعَتْ مِنِّي كَاتِبًا (العقاد) + الخبري والإنشائي",
+          "textbookPages": [55, 60],
+          "status": "ready",
+          "kcIds": ["kc-u2-aqqad-success", "kc-u2-khabari-inshai"],
+          "audioFiles": ["audio/u2-l2a-c1.m4a", "audio/u2-l2a-c2.m4a", "audio/u2-l2a-c3.m4a", "audio/u2-l2a-c4.m4a"]
+        },
+        {
+          "lessonId": "u2-l2b",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "نحو وإملاء وتعبير: أنواع الفعل الصحيح · الهمزة على الواو · السيرة الغيرية",
+          "textbookPages": [61, 68],
+          "status": "ready",
+          "kcIds": ["kc-u2-sahih-verbs", "kc-u2-hamza-waw", "kc-u2-biography"],
+          "audioFiles": ["audio/u2-l2b-c1.m4a", "audio/u2-l2b-c2.m4a", "audio/u2-l2b-c3.m4a", "audio/u2-l2b-c4.m4a"]
+        },
+        {
+          "lessonId": "u2-l3a",
+          "officialOrder": 4,
+          "officialTitleVerbatim": "قراءة: بُطُولَاتٌ مِصْرِيَّةٌ (محمد صلاح · علي فرج · أحمد الجندي)",
+          "textbookPages": [69, 71],
+          "status": "ready",
+          "kcIds": ["kc-u2-champions-values"],
+          "audioFiles": ["audio/u2-l3a-c1.m4a", "audio/u2-l3a-c2.m4a", "audio/u2-l3a-c3.m4a"]
+        },
+        {
+          "lessonId": "u2-l3b",
+          "officialOrder": 5,
+          "officialTitleVerbatim": "نحو وإملاء وتعبير: أنواع الفعل المعتل · تطبيقات الهمزة على الواو والسيرة الغيرية",
+          "textbookPages": [74, 79],
+          "status": "coming_batch_2",
+          "kcIds": ["kc-u2-mutal-verbs"],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u2-l4",
+          "officialOrder": 6,
+          "officialTitleVerbatim": "نص شعري: شَبَابُ اليَوْمِ.. صُنَّاعُ الغَدِ (إبراهيم ناجي) + تقييم الوحدة الثانية",
+          "textbookPages": [81, 91],
+          "status": "coming_batch_2",
+          "kcIds": ["kc-u2-poem-shabab"],
+          "audioFiles": []
+        }
+      ]
+    },
+    {
+      "unitId": "unit-03",
+      "officialOrder": 3,
+      "officialTitleVerbatim": "الوحدة الثالثة: مواقف إنسانية",
+      "dataFile": "unit-03.json",
+      "status": "coming_batch_2",
+      "lessons": [
+        {
+          "lessonId": "u3-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "نص الاستماع: دُرُوسٌ مِنَ الحَيَاةِ",
+          "textbookPages": [93, 96],
+          "status": "coming_batch_2",
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u3-l2",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "قراءة: رَحْمَةٌ تُدَاوِي وَعِلْمٌ يُضِيءُ (ابن النفيس) + ظن وأخواتها + الهمزة على الياء",
+          "textbookPages": [97, 107],
+          "status": "coming_batch_2",
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u3-l3",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "قراءة: إِنْسَانٌ فِي عَصْرِ التِّكْنُولُوجْيَا + مراجعة النحو + تطبيقات الهمزة والسيرة الغيرية",
+          "textbookPages": [109, 119],
+          "status": "coming_batch_2",
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u3-l4",
+          "officialOrder": 4,
+          "officialTitleVerbatim": "نص شعري: دُعَاءُ شَاعِرَةٍ (جليلة رضا) + تقييم الوحدة الثالثة",
+          "textbookPages": [121, 129],
+          "status": "coming_batch_2",
+          "kcIds": [],
+          "audioFiles": []
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "examId": "arabic-prep1-exam1",
+      "titleAr": "تقييم الوحدة الأولى الرسمي: أنا مصري",
+      "titleEn": "Unit 1 Official Exam (Ana Masry)",
+      "unitScope": ["unit-01"],
+      "dataFile": "exam/arabic-prep1-exam1.json"
+    },
+    {
+      "examId": "arabic-prep1-exam2",
+      "titleAr": "تقييم الوحدة الثانية (الجزء الأول): أصنع مستقبلي",
+      "titleEn": "Unit 2 Part 1 Official Exam",
+      "unitScope": ["unit-02"],
+      "dataFile": "exam/arabic-prep1-exam2.json"
+    }
+  ]
+}

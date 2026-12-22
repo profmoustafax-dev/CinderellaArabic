@@ -1,0 +1,10 @@
+{
+  "name": "Project Cinderella: Prep 1 Arabic — اللغة العربية",
+  "description": "Offline-first adaptive mobile learning studio for Egyptian Prep 1 Official Language Schools Arabic (First Term, 2026-2027).",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

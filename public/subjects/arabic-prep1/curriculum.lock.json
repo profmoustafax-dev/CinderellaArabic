@@ -1,0 +1,42 @@
+{
+  "subjectId": "arabic-prep1",
+  "editionYear": "2026-2027",
+  "term": 1,
+  "grade": "prep1",
+  "schoolTrack": "official-language",
+  "examLanguage": "ar",
+  "officialTitleVerbatim": "اللغة العربية — الصف الأول الإعدادي — الفصل الدراسي الأول (كتاب الطالب + الأداءات والتقييمات)",
+  "sourceFiles": [
+    "Arabic_Prep1_Term1_2026_2027_StudentBook__00_TOC_Intro_p1-6_150dpi.pdf",
+    "Arabic_Prep1_Term1_2026_2027_StudentBook__01_UnitChunk_p7-28_150dpi.pdf",
+    "Arabic_Prep1_Term1_2026_2027_StudentBook__02_UnitChunk_p29-50_150dpi.pdf",
+    "Arabic_Prep1_Term1_2026_2027_StudentBook__03_UnitChunk_p51-72_150dpi.pdf",
+    "Arabic_Prep1_Term1_2026_2027_Assessments__00_TOC_Intro_p1-6_150dpi.pdf",
+    "Arabic_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf"
+  ],
+  "batch": "1_of_2",
+  "pagesCovered": {
+    "studentBook": [1, 72],
+    "assessments": [1, 28]
+  },
+  "units": [
+    {
+      "unitId": "unit-01",
+      "officialOrder": 1,
+      "officialTitleVerbatim": "الوحدة الأولى: أنا مصري",
+      "status": "ready"
+    },
+    {
+      "unitId": "unit-02",
+      "officialOrder": 2,
+      "officialTitleVerbatim": "الوحدة الثانية: أصنع مستقبلي",
+      "status": "ready"
+    },
+    {
+      "unitId": "unit-03",
+      "officialOrder": 3,
+      "officialTitleVerbatim": "الوحدة الثالثة: مواقف إنسانية",
+      "status": "coming_batch_2"
+    }
+  ]
+}

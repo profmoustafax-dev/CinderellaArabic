@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="الفعل اللازم والفعل المتعدي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="100%" stop-color="#F1F5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
+  <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">الفعل اللازم والفعل المتعدي</text>
+  <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ١ · نحو ص ٢١</text>
+  
+  <!-- Right Column (Emerald) -->
+  <rect x="184" y="66" width="164" height="114" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="184" y="66" width="164" height="26" rx="12" fill="#059669"/>
+  <text x="266" y="83" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">الفعل اللازم</text>
+  <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#065F46">يكتفي بفاعله فقط</text>
+  <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">لا يحتاج مفعولاً به</text>
+  <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">نَشَأَ البطلُ في الشرقية</text>
+  <text x="266" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#047857">زَادَت المشروعاتُ في مصر</text>
+
+  <!-- Left Column (Indigo/Rose) -->
+  <rect x="12" y="66" width="164" height="114" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+  <rect x="12" y="66" width="164" height="26" rx="12" fill="#E11D48"/>
+  <text x="94" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">الفعل المتعدي</text>
+  <text x="94" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#9F1239">يحتاج مفعولاً به</text>
+  <text x="94" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">يتعدّى الفاعل لمفعول به</text>
+  <text x="94" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">جَمَعَ الفلاحُ المحصولَ</text>
+  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C">خَدَمَ العالِمُ بلادَهُ</text>
+
+  <!-- Footer Golden Tip -->
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400E">حيلة نورا: جرّبي الهاء (جمعَه ✓ متعدٍ) — (نشأَه ✗ لازم)</text>
+  
+</svg>
