@@ -1,0 +1,822 @@
+{
+  "examId": "arabic-prep1-final-c",
+  "titleAr": "امتحان نهاية الفصل الدراسي الأول الرسمي (نموذج ج)",
+  "titleEn": "Final Model C",
+  "totalMarks": 30,
+  "suggestedMinutes": 90,
+  "source": "مواصفة وزارة التربية والتعليم المصرية — الصف الأول الإعدادي (الترم الأول ٢٠٢٦–٢٠٢٧ · نموذج ج)",
+  "sections": [
+    {
+      "sectionId": "fc-sec1-writing",
+      "titleEn": "Section 1: Written Expression (Biography / Autobiography)",
+      "titleAr": "أولاً: التعبير الكتابي — كتابة سيرة ملهمة (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "fc-q1",
+          "lessonId": "u2-l3b",
+          "kcId": "kc-u2-biography",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 78,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي سيرة غيرية (بضمير الغائب) عن قدوة نسائية أو علمية مصرية (مثل السيدة لطفية النادي أو أم كلثوم أو الدكتور أحمد زويل) موضحةً نشأتها وإنجازاتها وأثرها في مصر:"
+            }
+          ],
+          "writingChecklistAr": [
+            "ضمير الغائب (هي / هو / وُلدت / حقّق)",
+            "الميلاد والنشأة",
+            "أبرز الإنجازات والتحديات",
+            "الأثر والدرس المستفاد في الخاتمة"
+          ],
+          "minWords": 12,
+          "promptHintAr": "وُلد الدكتور أحمد زويل في مصر واجتهد في الكيمياء حتى نال جائزة نوبل وألهم الأجيال",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "الشخصية وضمير الغائب",
+                "any": [
+                  "هو",
+                  "هي",
+                  "ولد",
+                  "زويل",
+                  "نادي",
+                  "لطفي",
+                  "كلثوم",
+                  "مشرف",
+                  "نفيس",
+                  "منسي"
+                ]
+              },
+              {
+                "labelAr": "الإنجاز أو الريادة",
+                "any": [
+                  "نوبل",
+                  "طيران",
+                  "طيار",
+                  "شرق",
+                  "كيمياء",
+                  "فيمتو",
+                  "انجاز",
+                  "عالم",
+                  "رائد",
+                  "بطل"
+                ]
+              },
+              {
+                "labelAr": "الأثر والدرس المستفاد",
+                "any": [
+                  "الهم",
+                  "قدو",
+                  "نتعلم",
+                  "مصر",
+                  "وطن",
+                  "نجاح",
+                  "اجتهاد",
+                  "طموح"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "وُلد العالم المصري أحمد زويل وتعلّم في مصر ثم واصل بحثه العلمي حتى نال جائزة نوبل في الكيمياء، وألهم الشباب المصري أن العلم يكشف أسرار الطبيعة ويصنع المستقبل."
+          },
+          "interventionCardIds": [
+            "u2-l3b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة غيرية بضمير الغائب مكتملة العناصر والأسلوب."
+            }
+          ],
+          "explanationAr": "أولاً: التعبير الكتابي — نموذج ج."
+        }
+      ]
+    },
+    {
+      "sectionId": "fc-sec2-reading",
+      "titleEn": "Section 2: Prescribed & Unseen Reading",
+      "titleAr": "ثانياً: القراءة المقررة والمتحررة (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fc-q2",
+          "lessonId": "u1-l3a",
+          "kcId": "kc-u1-woman-nature",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 29,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «رسالة إلى المرأة المصرية» لنعمات أحمد فؤاد: ماذا استمدت المرأة المصرية من النيل ومن الأرض ومن الصحراء؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "من النيل السماحة والهدوء، ومن الأرض العطاء، ومن الصحراء الأصالة والاعتزاز"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "من النيل الجمود، ومن الصحراء الانعزال التام"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "لم يذكر النص علاقتها بالطبيعة المصرية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l3a-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "استمدت من النيل السماحة، ومن الأرض العطاء، ومن الصحراء الأصالة والشموخ."
+            }
+          ],
+          "explanationAr": "رسالة إلى المرأة المصرية ص ٢٩."
+        },
+        {
+          "itemId": "fc-q3",
+          "lessonId": "u3-l3a",
+          "kcId": "kc-u3-human-tech",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 110,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «إنسان في عصر التكنولوجيا»: ما التناقض الذي رصده الكاتب بين سلوك الناس عند الحوادث في الماضي واليوم؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "في الماضي كانوا يهرعون لنجدة المصاب بتعاطف، واليوم يوثّق كثيرون الحادث بهواتفهم أولاً"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "في الماضي لم يكن هناك تعاون، واليوم اختفت الهواتف"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "كلا الزمنين متطابقان تماماً دون أي فرق"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3a-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "قارن الكاتب بين المسارعة للنجدة في الماضي والتصوير والتوثيق بالهواتف اليوم."
+            }
+          ],
+          "explanationAr": "إنسان في عصر التكنولوجيا ص ١١٠."
+        },
+        {
+          "itemId": "fc-q4",
+          "lessonId": "u2-l1",
+          "kcId": "kc-u2-gem-vision",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 137,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "قراءة متحررة (من تقييم الوحدة ٢ ص ١٣٧): «أشار أستاذ اللغة العربية إلى أن كتب التراث مثل (الكامل) و(الأمالي) تصقل أسلوب الطالب وتقوّي لغته». ما الفائدة الكبرى لقراءة كتب التراث كما ورد؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "صقل الأسلوب وتقوية اللغة العربية الأصيلة لدى الطالب"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إضعاف القدرة على التعبير"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الاستغناء عن القراءة الحديثة تماماً"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2a-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "قراءة كتب التراث تصقل الأسلوب وتقوي اللغة العربية."
+            }
+          ],
+          "explanationAr": "نص الاستماع التقييمي للوحدة الثانية ص ١٣٧."
+        }
+      ]
+    },
+    {
+      "sectionId": "fc-sec3-texts",
+      "titleEn": "Section 3: Poetry & Literary Appreciation",
+      "titleAr": "ثالثاً: النصوص الشعرية والتذوق الجمالي (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fc-q5",
+          "lessonId": "u2-l4",
+          "kcId": "kc-u2-poem-shabab",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 82,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «شباب اليوم.. صُنّاع الغد»: «شَبَابٌ نَزَلْنَا حَوْمَةَ المَجْدِ كُلُّنَا ۞ وَمَنْ يَغْتَدِي لِلنَّصْرِ يَنْتَزِعِ النَّصْرَا». ما معنى «حَوْمَة» وما معنى «يَغْتَدِي»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "حومة: ساحة وميدان — ويغتدي: يبكّر في السعي"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "حومة: نهاية — ويغتدي: يتأخر"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "حومة: قصر — ويغتدي: ينام"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l4-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "حومة = ساحة وميدان (ج: حومات)، ويغتدي = يبكّر."
+            }
+          ],
+          "explanationAr": "مفردات نص شباب اليوم ص ٨٢–٨٣."
+        },
+        {
+          "itemId": "fc-q6",
+          "lessonId": "u3-l4",
+          "kcId": "kc-u3-poem-dua",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 122,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «دعاء شاعرة»: «وَعَلَى فِرَاشِ الأُمِّ أَطْلِقْ ضِحْكَةَ الطِّفْلِ النَّضِيرْ». ما الجمال في «الطفل النضير» وما غرض الأمر «أطلق»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تصوير للطفل بنبات ناضر جميل — والأمر «أطلق» غرضه الدعاء والرجاء"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تضاد — والأمر غرضه التهديد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أسلوب خبري لا تصوير فيه"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l4-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "تصوير للطفل بنبات ناضر مشرق، والأمر موجه لله فغرضه الدعاء."
+            }
+          ],
+          "explanationAr": "مواطن جمال نص دعاء شاعرة ص ١٢٢."
+        },
+        {
+          "itemId": "fc-q7",
+          "lessonId": "u3-l2a",
+          "kcId": "kc-u3-sentence-relations",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 101,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "حدّدي العلاقة بين الجملتين في: (١) «أوصى بمكتبته ليكون علمه في خدمة المرضى» و(٢) «تبنى المجتمعات على قيم نبيلة: الصدق والعدل والتسامح»:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأولى تعليل — والثانية تفصيل بعد إجمال"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأولى تضاد — والثانية نتيجة"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "كلاهما تأكيد فقط"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l2a-c4",
+            "u3-l3a-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الأولى بلام التعليل «ليكون» = تعليل، والثانية تعداد لأجزاء «قيم نبيلة» = تفصيل بعد إجمال."
+            }
+          ],
+          "explanationAr": "العلاقات بين الجمل والتفصيل بعد الإجمال."
+        }
+      ]
+    },
+    {
+      "sectionId": "fc-sec4-grammar",
+      "titleEn": "Section 4: Comprehensive Grammar (Nahw)",
+      "titleAr": "رابعاً: القواعد النحوية الشاملة (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fc-q8",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-lazim-mutaadi",
+          "format": "irab_stepper",
+          "difficulty": 0.25,
+          "sourcePage": 127,
+          "figureAsset": "art/final-c-verbs-map.svg",
+          "figureAlt": "خريطة الأفعال والصرف لنموذج ج",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي خريطة الأفعال ثم أعربي الكلمة التي تحتها خط:"
+            }
+          ],
+          "irabSentenceAr": "وَجَدَ الصَّدِيقُ التَّعَاوُنَ سَبِيلًا لِلنَّجَاحِ.",
+          "irabTargetWord": "التَّعَاوُنَ",
+          "irabRoleOptions": [
+            "مفعول به أول",
+            "مفعول به ثانٍ",
+            "فاعل",
+            "مبتدأ"
+          ],
+          "irabCorrectRole": "مفعول به أول",
+          "irabSignOptions": [
+            "منصوب وعلامة نصبه الفتحة",
+            "مرفوع وعلامة رفعه الضمة",
+            "مجرور وعلامة جره الكسرة"
+          ],
+          "irabCorrectSign": "منصوب وعلامة نصبه الفتحة",
+          "irabFullAccepted": [
+            "مفعول به أول منصوب وعلامة نصبه الفتحة",
+            "مفعول به اول منصوب وعلامة نصبه الفتحة",
+            "مفعول به أول منصوب بالفتحة"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«التَّعَاوُنَ»: مفعول به أول منصوب وعلامة نصبه الفتحة (و«سبيلاً» مفعول به ثانٍ)."
+            }
+          ],
+          "explanationAr": "فعل اليقين «وجد» ينصب مفعولين."
+        },
+        {
+          "itemId": "fc-q9",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-sahih-verbs",
+          "format": "tap_extract",
+          "difficulty": 0.3,
+          "sourcePage": 62,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اضغطي على الفعل الصحيح المضعّف الثلاثي في الجملة التالية:"
+            }
+          ],
+          "extractRuleLabelAr": "فعلاً صحيحاً مضعّفاً ثلاثياً",
+          "passageTokens": [
+            "كَتَبَ",
+            "البَطَلُ",
+            "قِصَّتَهُ",
+            "وَمَدَّ",
+            "يَدَ",
+            "العَوْنِ",
+            "وَسَأَلَ",
+            "اللهَ",
+            "التَّوْفِيقَ"
+          ],
+          "extractTargetIndices": [
+            3
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«مَدَّ» فعل صحيح مضعّف ثلاثي، أما «كتب» فسالم و«سأل» فمهموز."
+            }
+          ],
+          "explanationAr": "أنواع الفعل الصحيح ص ٦١–٦٢."
+        },
+        {
+          "itemId": "fc-q10",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 103,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ النحوي في المفعول به الثاني لـ «حَسِبَ»:"
+            }
+          ],
+          "passageTokens": [
+            "حَسِبَ",
+            "التلاميذُ",
+            "الدرسَ",
+            "صعبٌ",
+            "في",
+            "البداية"
+          ],
+          "wrongTokenIndex": 3,
+          "acceptedCorrections": [
+            "صعباً",
+            "صعبا",
+            "صَعْبًا"
+          ],
+          "supportCorrections": [
+            "صعباً",
+            "صعبٌ",
+            "صعبٍ"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «صَعْباً» مفعول به ثانٍ منصوب وعلامة نصبه الفتحة."
+            }
+          ],
+          "explanationAr": "تدريب كتاب الطالب ص ١٠٣."
+        },
+        {
+          "itemId": "fc-q11",
+          "lessonId": "u2-l3b",
+          "kcId": "kc-u2-mutal-verbs",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 74,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "أي ترتيب يطابق أنواع الأفعال الثلاثة: «وَعَدَ — نَالَ — بَنَى»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "مثال — أجوف — ناقص"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أجوف — ناقص — مثال"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ناقص — مثال — أجوف"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l3b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "وعد (أوله علة = مثال) · نال (وسطه علة = أجوف) · بنى (آخره علة = ناقص)."
+            }
+          ],
+          "explanationAr": "أنواع الفعل المعتل ص ٧٤."
+        }
+      ]
+    },
+    {
+      "sectionId": "fc-sec5-spelling",
+      "titleEn": "Section 5: Dictation, Spelling & Calligraphy",
+      "titleAr": "خامساً: الإملاء والخط (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fc-q12",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 116,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "الإملاء: اكتبي الكلمة الناقصة بالهمزة الصحيحة على الياء:"
+            }
+          ],
+          "dictationSpeechAr": "أَجَابَتْ سِنْدْرِيلَا عَنْ كُلِّ الأَسْئِلَةِ بِثِقَةٍ. اكتبي كلمة أَسْئِلَة.",
+          "dictationPromptHintAr": "أَجَبْتُ عَنْ أَسْـ(ـ؟ـ)ـلَةِ الامْتِحَانِ — اكتبي كلمة «أسئلة» بالهمزة الصحيحة:",
+          "acceptedAnswers": [
+            "أسئلة",
+            "أَسْئِلَة",
+            "الأسئلة",
+            "الأَسْئِلَة"
+          ],
+          "dictationWordBank": [
+            "أسئلة",
+            "أسألة",
+            "أسؤلة",
+            "أسءلة"
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«أَسْئِلَة» — همزة متوسطة مكسورة بعد سكون فتُكتب على نبرة."
+            }
+          ],
+          "explanationAr": "تطبيقات الهمزة على الياء ص ١١٦."
+        },
+        {
+          "itemId": "fc-q13",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-hamza-waw",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 63,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ الإملائي في الهمزة المتطرفة على الواو:"
+            }
+          ],
+          "passageTokens": [
+            "لا",
+            "يجرأ",
+            "الكسول",
+            "على",
+            "خوض",
+            "التحدي"
+          ],
+          "wrongTokenIndex": 1,
+          "acceptedCorrections": [
+            "يجرؤ",
+            "يَجْرُؤ",
+            "يَجْرُؤُ"
+          ],
+          "supportCorrections": [
+            "يجرؤ",
+            "يجرأ",
+            "يجرئ"
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «يَجْرُؤ» لأن الراء قبل الهمزة المتطرفة مضمومة فتُكتب على واو."
+            }
+          ],
+          "explanationAr": "الهمزة المتطرفة على الواو ص ٦٣."
+        },
+        {
+          "itemId": "fc-q14",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 116,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اختاري المجموعة التي كُتبت جميع كلماتها كتابة إملائية صحيحة وفق قواعد الهمزات:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إنسان — رؤية — مبادئ — يكافئ — فؤاد"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أنسان — رأية — مبادء — يكافأ — فواد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إنسان — رئية — مبادأ — يكافؤ — فأاد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "إنسان (تحت الألف) · رؤية وفؤاد (واو) · مبادئ ويكافئ (ياء)."
+            }
+          ],
+          "explanationAr": "مراجعة الهمزات الثلاث."
+        }
+      ]
+    }
+  ]
+}

@@ -66,4 +66,21 @@ test('buildLocalDailyStudyPlan returns 3 prioritized 1-tap Start missions using 
   assert.equal(plan.missions.length, 3);
   assert.equal(plan.missions[0].route, '#/diagnostic');
   assert.ok(plan.missions[1].route.includes('/lesson/unit-01/u1-l1'));
+
+  const totalReadyLessons = manifest.units.reduce(
+    (sum, u) => sum + u.lessons.filter((l) => l.status !== 'coming_batch_2').length,
+    0
+  );
+  assert.equal(totalReadyLessons, 18);
+
+  const afterUnits12: LearnerSnapshot = {
+    ...snapshot,
+    diagnosticCompleted: true,
+    completedLessonIds: [
+      ...manifest.units[0].lessons.map((l) => l.lessonId),
+      ...manifest.units[1].lessons.map((l) => l.lessonId),
+    ],
+  };
+  const planUnit3 = buildLocalDailyStudyPlan({ snapshot: afterUnits12, kcGraph, manifest });
+  assert.ok(planUnit3.missions.some((m) => m.route.includes('/lesson/unit-03/')));
 });

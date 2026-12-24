@@ -17,7 +17,7 @@
   <!-- Right Column (Emerald) -->
   <rect x="184" y="66" width="164" height="114" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
   <rect x="184" y="66" width="164" height="26" rx="12" fill="#059669"/>
-  <text x="266" y="83" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">السيرة الغيرية</text>
+  <text x="266" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">السيرة الغيرية</text>
   <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#065F46">تكتبها عن شخصية أخرى</text>
   <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">ضمير الغائب (هو / هي)</text>
   <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">نموذج: مصطفى صادق الرافعي</text>
@@ -30,10 +30,10 @@
   <text x="94" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#9F1239">يكتبها الشخص عن نفسه</text>
   <text x="94" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">ضمير المتكلم (أنا / وُلدتُ)</text>
   <text x="94" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">نموذج: لطفية النادي</text>
-  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#BE123C">نفس العناصر: مقدمة · موضوع · خاتمة</text>
+  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.9" font-weight="700" fill="#BE123C">نفس العناصر: مقدمة · موضوع · خاتمة</text>
 
   <!-- Footer Golden Tip -->
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400E">الرافعي تحدّى الصمم ولم يكمل بعد الابتدائية وترك أعظم الكتب الأدبية</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.7" font-weight="800" fill="#92400E">الرافعي تحدّى الصمم ولم يكمل بعد الابتدائية وترك أعظم الكتب الأدبية</text>
   
 </svg>

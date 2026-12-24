@@ -160,29 +160,82 @@ test('gradeRubric & gradeTrueFalseCorrection handle Arabic answers cleanly', () 
   assert.equal(rub.partialCredit, 0);
 });
 
-test('Batch 1 Arabic curriculum pack passes Zod schemas & clean-swap invariants', () => {
+test('Full Term 1 Arabic curriculum pack (Batch 2 of 2) passes Zod schemas & completeness invariants', () => {
   const packDir = path.resolve(process.cwd(), 'public/subjects/arabic-prep1');
-  const manifest = SubjectPackManifestSchema.parse(
-    JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf-8'))
-  );
+  const manifestRaw = fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf-8');
+  const lockRaw = fs.readFileSync(path.join(packDir, 'curriculum.lock.json'), 'utf-8');
+  assert.equal(manifestRaw.includes('coming_batch_2'), false);
+  assert.equal(lockRaw.includes('coming_batch_2'), false);
+
+  const manifest = SubjectPackManifestSchema.parse(JSON.parse(manifestRaw));
   assert.equal(manifest.subjectId, 'arabic-prep1');
   assert.equal(manifest.examLanguage, 'ar');
+  assert.equal(manifest.units.length, 3);
+  assert.equal(manifest.units.every((u) => u.status === 'ready'), true);
+  assert.equal(manifest.exams.length, 6);
 
   const u1 = UnitPackSchema.parse(JSON.parse(fs.readFileSync(path.join(packDir, 'unit-01.json'), 'utf-8')));
   const u2 = UnitPackSchema.parse(JSON.parse(fs.readFileSync(path.join(packDir, 'unit-02.json'), 'utf-8')));
+  const u3 = UnitPackSchema.parse(JSON.parse(fs.readFileSync(path.join(packDir, 'unit-03.json'), 'utf-8')));
   assert.equal(u1.lessons.length, 6);
-  assert.equal(u2.lessons.length, 4);
+  assert.equal(u2.lessons.length, 6);
+  assert.equal(u3.lessons.length, 6);
 
-  const ex1 = ExamBlueprintSchema.parse(
-    JSON.parse(fs.readFileSync(path.join(packDir, 'exam/arabic-prep1-exam1.json'), 'utf-8'))
+  // Verify all 66 primary card .m4a clips exist (>= 20 KB)
+  let totalCards = 0;
+  for (const u of [u1, u2, u3]) {
+    for (const l of u.lessons) {
+      totalCards += l.cards.length;
+      for (const c of l.cards) {
+        const audioPath = path.join(packDir, c.deepAudio.src);
+        assert.equal(fs.existsSync(audioPath), true, `Missing audio: ${c.deepAudio.src}`);
+        assert.ok(fs.statSync(audioPath).size >= 20000, `Audio too small: ${c.deepAudio.src}`);
+      }
+    }
+  }
+  assert.equal(totalCards, 66);
+
+  const examSpecs: Array<[string, number]> = [
+    ['arabic-prep1-exam1.json', 20],
+    ['arabic-prep1-exam2.json', 20],
+    ['arabic-prep1-exam3.json', 20],
+    ['arabic-prep1-final-a.json', 30],
+    ['arabic-prep1-final-b.json', 30],
+    ['arabic-prep1-final-c.json', 30],
+  ];
+  for (const [file, expectedMarks] of examSpecs) {
+    const ex = ExamBlueprintSchema.parse(
+      JSON.parse(fs.readFileSync(path.join(packDir, 'exam', file), 'utf-8'))
+    );
+    assert.equal(ex.totalMarks, expectedMarks);
+    const computed = ex.sections.reduce((s, sec) => s + sec.marksPerItem * sec.items.length, 0);
+    assert.equal(computed, expectedMarks, `Section sum mismatch in ${file}`);
+  }
+
+  // Blank Final Exam Model A must score exact 0 / 30
+  const finalA = JSON.parse(
+    fs.readFileSync(path.join(packDir, 'exam/arabic-prep1-final-a.json'), 'utf-8')
   );
-  const ex2 = ExamBlueprintSchema.parse(
-    JSON.parse(fs.readFileSync(path.join(packDir, 'exam/arabic-prep1-exam2.json'), 'utf-8'))
-  );
-  assert.equal(ex1.totalMarks, 20);
-  assert.equal(ex2.totalMarks, 20);
+  let blankScore = 0;
+  for (const sec of finalA.sections) {
+    for (const rawItem of sec.items) {
+      const item = rawItem as PracticeItem;
+      let pct = 0;
+      if (item.format === 'written_expression') pct = gradeWrittenExpression(item, '').partialCredit;
+      else if (item.format === 'irab_stepper') pct = gradeIrabStepper(item, {}).partialCredit;
+      else if (item.format === 'tap_extract') pct = gradeTapExtract(item, undefined).partialCredit;
+      else if (item.format === 'tap_correct') pct = gradeTapCorrect(item, {}).partialCredit;
+      else if (item.format === 'dictation') pct = gradeDictation(item, '').partialCredit;
+      else if (item.format === 'tf_correct') pct = 0;
+      else if (item.rubric) pct = gradeRubric('', item.rubric).partialCredit;
+      else if (item.acceptedAnswers) pct = gradeTextMatch('', item.acceptedAnswers, false, item.strictSpelling).partialCredit;
+      blankScore += pct * sec.marksPerItem;
+    }
+  }
+  assert.equal(blankScore, 0);
 
   // Zero leftover old subject folders or PDFs in public/
   assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/subjects/math-prep1')), false);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/subjects/science-prep1')), false);
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/assets/aistudio')), false);
 });

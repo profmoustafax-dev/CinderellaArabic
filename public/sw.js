@@ -1,8 +1,8 @@
 /* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.4 — Dual-Deploy Safe Audio) */
-const SHELL_CACHE = 'cinderella-arabic-shell-v1';
-const PACK_CACHE = 'cinderella-arabic-packs-v1';
-const AUDIO_CACHE = 'cinderella-audio-v7';
-const TTS_CACHE = 'cinderella-tts-v5';
+const SHELL_CACHE = 'cinderella-arabic-shell-v2';
+const PACK_CACHE = 'cinderella-arabic-packs-v2';
+const AUDIO_CACHE = 'cinderella-audio-v8';
+const TTS_CACHE = 'cinderella-tts-v6';
 const IS_DEV_HOST =
   self.location.hostname.startsWith('ais-dev-') ||
   self.location.hostname === 'localhost' ||
@@ -22,10 +22,19 @@ const CORE_PRECACHE = [
   './subjects/arabic-prep1/coach-phrases.json',
   './subjects/arabic-prep1/unit-01.json',
   './subjects/arabic-prep1/unit-02.json',
+  './subjects/arabic-prep1/unit-03.json',
   './subjects/arabic-prep1/exam/arabic-prep1-exam1.json',
   './subjects/arabic-prep1/exam/arabic-prep1-exam2.json',
+  './subjects/arabic-prep1/exam/arabic-prep1-exam3.json',
+  './subjects/arabic-prep1/exam/arabic-prep1-final-a.json',
+  './subjects/arabic-prep1/exam/arabic-prep1-final-b.json',
+  './subjects/arabic-prep1/exam/arabic-prep1-final-c.json',
   './subjects/arabic-prep1/art/exam1-grammar-map.svg',
   './subjects/arabic-prep1/art/exam2-sahih-map.svg',
+  './subjects/arabic-prep1/art/exam3-unit3-map.svg',
+  './subjects/arabic-prep1/art/final-a-grammar-map.svg',
+  './subjects/arabic-prep1/art/final-b-hamza-map.svg',
+  './subjects/arabic-prep1/art/final-c-verbs-map.svg',
   './subjects/arabic-prep1/art/u1-l1-egypt-science.svg',
   './subjects/arabic-prep1/art/u1-l1-nobel-isis.svg',
   './subjects/arabic-prep1/art/u1-l1-zewail-profile.svg',
@@ -61,7 +70,37 @@ const CORE_PRECACHE = [
   './subjects/arabic-prep1/art/u2-l2b-sahih-types.svg',
   './subjects/arabic-prep1/art/u2-l3a-farag-elgendy.svg',
   './subjects/arabic-prep1/art/u2-l3a-salah.svg',
-  './subjects/arabic-prep1/art/u2-l3a-values-summary.svg'
+  './subjects/arabic-prep1/art/u2-l3a-values-summary.svg',
+  './subjects/arabic-prep1/art/u2-l3b-bio-models.svg',
+  './subjects/arabic-prep1/art/u2-l3b-hamza-waw-apps.svg',
+  './subjects/arabic-prep1/art/u2-l3b-mutal-traps.svg',
+  './subjects/arabic-prep1/art/u2-l3b-mutal-types.svg',
+  './subjects/arabic-prep1/art/u2-l4-sensory-images.svg',
+  './subjects/arabic-prep1/art/u2-l4-shabab-beauty.svg',
+  './subjects/arabic-prep1/art/u2-l4-shabab-glory.svg',
+  './subjects/arabic-prep1/art/u2-l4-shabab-verses.svg',
+  './subjects/arabic-prep1/art/u3-l1-amer-box.svg',
+  './subjects/arabic-prep1/art/u3-l1-life-values.svg',
+  './subjects/arabic-prep1/art/u3-l1-listening-recap.svg',
+  './subjects/arabic-prep1/art/u3-l2a-nafis-bimaristan.svg',
+  './subjects/arabic-prep1/art/u3-l2a-nafis-circulation.svg',
+  './subjects/arabic-prep1/art/u3-l2a-nafis-vocab.svg',
+  './subjects/arabic-prep1/art/u3-l2a-sentence-relations.svg',
+  './subjects/arabic-prep1/art/u3-l2b-autobio-card.svg',
+  './subjects/arabic-prep1/art/u3-l2b-hamza-ya.svg',
+  './subjects/arabic-prep1/art/u3-l2b-zanna-groups.svg',
+  './subjects/arabic-prep1/art/u3-l2b-zanna-irab.svg',
+  './subjects/arabic-prep1/art/u3-l3a-tafsil-ijmal.svg',
+  './subjects/arabic-prep1/art/u3-l3a-tech-contrast.svg',
+  './subjects/arabic-prep1/art/u3-l3a-tech-positive.svg',
+  './subjects/arabic-prep1/art/u3-l3b-bio-mukhtar.svg',
+  './subjects/arabic-prep1/art/u3-l3b-grammar-master.svg',
+  './subjects/arabic-prep1/art/u3-l3b-grammar-traps.svg',
+  './subjects/arabic-prep1/art/u3-l3b-hamza-all.svg',
+  './subjects/arabic-prep1/art/u3-l4-dua-beauty.svg',
+  './subjects/arabic-prep1/art/u3-l4-dua-nature.svg',
+  './subjects/arabic-prep1/art/u3-l4-dua-peace.svg',
+  './subjects/arabic-prep1/art/u3-l4-dua-satisfaction.svg'
 ];
 
 self.addEventListener('install', (event) => {

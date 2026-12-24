@@ -188,7 +188,7 @@ export const HomeView: React.FC = () => {
               أهلاً يا سندريلا
             </h2>
             <p className="text-[11px] sm:text-xs text-[var(--ink-secondary)]">
-              منهج اللغة العربية الرسمي · ٣ وحدات (الجزء الأول جاهز)
+              منهج اللغة العربية الرسمي · ٣ وحدات كاملة + ٣ امتحانات شاملة
             </p>
           </div>
           <div className="text-end text-[11px] font-bold shrink-0" dir="ltr">
@@ -417,7 +417,7 @@ export const HomeView: React.FC = () => {
               </div>
               <span className="text-[10px] font-bold text-[var(--ink-secondary)]">MOE Models</span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className={`grid ${comprehensiveExams.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5`}>
               {comprehensiveExams.map((ex, idx) => (
                 <button
                   key={ex.examId}

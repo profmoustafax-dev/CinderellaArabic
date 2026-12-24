@@ -1,0 +1,816 @@
+{
+  "examId": "arabic-prep1-final-a",
+  "titleAr": "امتحان نهاية الفصل الدراسي الأول الرسمي (نموذج أ)",
+  "titleEn": "Final Model A",
+  "totalMarks": 30,
+  "suggestedMinutes": 90,
+  "source": "مواصفة وزارة التربية والتعليم المصرية — الصف الأول الإعدادي (الترم الأول ٢٠٢٦–٢٠٢٧ · نموذج أ)",
+  "sections": [
+    {
+      "sectionId": "fa-sec1-writing",
+      "titleEn": "Section 1: Written Expression (Autobiography)",
+      "titleAr": "أولاً: التعبير الكتابي — السيرة الذاتية (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "fa-q1",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-autobio",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 25,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي سيرتك الذاتية بعنوان «طموحي ومستقبلي في مصر» (بضمير المتكلم) متضمنةً: المقدمة والنشأة، الموهبة أو الهواية، التحدي أو الشعار الخاص، وخاتمة عن حلمك للوطن:"
+            }
+          ],
+          "writingChecklistAr": [
+            "ضمير المتكلم (أنا / وُلدتُ / أحلم)",
+            "الميلاد والنشأة أو التعليم",
+            "الموهبة أو الشعار الخاص",
+            "خاتمة وحلم مستقبلي لخدمة مصر"
+          ],
+          "minWords": 12,
+          "promptHintAr": "أنا طالبة في الصف الأول الإعدادي ولدت في مصر وأحب العلم والقراءة وأحلم بخدمة وطني",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "ضمير المتكلم والتعريف بالذات",
+                "any": [
+                  "انا",
+                  "ولدت",
+                  "اسمي",
+                  "احب",
+                  "احلم",
+                  "طالب",
+                  "شعار"
+                ]
+              },
+              {
+                "labelAr": "التعليم أو الموهبة أو التحدي",
+                "any": [
+                  "اعدادي",
+                  "مدرس",
+                  "قراء",
+                  "علم",
+                  "موهب",
+                  "اجتهاد",
+                  "تنظيم",
+                  "مثابر"
+                ]
+              },
+              {
+                "labelAr": "الحلم والخاتمة لخدمة مصر",
+                "any": [
+                  "مصر",
+                  "وطن",
+                  "مستقبل",
+                  "حلم",
+                  "هدف",
+                  "خدم",
+                  "ختام"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "أنا طالبة مصرية بالصف الأول الإعدادي، نشأتُ في أسرة تحب القراءة والعلم، وشعاري «بالمثابرة أصنع مستقبلي»، وختاماً أحلم أن أكون طبيبة رحيمة أخدم وطني مصر."
+          },
+          "interventionCardIds": [
+            "u1-l2b-c4",
+            "u3-l2b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة ذاتية مكتملة بضمير المتكلم (مقدمة + موضوع + خاتمة)."
+            }
+          ],
+          "explanationAr": "أولاً: التعبير الكتابي — نموذج أ."
+        }
+      ]
+    },
+    {
+      "sectionId": "fa-sec2-reading",
+      "titleEn": "Section 2: Prescribed & Unseen Reading",
+      "titleAr": "ثانياً: القراءة المقررة والمتحررة (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fa-q2",
+          "lessonId": "u1-l2a",
+          "kcId": "kc-u1-mansi-heroism",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 17,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «أسطورة مصرية: البطل أحمد منسي»: لماذا صعد الشهيد أحمد منسي إلى سطح المبنى في معركة كمين البرث؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ليشغل انتباه الإرهابيين ويمنح جنوده فرصة لنقل المصابين"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ليغادر الموقع ويترك زملاءه"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "لأنه لم يعرف طريق القرية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l2a-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "صعد لسطح المبنى ليشغل الإرهابيين ويحمي جنوده وينقذ المصابين."
+            }
+          ],
+          "explanationAr": "القراءة المقررة — الوحدة الأولى."
+        },
+        {
+          "itemId": "fa-q3",
+          "lessonId": "u3-l2a",
+          "kcId": "kc-u3-ibn-al-nafis",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 98,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «رحمة تداوي وعلم يضيء»: ما معنى «البِيمَارِسْتَان»، وإلى أين أوصى ابن النفيس بمكتبته الضخمة؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "المستشفى — وأوصى بمكتبته إلى مستشفى المنصوري لخدمة المرضى"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "القصر الملكي — وأوصى بمكتبته لأثرياء دمشق"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "المدرسة — ولم يترك أي كتب"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l2a-c2",
+            "u3-l2a-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "البيمارستان = المستشفى، وأوصى بمكتبته لمستشفى المنصوري."
+            }
+          ],
+          "explanationAr": "القراءة المقررة — الوحدة الثالثة."
+        },
+        {
+          "itemId": "fa-q4",
+          "lessonId": "u3-l3a",
+          "kcId": "kc-u3-human-tech",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 126,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "قراءة متحررة (من تقييم الوحدة ٣ ص ١٢٦): «أصبحت الرقمنة والخوارزميات تساعد الإنسان في الطب والتعليم وتوفير الوقت، ولكن يبقى الضمير الإنساني هو البوصلة التي توجّه هذه الأدوات للخير». ما الفكرة الرئيسة للفقرة؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "التكنولوجيا والرقمنة أدوات نافعة يوجّهها الضمير الإنساني نحو الخير"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يجب إلغاء التعليم والطب الرقمي تماماً"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الخوارزميات تغني الإنسان عن الأخلاق والضمير"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3a-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الرقمنة أدوات نافعة ولكن الضمير الإنساني هو البوصلة التي توجهها للخير."
+            }
+          ],
+          "explanationAr": "القراءة المتحررة من تقييم كتاب الوزارة ص ١٢٦."
+        }
+      ]
+    },
+    {
+      "sectionId": "fa-sec3-texts",
+      "titleEn": "Section 3: Poetry & Literary Appreciation",
+      "titleAr": "ثالثاً: النصوص الشعرية والتذوق الجمالي (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fa-q5",
+          "lessonId": "u1-l4",
+          "kcId": "kc-u1-tashbih",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 41,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «وجه الوطن» لفاروق جويدة: «عَلَى كُلِّ أَرْضٍ تَرَكْنَا عَلَامَةْ .. قِلَاعًا مِنَ النُّورِ تَحْمِي الكَرَامَةْ». ما المقصود بـ «قلاعاً من النور» وما أركان التشبيه في «الوطنُ كالأمِّ في الحنان»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إبداعات المصريين وعلمهم — والأركان الأربعة: المشبه والمشبه به والأداة ووجه الشبه"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الحصون الحجرية فقط — والتشبيه بلا مشبه به"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الصحراء الواسعة — وأسلوب استفهام"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l4-c1",
+            "u1-l4-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "قلاعاً من النور ترمز لإبداعات المصريين وحضارتهم، وللتشبيه ٤ أركان."
+            }
+          ],
+          "explanationAr": "نص وجه الوطن والتشبيه — الوحدة الأولى."
+        },
+        {
+          "itemId": "fa-q6",
+          "lessonId": "u2-l4",
+          "kcId": "kc-u2-poem-shabab",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 82,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «شباب اليوم.. صُنّاع الغد» لإبراهيم ناجي: «شَبَابٌ إِذَا نَامَتْ عُيُونٌ فَإِنَّنَا ۞ بَكَرْنَا بُكُورَ الطَّيْرِ نَسْتَقْبِلُ الفَجْرَا». ما العلاقة بين «نامت» و«بكرنا»، وإلام يرمز «بكور الطير»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تضاد يوضح المعنى ويؤكده — ويرمز إلى النشاط واليقظة وحب العمل"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ترادف — ويرمز إلى الكسل"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تعليل — ويرمز إلى الهجرة"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l4-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "بين «نامت» و«بكرنا» تضاد، و«بكور الطير» يدل على النشاط واليقظة."
+            }
+          ],
+          "explanationAr": "نص شباب اليوم — الوحدة الثانية."
+        },
+        {
+          "itemId": "fa-q7",
+          "lessonId": "u3-l4",
+          "kcId": "kc-u3-poem-dua",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 122,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «دعاء شاعرة» لجليلة رضا: «يَا رَبِّ هَبْ لِلرَّوْضِ بَهْجَتَهُ وَلِلزَّهْرِ العَبِيرْ». ما معنى «الرَّوْض»، وما نوع الصورة الحسية في «العَبِير»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الروض: البستان والحديقة المزهرة — والعبير: صورة حسية شمّية"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الروض: الجبل — والعبير: صورة لمسية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الروض: النهر الصغير — والعبير: صورة ذوقية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l4-c2",
+            "u2-l4-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الروض = البستان (ج: الرياض)، والعبير = الرائحة الطيبة (صورة شمّية)."
+            }
+          ],
+          "explanationAr": "نص دعاء شاعرة والصور الحسية."
+        }
+      ]
+    },
+    {
+      "sectionId": "fa-sec4-grammar",
+      "titleEn": "Section 4: Comprehensive Grammar (Nahw)",
+      "titleAr": "رابعاً: القواعد النحوية الشاملة (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fa-q8",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "irab_stepper",
+          "difficulty": 0.25,
+          "sourcePage": 102,
+          "figureAsset": "art/final-a-grammar-map.svg",
+          "figureAlt": "خريطة النحو الشاملة لنموذج أ",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي الخريطة النحوية ثم أعربي الكلمة التي تحتها خط في الجملة التالية:"
+            }
+          ],
+          "irabSentenceAr": "جَعَلَ العِلْمُ المُسْتَحِيلَ مُمْكِنًا.",
+          "irabTargetWord": "مُمْكِنًا",
+          "irabRoleOptions": [
+            "مفعول به ثانٍ",
+            "مفعول به أول",
+            "فاعل",
+            "خبر"
+          ],
+          "irabCorrectRole": "مفعول به ثانٍ",
+          "irabSignOptions": [
+            "منصوب وعلامة نصبه الفتحة",
+            "مرفوع وعلامة رفعه الضمة",
+            "مجرور وعلامة جره الكسرة"
+          ],
+          "irabCorrectSign": "منصوب وعلامة نصبه الفتحة",
+          "irabFullAccepted": [
+            "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+            "مفعول به ثاني منصوب وعلامة نصبه الفتحة",
+            "مفعول به ثان منصوب بالفتحة"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«مُمْكِنًا»: مفعول به ثانٍ منصوب وعلامة نصبه الفتحة الظاهرة."
+            }
+          ],
+          "explanationAr": "فعل التحويل «جعل» ينصب مفعولين."
+        },
+        {
+          "itemId": "fa-q9",
+          "lessonId": "u1-l3b",
+          "kcId": "kc-u1-mujarrad-mazid",
+          "format": "tap_extract",
+          "difficulty": 0.3,
+          "sourcePage": 34,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "استخرجي بالضغط المباشر على الفعل الثلاثي المزيد بثلاثة أحرف:"
+            }
+          ],
+          "extractRuleLabelAr": "فعلاً ثلاثياً مزيداً بـ ٣ أحرف (أ، س، ت)",
+          "passageTokens": [
+            "بَذَلَ",
+            "المُجْتَهِدُ",
+            "جُهْدَهُ",
+            "حَتَّى",
+            "اسْتَخْرَجَ",
+            "كُنُوزَ",
+            "المَعْرِفَةِ"
+          ],
+          "extractTargetIndices": [
+            4
+          ],
+          "interventionCardIds": [
+            "u1-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«اسْتَخْرَجَ» أصله «خَرَجَ» مزيد بالألف والسين والتاء."
+            }
+          ],
+          "explanationAr": "المجرد والمزيد — الوحدة الأولى."
+        },
+        {
+          "itemId": "fa-q10",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 103,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ النحوي في الجملة التالية:"
+            }
+          ],
+          "passageTokens": [
+            "عَلِمْتُ",
+            "ذو",
+            "الأخلاقِ",
+            "مُحْتَرَمًا",
+            "بين",
+            "زملائه"
+          ],
+          "wrongTokenIndex": 1,
+          "acceptedCorrections": [
+            "ذا",
+            "ذَا"
+          ],
+          "supportCorrections": [
+            "ذا",
+            "ذو",
+            "ذي"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «ذَا» لأنه مفعول به أول منصوب بالألف (من الأسماء الخمسة)."
+            }
+          ],
+          "explanationAr": "نصب الأسماء الخمسة مع ظنّ وأخواتها."
+        },
+        {
+          "itemId": "fa-q11",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-grammar-review",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 115,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "احذفي «حَسِبْتُ» من جملة «حَسِبْتُكَ قَادِرًا عَلَى التَّفَوُّقِ» واكتبي الجملة صحيحة:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أَنْتَ قَادِرٌ عَلَى التَّفَوُّقِ"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أَنْتَ قَادِرًا عَلَى التَّفَوُّقِ"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "إِنَّكَ قَادِرٌ عَلَى التَّفَوُّقِ"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "عند حذف الفعل والفاعل يعود الضمير منفصلاً «أنتَ» والخبر مرفوعاً «قادرٌ»."
+            }
+          ],
+          "explanationAr": "المراجعة الشاملة للنحو ص ١١٥."
+        }
+      ]
+    },
+    {
+      "sectionId": "fa-sec5-spelling",
+      "titleEn": "Section 5: Dictation, Spelling & Calligraphy",
+      "titleAr": "خامساً: الإملاء والخط (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fa-q12",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 104,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "الإملاء: اكتبي الكلمة الناقصة بالهمزة الصحيحة على الياء:"
+            }
+          ],
+          "dictationSpeechAr": "تَشْرُقُ الشَّمْسُ فَوْقَ الشَّوَاطِئِ المِصْرِيَّةِ. اكتبي كلمة الشَّوَاطِئ.",
+          "dictationPromptHintAr": "تُطِلُّ مِصْرُ عَلَى أَجْمَلِ الشَّوَاطِـ(ـ؟ـ) — اكتبي كلمة «الشواطئ» بالهمزة الصحيحة:",
+          "acceptedAnswers": [
+            "الشواطئ",
+            "الشَّوَاطِئ",
+            "شواطئ",
+            "شَوَاطِئ"
+          ],
+          "dictationWordBank": [
+            "الشواطئ",
+            "الشواطء",
+            "الشواطأ",
+            "الشواطؤ"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«الشَّوَاطِئ» — همزة متطرفة بعد طاء مكسورة فتُكتب على ياء."
+            }
+          ],
+          "explanationAr": "الهمزة المتطرفة على الياء ص ١٠٤."
+        },
+        {
+          "itemId": "fa-q13",
+          "lessonId": "u2-l3b",
+          "kcId": "kc-u2-hamza-waw",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 76,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ الإملائي في الهمزة المتوسطة:"
+            }
+          ],
+          "passageTokens": [
+            "لا",
+            "تأجل",
+            "عمل",
+            "اليوم",
+            "إلى",
+            "الغد"
+          ],
+          "wrongTokenIndex": 1,
+          "acceptedCorrections": [
+            "تؤجل",
+            "تُؤَجِّل",
+            "تُؤَجِّلْ"
+          ],
+          "supportCorrections": [
+            "تؤجل",
+            "تأجل",
+            "تئجل"
+          ],
+          "interventionCardIds": [
+            "u2-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «تُؤَجِّل» — همزة مفتوحة بعد ضم فتُكتب على واو."
+            }
+          ],
+          "explanationAr": "تطبيقات الهمزة على الواو ص ٧٦."
+        },
+        {
+          "itemId": "fa-q14",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 116,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "قواعد الإملاء والخط: أي جملة كُتبت جميع همزاتها كتابة إملائية صحيحة ١٠٠٪ لتُنسَخ بخطي النسخ والرقعة؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "نَشَأَ إِنْسَانُ مِصْرَ بِتَفَاؤُلٍ فِي بِيئَةٍ مُضِيئَةٍ بِالعِلْمِ."
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "نشئ أنسان مصر بتفائل في بيأة مضيأة بالعلم."
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "نشؤ إنسان مصر بتفاأل في بيءة مضيءة بالعلم."
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "نشأ (ألف) · إنسان (تحت الألف) · تفاؤل (واو) · بيئة ومضيئة (على نبرة بعد مد ياء)."
+            }
+          ],
+          "explanationAr": "دمج الهمزات الثلاث في جملة الخط والإملاء."
+        }
+      ]
+    }
+  ]
+}

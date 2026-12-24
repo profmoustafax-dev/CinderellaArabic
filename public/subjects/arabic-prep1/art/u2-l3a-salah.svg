@@ -25,12 +25,12 @@
 
   <rect x="184" y="124" width="164" height="50" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
   <text x="266" y="144" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#D97706">إنجاز الأندية</text>
-  <text x="266" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">دوري الأبطال والدوري الإنجليزي ٢٠١٩م</text>
+  <text x="266" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#0F172A">دوري الأبطال والدوري الإنجليزي ٢٠١٩م</text>
 
   <rect x="12" y="124" width="164" height="50" rx="11" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/>
   <text x="94" y="144" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#E11D48">القيم الملهمة</text>
-  <text x="94" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">التفوق · الإيثار · التواضع · خدمة بلده</text>
+  <text x="94" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.9" font-weight="700" fill="#0F172A">التفوق · الإيثار · التواضع · خدمة بلده</text>
   <rect x="12" y="184" width="336" height="26" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
-  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#312E81">الحلم الكبير يبدأ من قرية بسيطة بالعمل الجاد والانضباط</text>
+  <text x="180" y="200.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#312E81">الحلم الكبير يبدأ من قرية بسيطة بالعمل الجاد والانضباط</text>
   
 </svg>

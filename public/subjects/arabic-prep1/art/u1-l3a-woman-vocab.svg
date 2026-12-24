@@ -17,7 +17,7 @@
   
   <rect x="184" y="66" width="164" height="50" rx="11" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
   <text x="266" y="86" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#4F46E5">آسر / النفيس</text>
-  <text x="266" y="105" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">آسر: جذاب · النفيس: الثمين (ض: الرخيص)</text>
+  <text x="266" y="105" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.9" font-weight="700" fill="#0F172A">آسر: جذاب · النفيس: الثمين (ض: الرخيص)</text>
 
   <rect x="12" y="66" width="164" height="50" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
   <text x="94" y="86" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#059669">لوّحت / ضوى</text>
@@ -29,8 +29,8 @@
 
   <rect x="12" y="124" width="164" height="50" rx="11" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/>
   <text x="94" y="144" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#E11D48">الجموع والمفرد</text>
-  <text x="94" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">كرائم (كريمة) · فطرة (فِطَر) · سنابل (سنبلة)</text>
+  <text x="94" y="163" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.4" font-weight="700" fill="#0F172A">كرائم (كريمة) · فطرة (فِطَر) · سنابل (سنبلة)</text>
   <rect x="12" y="184" width="336" height="26" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
-  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#312E81">ركّزي على التضاد في الفقرة: «تأخذ ≠ تعطي» و«أعطت ≠ أخذت»</text>
+  <text x="180" y="200.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#312E81">ركّزي على التضاد في الفقرة: «تأخذ ≠ تعطي» و«أعطت ≠ أخذت»</text>
   
 </svg>

@@ -22,6 +22,18 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Dynamically scales SVG font-size for long Arabic strings (ignoring combining diacritics)
+ * so text always sits comfortably inside its rounded box with clean padding.
+ */
+function fitFont(text: string, maxWidthPx: number, baseSize: number, minSize = 7.4): string {
+  const visibleLen = Math.max(1, text.replace(/[\u064B-\u065F\u0670\u0640]/g, '').length);
+  const estWidth = visibleLen * baseSize * 0.49;
+  if (estWidth <= maxWidthPx) return String(baseSize);
+  const scaled = Math.max(minSize, (maxWidthPx / (visibleLen * 0.49)));
+  return scaled.toFixed(1);
+}
+
 function wrapSvg(titleAr: string, badgeAr: string, bodySvg: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="${esc(titleAr)}">
@@ -35,9 +47,9 @@ function wrapSvg(titleAr: string, badgeAr: string, bodySvg: string): string {
   <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
   <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
   <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
-  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(titleAr)}</text>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(titleAr, 232, 11.5, 8.5)}" font-weight="800" fill="#FFFFFF">${esc(titleAr)}</text>
   <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
-  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#4338CA">${esc(badgeAr)}</text>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(badgeAr, 130, 9.5, 7.6)}" font-weight="700" fill="#4338CA">${esc(badgeAr)}</text>
   ${bodySvg}
 </svg>`;
 }
@@ -58,24 +70,24 @@ function twoColSvg(cfg: {
   <!-- Right Column (Emerald) -->
   <rect x="184" y="66" width="164" height="114" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
   <rect x="184" y="66" width="164" height="26" rx="12" fill="#059669"/>
-  <text x="266" y="83" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(cfg.rightTitle)}</text>
-  <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#065F46">${esc(cfg.rightSub)}</text>
-  <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[0])}</text>
-  <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[1])}</text>
-  <text x="266" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#047857">${esc(cfg.rightLines[2])}</text>
+  <text x="266" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.rightTitle, 148, 11.5, 8.4)}" font-weight="800" fill="#FFFFFF">${esc(cfg.rightTitle)}</text>
+  <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.rightSub, 148, 9.5, 7.6)}" font-weight="700" fill="#065F46">${esc(cfg.rightSub)}</text>
+  <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.rightLines[0], 148, 9.5, 7.6)}" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[0])}</text>
+  <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.rightLines[1], 148, 9.5, 7.6)}" font-weight="700" fill="#0F172A">${esc(cfg.rightLines[1])}</text>
+  <text x="266" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.rightLines[2], 148, 9.5, 7.6)}" font-weight="700" fill="#047857">${esc(cfg.rightLines[2])}</text>
 
   <!-- Left Column (Indigo/Rose) -->
   <rect x="12" y="66" width="164" height="114" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
   <rect x="12" y="66" width="164" height="26" rx="12" fill="#E11D48"/>
-  <text x="94" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="11.5" font-weight="800" fill="#FFFFFF">${esc(cfg.leftTitle)}</text>
-  <text x="94" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#9F1239">${esc(cfg.leftSub)}</text>
-  <text x="94" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[0])}</text>
-  <text x="94" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[1])}</text>
-  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#BE123C">${esc(cfg.leftLines[2])}</text>
+  <text x="94" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.leftTitle, 148, 11.5, 8.4)}" font-weight="800" fill="#FFFFFF">${esc(cfg.leftTitle)}</text>
+  <text x="94" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.leftSub, 148, 9.5, 7.6)}" font-weight="700" fill="#9F1239">${esc(cfg.leftSub)}</text>
+  <text x="94" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.leftLines[0], 148, 9.5, 7.6)}" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[0])}</text>
+  <text x="94" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.leftLines[1], 148, 9.5, 7.6)}" font-weight="700" fill="#0F172A">${esc(cfg.leftLines[1])}</text>
+  <text x="94" y="168" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.leftLines[2], 148, 9.5, 7.6)}" font-weight="700" fill="#BE123C">${esc(cfg.leftLines[2])}</text>
 
   <!-- Footer Golden Tip -->
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.footerTip, 314, 10.2, 7.4)}" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -96,10 +108,10 @@ function threePillarsSvg(cfg: {
       return `
   <rect x="${x}" y="66" width="106" height="112" rx="12" fill="${p.bg}" stroke="${p.border}" stroke-width="1.5"/>
   <rect x="${x}" y="66" width="106" height="26" rx="12" fill="${p.color}"/>
-  <text x="${cx}" y="83" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11" font-weight="800" fill="#FFFFFF">${esc(p.head)}</text>
-  <text x="${cx}" y="114" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(p.line1)}</text>
+  <text x="${cx}" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(p.head, 94, 11, 8.0)}" font-weight="800" fill="#FFFFFF">${esc(p.head)}</text>
+  <text x="${cx}" y="114" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(p.line1, 94, 10.2, 7.5)}" font-weight="800" fill="#0F172A">${esc(p.line1)}</text>
   <line x1="${x + 14}" y1="126" x2="${x + 92}" y2="126" stroke="${p.border}" stroke-width="1" stroke-dasharray="3 2"/>
-  <text x="${cx}" y="148" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10" font-weight="700" fill="#334155">${esc(p.line2)}</text>
+  <text x="${cx}" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(p.line2, 94, 9.8, 7.4)}" font-weight="700" fill="#334155">${esc(p.line2)}</text>
   <circle cx="${cx}" cy="166" r="8" fill="${p.color}" opacity="0.18"/>
   <text x="${cx}" y="170" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="800" fill="${p.color}">${i + 1}</text>`;
     })
@@ -108,7 +120,7 @@ function threePillarsSvg(cfg: {
   const body = `
   ${cards}
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.footerTip, 314, 10.2, 7.4)}" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -135,8 +147,8 @@ function pipelineSvg(cfg: {
   <rect x="${x}" y="68" width="100" height="68" rx="12" fill="#FFFFFF" stroke="${colors[i]}" stroke-width="1.8"/>
   <circle cx="${x + 86}" cy="82" r="10" fill="${colors[i]}"/>
   <text x="${x + 86}" y="86" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="800" fill="#FFFFFF">${esc(s.num)}</text>
-  <text x="${cx - 4}" y="99" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(s.head)}</text>
-  <text x="${cx}" y="121" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#475569">${esc(s.sub)}</text>`;
+  <text x="${cx - 4}" y="99" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(s.head, 82, 10.2, 7.5)}" font-weight="800" fill="#0F172A">${esc(s.head)}</text>
+  <text x="${cx}" y="121" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(s.sub, 90, 9.2, 7.4)}" font-weight="700" fill="#475569">${esc(s.sub)}</text>`;
     })
     .join('\n');
 
@@ -148,11 +160,11 @@ function pipelineSvg(cfg: {
 
   <!-- Example Bar -->
   <rect x="12" y="144" width="336" height="30" rx="10" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
-  <text x="180" y="163" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11" font-weight="800" fill="#312E81">${esc(cfg.exampleAr)}</text>
+  <text x="180" y="162.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.exampleAr, 314, 10.6, 7.5)}" font-weight="800" fill="#312E81">${esc(cfg.exampleAr)}</text>
 
   <!-- Trap Bar -->
   <rect x="12" y="182" width="336" height="28" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
-  <text x="180" y="200" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#9F1239">${esc(cfg.trapAr)}</text>
+  <text x="180" y="199.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.trapAr, 314, 10.2, 7.4)}" font-weight="800" fill="#9F1239">${esc(cfg.trapAr)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -177,19 +189,20 @@ function annotatedQuoteSvg(cfg: {
   const tagSvg = cols
     .map((t, i) => {
       const p = positions[i];
+      const fullTag = `${t.label}: ${t.value}`;
       return `
   <rect x="${p.x}" y="${p.y}" width="${w}" height="28" rx="9" fill="${t.bg}" stroke="${t.color}" stroke-width="1.2"/>
-  <text x="${p.x + w / 2}" y="${p.y + 18}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.2" font-weight="800" fill="${t.color}">${esc(t.label)}: <tspan fill="#0F172A" font-weight="700">${esc(t.value)}</tspan></text>`;
+  <text x="${p.x + w / 2}" y="${p.y + 18}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(fullTag, 148, 9.2, 7.4)}" font-weight="800" fill="${t.color}">${esc(t.label)}: <tspan fill="#0F172A" font-weight="700">${esc(t.value)}</tspan></text>`;
     })
     .join('\n');
 
   const body = `
   <rect x="12" y="64" width="336" height="46" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.6"/>
-  <text x="180" y="${cfg.quoteLine2 ? 84 : 92}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="12" font-weight="800" fill="#1E1B4B">${esc(cfg.quoteLine1)}</text>
-  ${cfg.quoteLine2 ? `<text x="180" y="102" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="11.5" font-weight="700" fill="#4338CA">${esc(cfg.quoteLine2)}</text>` : ''}
+  <text x="180" y="${cfg.quoteLine2 ? 84 : 92}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.quoteLine1, 314, 11.8, 7.8)}" font-weight="800" fill="#1E1B4B">${esc(cfg.quoteLine1)}</text>
+  ${cfg.quoteLine2 ? `<text x="180" y="102" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.quoteLine2, 314, 11.2, 7.6)}" font-weight="700" fill="#4338CA">${esc(cfg.quoteLine2)}</text>` : ''}
   ${tagSvg}
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.footerTip, 314, 10.2, 7.4)}" font-weight="800" fill="#92400E">${esc(cfg.footerTip)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -213,15 +226,15 @@ function fourGridSvg(cfg: {
       const p = pos[i];
       return `
   <rect x="${p.x}" y="${p.y}" width="164" height="50" rx="11" fill="${c.bg}" stroke="${c.color}" stroke-width="1.4"/>
-  <text x="${p.x + 82}" y="${p.y + 20}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="10.5" font-weight="800" fill="${c.color}">${esc(c.head)}</text>
-  <text x="${p.x + 82}" y="${p.y + 39}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="9.2" font-weight="700" fill="#0F172A">${esc(c.detail)}</text>`;
+  <text x="${p.x + 82}" y="${p.y + 20}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(c.head, 148, 10.5, 7.8)}" font-weight="800" fill="${c.color}">${esc(c.head)}</text>
+  <text x="${p.x + 82}" y="${p.y + 39}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(c.detail, 148, 9.2, 7.4)}" font-weight="700" fill="#0F172A">${esc(c.detail)}</text>`;
     })
     .join('\n');
 
   const body = `
   ${items}
   <rect x="12" y="184" width="336" height="26" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
-  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#312E81">${esc(cfg.footerTip)}</text>
+  <text x="180" y="200.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.footerTip, 314, 10.2, 7.4)}" font-weight="800" fill="#312E81">${esc(cfg.footerTip)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -249,17 +262,17 @@ function examMapSvg(cfg: {
   <rect x="${p.x}" y="${p.y}" width="106" height="64" rx="12" fill="#FFFFFF" stroke="${n.color}" stroke-width="1.8"/>
   <circle cx="${cx}" cy="${p.y + 16}" r="10" fill="${n.color}"/>
   <text x="${cx}" y="${p.y + 20}" text-anchor="middle" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#FFFFFF">${esc(n.num)}</text>
-  <text x="${cx}" y="${p.y + 41}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#0F172A">${esc(n.label)}</text>
-  <text x="${cx}" y="${p.y + 56}" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="9.5" font-weight="700" fill="#475569">${esc(n.sub)}</text>`;
+  <text x="${cx}" y="${p.y + 41}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(n.label, 94, 10.2, 7.5)}" font-weight="800" fill="#0F172A">${esc(n.label)}</text>
+  <text x="${cx}" y="${p.y + 56}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(n.sub, 94, 9.2, 7.4)}" font-weight="700" fill="#475569">${esc(n.sub)}</text>`;
     })
     .join('\n');
 
   const body = `
   <rect x="86" y="64" width="188" height="32" rx="12" fill="#4F46E5"/>
-  <text x="180" y="84" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="12" font-weight="800" fill="#FFFFFF">${esc(cfg.centerLabel)}</text>
+  <text x="180" y="84" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.centerLabel, 172, 11.5, 8.2)}" font-weight="800" fill="#FFFFFF">${esc(cfg.centerLabel)}</text>
   ${nodeSvg}
   <rect x="12" y="184" width="336" height="26" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
-  <text x="180" y="201" text-anchor="middle" direction="rtl" font-family="${FONT}" font-size="10.5" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
+  <text x="180" y="200.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="${FONT}" font-size="${fitFont(cfg.footerTip, 314, 10.2, 7.4)}" font-weight="800" fill="#065F46">${esc(cfg.footerTip)}</text>
   `;
   return wrapSvg(cfg.titleAr, cfg.badgeAr, body);
 }
@@ -709,6 +722,390 @@ export function generateAllWhiteboards(outDir: string): string[] {
         { num: '٣', label: 'مضعّف', sub: 'مثل: مدّ · زلزل', color: '#D97706' },
       ],
       footerTip: 'استعيني بالخريطة لتصنيف الأفعال والهمزة على الواو بدقة',
+    }),
+
+    // ================= BATCH 2: UNIT 2 REMAINDER (8 WHITEBOARDS) =================
+    'u2-l3b-mutal-types.svg': threePillarsSvg({
+      titleAr: 'أنواع الفعل المعتل (فيه ا · و · ي)',
+      badgeAr: 'وحدة ٢ · نحو ص ٧٤',
+      pillars: [
+        { head: '١. مثال', line1: 'أوله حرف علة', line2: 'وَجَدَ · وَعَدَ · وَقَفَ', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٢. أجوف', line1: 'وسطه حرف علة', line2: 'قَالَ · نَالَ · صَانَ', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٣. ناقص', line1: 'آخره حرف علة', line2: 'سَعَى · رَضِيَ · بَنَى', color: '#E11D48', bg: '#FFF1F2', border: '#FDA4AF' },
+      ],
+      footerTip: 'احفظي مكان حرف العلة في الماضي مع «هو»: أول = مثال · نص = أجوف · آخر = ناقص!',
+    }),
+    'u2-l3b-mutal-traps.svg': pipelineSvg({
+      titleAr: 'فخوخ الامتحان في الفعل المعتل',
+      badgeAr: 'وحدة ٢ · نحو ص ٧٥',
+      steps: [
+        { num: '١', head: 'هاتي الماضي', sub: 'اسْعَ ← سَعَى' },
+        { num: '٢', head: 'شيلي الضمير', sub: 'رَضِيَتْ ← رَضِيَ' },
+        { num: '٣', head: 'احكمي بدقة', sub: 'اتَّفَقَ ← وَفَقَ (مثال)' },
+      ],
+      exampleAr: '«صُنْ» ← صَانَ (أجوف) · «احْمُوا» ← حَمَى (ناقص) · «اتَّفَقَ» ← وَفَقَ (مثال!)',
+      trapAr: 'انتبهي: «رَضِيَتْ» ناقص مش أجوف · و«اسْعَ» ناقص مش مهموز!',
+    }),
+    'u2-l3b-hamza-waw-apps.svg': fourGridSvg({
+      titleAr: 'تطبيقات وتصويب الهمزة على الواو',
+      badgeAr: 'وحدة ٢ · إملاء ص ٧٦',
+      cells: [
+        { head: 'ضمة بعد فتح/مد', detail: 'هَؤُلاء · التَّفَاؤُل · يَؤُمّ', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'سكون بعد ضم', detail: 'يُؤْمِن · رُؤْيَة · يُؤْخَذ · لُؤْلُؤ', color: '#059669', bg: '#ECFDF5' },
+        { head: 'فتحة بعد ضم', detail: 'تُؤَلِّمُه · يُؤَرِّق · سُؤَال · فُؤَاد', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'تصويب الأخطاء', detail: 'تألمه ← تُؤلمه · لتأمن ← لِتُؤمِن', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'تذكّري: لو شفتي ضمة من غير كسرة = الهمزة تقعد على واو (ؤ) فوراً!',
+    }),
+    'u2-l3b-bio-models.svg': fourGridSvg({
+      titleAr: 'نماذج السيرة الغيرية في الوحدة ٢',
+      badgeAr: 'وحدة ٢ · تعبير كتابي ص ٧٨',
+      cells: [
+        { head: 'طه حسين', detail: 'عميد الأدب العربي · كتاب الأيام (١٨٨٩–١٩٧٣)', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'أم كلثوم', detail: 'كوكب الشرق · طماي الزهايرة (١٨٩٨–١٩٧٥)', color: '#059669', bg: '#ECFDF5' },
+        { head: 'محمد علي رشوان', detail: 'أولمبياد ١٩٨٤ · جائزة اللعب النظيف', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'مصطفى مشرفة', detail: 'أينشتاين العرب · عالم الفيزياء والنسبية', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'السيرة الغيرية = ضمير الغائب (هو/هي) + مولد ونشأة + إنجازات + تحديات + درس مستفاد',
+    }),
+    'u2-l4-shabab-verses.svg': annotatedQuoteSvg({
+      titleAr: 'شباب اليوم.. صُنّاع الغد (إبراهيم ناجي)',
+      badgeAr: 'وحدة ٢ · نص شعري ص ٨٢',
+      quoteLine1: 'أَجَلْ، إِنَّ ذَا يَوْمٌ لِمَنْ يَفْتَدِي مِصْرَا ۞ فَمِصْرُ هِيَ المِحْرَابُ وَالجَنَّةُ الكُبْرَى',
+      quoteLine2: 'حَلَفْنَا نُوَلِّي وَجْهَنَا شَطْرَ حُبِّهَا ۞ وَنُنْفِدُ فِيهِ الصَّبْرَ وَالجُهْدَ وَالعُمْرَا',
+      tags: [
+        { label: 'المحراب والجنة', value: 'تشبيه للقداسة والخيرات', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'علاقة الشطر الثاني', value: 'تعليل لما قبله', color: '#059669', bg: '#ECFDF5' },
+        { label: 'شطر / ننفد', value: 'نحو / نبذل ونفني', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'حلفنا نولي وجهنا', value: 'يدل على الإخلاص للوطن', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'إبراهيم ناجي: طبيب وشاعر مصري (١٨٩٨–١٩٥٣) · من دواوينه: وراء الغمام والطائر الجريح',
+    }),
+    'u2-l4-shabab-glory.svg': annotatedQuoteSvg({
+      titleAr: 'عزيمة الشباب ونشاطهم (الأبيات ٣–٦)',
+      badgeAr: 'وحدة ٢ · نص شعري ص ٨٢',
+      quoteLine1: 'تَعَالَوْا نَقُلْ لِلصَّعْبِ أَهْلًا؛ فَإِنَّنَا ۞ شَبَابٌ أَلِفْنَا الصَّعْبَ وَالمَطْلَبَ الوَعْرَا',
+      quoteLine2: 'بَكَرْنَا بُكُورَ الطَّيْرِ نَسْتَقْبِلُ الفَجْرَا ۞ وَمَنْ يَغْتَدِي لِلنَّصْرِ يَنْتَزِعِ النَّصْرَا',
+      tags: [
+        { label: 'نقل للصعب أهلاً', value: 'تصوير الصعب بضيف يُرحّب به', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'بكرنا بكور الطير', value: 'يدل على النشاط واليقظة', color: '#059669', bg: '#ECFDF5' },
+        { label: 'نامت × بكرنا', value: 'تضاد يوضح المعنى ويؤكده', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'نستقبل الفجرا', value: 'تصوير الفجر بضيف لحب العمل', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'الشباب يواجه الصعاب بشجاعة ويستيقظ مبكراً كالطير لينتزع النصر والمجد!',
+    }),
+    'u2-l4-shabab-beauty.svg': fourGridSvg({
+      titleAr: 'مفردات ومواطن جمال «شباب اليوم»',
+      badgeAr: 'وحدة ٢ · مفردات ص ٨٣',
+      cells: [
+        { head: 'شباب النيل', detail: 'نداء للتعظيم · حُذفت الأداة للقرب', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'الوعر × السهل', detail: 'الوعر: الصعب · ألفنا: اعتدنا', color: '#059669', bg: '#ECFDF5' },
+        { head: 'حومة المجد', detail: 'حومة: ساحة وميدان (ج: حومات)', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'أجل / يغتدي', detail: 'أجل: نعم (ض: لا) · يغتدي: يبكّر', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'تذكّري حذف أداة النداء في «شباب النيل» = يدل على قرب الشباب من قلب الشاعر',
+    }),
+    'u2-l4-sensory-images.svg': fourGridSvg({
+      titleAr: 'الصور الحسية الخمس (التذوق الجمالي)',
+      badgeAr: 'وحدة ٢ · بلاغة ص ٨٥',
+      cells: [
+        { head: '١. بصرية (النظر)', detail: 'أشرقت الشمس · لمعان النجوم', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: '٢. سمعية (الأذن)', detail: 'زقزقة العصافير · حفيف الشجر', color: '#059669', bg: '#ECFDF5' },
+        { head: '٣. شمّية (الأنف)', detail: 'رائحة الزهور · عبير الطعام', color: '#D97706', bg: '#FFFBEB' },
+        { head: '٤ و٥. لمسية وذوقية', detail: 'برودة الماء / حلاوة التوت اللذيذ', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'اسألي نفسك: بأي حاسة أدركتُ الصورة؟ عين=بصرية · أذن=سمعية · أنف=شمية · يد=لمسية · لسان=ذوقية',
+    }),
+
+    // ================= BATCH 2: UNIT 3 (22 WHITEBOARDS) =================
+    'u3-l1-amer-box.svg': threePillarsSvg({
+      titleAr: 'صندوق الأستاذ عامر — دروس من الحياة',
+      badgeAr: 'وحدة ٣ · استماع ص ٩٣ و١٣٤',
+      pillars: [
+        { head: '١. كريم', line1: 'زميله وقع وتبعثرت كتبه', line2: 'ساعده ورفض السخرية', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٢. مريم', line1: 'أختها كسرت غرضها خطأً', line2: 'سامحتها وشرحت بهدوء', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٣. مصطفى', line1: 'رجل مسن يحمل أشياء ثقيلة', line2: 'أعانه فوراً دون أن يطلب', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: '«الكلمات التي نكتبها جميلة، لكن الأجمل أن نعيشها في حياتنا» — الأستاذ عامر',
+    }),
+    'u3-l1-life-values.svg': fourGridSvg({
+      titleAr: 'حِكم الأستاذ عامر وقصة يوسف والطفل',
+      badgeAr: 'وحدة ٣ · قيم إنسانية ص ١٣٤–١٣٥',
+      cells: [
+        { head: 'قلب كريم الطيب', detail: 'الضحك والسخرية من الآخرين لا يليق', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'حكمة التسامح (مريم)', detail: 'مَن يسامح يكسب القلوب قبل المواقف', color: '#059669', bg: '#ECFDF5' },
+        { head: 'المبادرة (مصطفى)', detail: 'من يعين غيره بلا طلب صاحب خلق نبيل', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'قصة يوسف (المتحرر)', detail: 'ساعد الطفل التائه لقسم الشرطة وطمأنه', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'ترك الأستاذ عامر الصندوق مفتوحاً ليبقى درس الحياة في القلوب لا الكراسات فقط!',
+    }),
+    'u3-l1-listening-recap.svg': pipelineSvg({
+      titleAr: 'خريطة إجابة نص الاستماع في الامتحان',
+      badgeAr: 'وحدة ٣ · مهارة الاستماع',
+      steps: [
+        { num: '١', head: 'الفكرة العامة', sub: 'الأخلاق بالفعل لا القول' },
+        { num: '٢', head: 'الشخصيات', sub: 'عامر · كريم · مريم · مصطفى' },
+        { num: '٣', head: 'القيم العملية', sub: 'التعاون · التسامح · الرحمة' },
+      ],
+      exampleAr: 'لماذا ترك الأستاذ الصندوق مفتوحاً؟ ليبقى درس الحياة مفتوحاً في قلوب الطلاب كل يوم',
+      trapAr: 'انتبهي: لا تخلطي بين موقف مريم (التسامح مع أختها) وموقف كريم (مساعدة زميله)!',
+    }),
+    'u3-l2a-nafis-circulation.svg': pipelineSvg({
+      titleAr: 'ابن النفيس — مكتشف الدورة الدموية الصغرى',
+      badgeAr: 'وحدة ٣ · قراءة ص ٩٨',
+      steps: [
+        { num: '١', head: 'القلب', sub: 'يضخ الدم نحو الرئتين' },
+        { num: '٢', head: 'الرئتان', sub: 'يتنقّى الدم فيهما بالأكسجين' },
+        { num: '٣', head: 'العودة للقلب', sub: 'يرجع الدم نقياً للجسم' },
+      ],
+      exampleAr: 'خالف «جالينوس» بجرأة علمية ووصف الدورة الدموية الصغرى قبل الغرب بقرون!',
+      trapAr: 'كان باحثاً ناقداً لا يقبل أي فكرة علمية إلا بعد «التمحيص» (التدقيق والتجربة)',
+    }),
+    'u3-l2a-nafis-bimaristan.svg': twoColSvg({
+      titleAr: 'ابن النفيس: علم يضيء ورحمة تداوي',
+      badgeAr: 'وحدة ٣ · قراءة ص ٩٨',
+      rightTitle: 'العالِم الموسوعي',
+      rightSub: 'وُلد في دمشق',
+      rightLines: ['جمع الطب والفلسفة والفقه', 'باحث ناقد لا يقلّد بلا دليل', 'الطبيب يجمع: العقل والعلم والرحمة'],
+      leftTitle: 'الإنسان الرحيم',
+      leftSub: 'البيمارستان الناصري بالقاهرة',
+      leftLines: ['رئيس أطباء البيمارستان الناصري', 'علاج الفقراء مجاناً نفسياً وجسدياً', 'أوصى بمكتبته لمستشفى المنصوري'],
+      footerTip: 'لم يكن طبيب قصر أو «أُبّهة» (تفاخر) بل وهب علمه وكتبه لخدمة المرضى من بعده',
+    }),
+    'u3-l2a-nafis-vocab.svg': fourGridSvg({
+      titleAr: 'كنز مفردات «رحمة تداوي وعلم يضيء»',
+      badgeAr: 'وحدة ٣ · مفردات ص ٩٩–١٠٠',
+      cells: [
+        { head: 'بزغ / تخفت', detail: 'بزغ: ظهر (ض: خفي) · تخفت: تضعف', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'البيمارستان', detail: 'كلمة فارسية تعني المستشفى', color: '#059669', bg: '#ECFDF5' },
+        { head: 'البلاء / أُبّهة', detail: 'البلاء: الشدة · أُبّهة: تفاخر', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'تمحيص / تُوهَب', detail: 'تمحيص: تدقيق · تُوهَب: تُمنح (ض: تُمنع)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'جمع «دَرْب»: دُروب · ومضاد «المرونة»: الجمود · ومعنى «تحتفي / تُعنى»: تهتم!',
+    }),
+    'u3-l2a-sentence-relations.svg': threePillarsSvg({
+      titleAr: 'العلاقات بين الجمل (التذوق الجمالي)',
+      badgeAr: 'وحدة ٣ · تذوق ص ١٠١',
+      pillars: [
+        { head: '١. سبب ونتيجة', line1: 'ما يترتب على الفعل', line2: 'درس بجد فحقق النجاح', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٢. التعليل', line1: 'يبيّن لماذا حدث؟', line2: 'ليكون علمه لخدمة المرضى', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٣. التأكيد', line1: 'يثبّت الفكرة بقوة', line2: 'إنّه صادق · لا شك أن...', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'اختبار سريع: اسألي «لماذا؟» = تعليل · «فماذا حدث بعد ذلك؟» = نتيجة · «إنّ/لا شك» = تأكيد!',
+    }),
+    'u3-l2b-zanna-groups.svg': threePillarsSvg({
+      titleAr: 'ظَنَّ وأخواتها (تنصب مفعولين)',
+      badgeAr: 'وحدة ٣ · نحو ص ١٠٢',
+      pillars: [
+        { head: '١. اليقين', line1: 'رَأَى · عَلِمَ · وَجَدَ', line2: 'تأكد تام من الخبر', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٢. الشك والرجحان', line1: 'ظَنَّ · حَسِبَ · زَعَمَ · خَالَ', line2: 'توقع غير مؤكد', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+        { head: '٣. التحويل', line1: 'جَعَلَ', line2: 'تحويل حال إلى حال', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+      ],
+      footerTip: 'تدخل على الجملة الاسمية فتنصب المبتدأ (مفعول به أول) والخبر (مفعول به ثانٍ)!',
+    }),
+    'u3-l2b-zanna-irab.svg': pipelineSvg({
+      titleAr: 'إعراب وفخوخ ظَنَّ وأخواتها',
+      badgeAr: 'وحدة ٣ · نحو ص ١٠٣',
+      steps: [
+        { num: '١', head: 'المبتدأ والخبر', sub: 'العاملون مخلصون' },
+        { num: '٢', head: 'أدخلي ظنّ', sub: 'ظننتُ + مفعول ١ + ٢' },
+        { num: '٣', head: 'علامة النصب!', sub: 'العاملينَ مخلصينَ' },
+      ],
+      exampleAr: '«جعلتِ الرحمةُ ضعفَ الإنسانِ قوةً» ← ضعفَ: مفعول به أول · قوةً: مفعول به ثانٍ',
+      trapAr: 'فخ الأسماء الخمسة: «عَلِمْتُ ذَا المروءةِ محبوباً» (ذا بالألف مش ذي/ذو)!',
+    }),
+    'u3-l2b-hamza-ya.svg': twoColSvg({
+      titleAr: 'كتابة الهمزة على الياء (ئـ / ئ)',
+      badgeAr: 'وحدة ٣ · إملاء ص ١٠٤',
+      rightTitle: 'وسط الكلمة (على نبرة ئـ)',
+      rightSub: 'الكسرة أقوى الحركات جميعاً',
+      rightLines: ['ساكنة بعد كسر: بِئْر · ذِئْب', 'مكسورة: رَئِيس · سَائِل · وَسَائِل', 'مفتوحة بعد مد ياء: بِيئَة · مُضِيئَة'],
+      leftTitle: 'آخر الكلمة (على ياء ئ)',
+      leftSub: 'متطرفة بعد حرف مكسور',
+      leftLines: ['الشَّوَاطِئ · مَوَانِئ', 'مَبَادِئ · نَاشِئ', 'يُكَافِئ · تُنْشِئ'],
+      footerTip: 'قاعدة نورا الذهبية: أي كسرة أو «مد بالياء» قبل الهمزة المتوسطة = على نبرة (ئـ) فوراً!',
+    }),
+    'u3-l2b-autobio-card.svg': fourGridSvg({
+      titleAr: 'تطبيقات السيرة الذاتية: بطاقة التعريف',
+      badgeAr: 'وحدة ٣ · تعبير كتابي ص ١٠٦',
+      cells: [
+        { head: '١. البيانات الأساسية', detail: 'الاسم · تاريخ الميلاد · الصف الدراسي', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: '٢. الموهبة والشغف', detail: 'القراءة · الرسم · الرياضة · العلوم', color: '#059669', bg: '#ECFDF5' },
+        { head: '٣. الشعار الخاص', detail: 'مثل: «بالمثابرة أصنع مستقبلي»', color: '#D97706', bg: '#FFFBEB' },
+        { head: '٤. عبارة تلخّصني', detail: 'جملة صادقة بضمير المتكلم (أنا)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'رتّبي أحداث «رحلتي مع نفسي» ترتيباً زمنياً بضمير المتكلم وعلامات الترقيم',
+    }),
+    'u3-l3a-tech-contrast.svg': twoColSvg({
+      titleAr: 'إنسان في عصر التكنولوجيا: الماضي والحاضر',
+      badgeAr: 'وحدة ٣ · قراءة ص ١١٠',
+      rightTitle: 'في الماضي (التعاطف)',
+      rightSub: 'الإنسان قبل كل شيء',
+      rightLines: ['يهرعون (يسرعون) لنجدة المصاب', 'تعاون وتكافل فوري في الحوادث', 'مشاعر إنسانية حقيقية ودافئة'],
+      leftTitle: 'الاستخدام الخاطئ اليوم',
+      leftSub: 'التحول إلى آلات ترصد',
+      leftLines: ['يوثّقون الحادث بهواتفهم أولاً', 'برود عاطفي وبطء في المساعدة', 'التكنولوجيا ليست شراً بل أداة!'],
+      footerTip: 'المقياس هو «توظيف الإنسان» للتكنولوجيا: إما برود وانعزال أو رحمة وتواصل!',
+    }),
+    'u3-l3a-tech-positive.svg': threePillarsSvg({
+      titleAr: 'كيف نوظّف التكنولوجيا بإيجابية؟',
+      badgeAr: 'وحدة ٣ · قراءة ص ١١٠–١١١',
+      pillars: [
+        { head: '١. الروابط', line1: 'تقوية صلة الأهل', line2: 'رغم البعد الجغرافي', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: '٢. التوازن', line1: 'تحديد وقت الشاشة', line2: 'وتخصيص فترات راحة', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+        { head: '٣. النجدة', line1: 'الإبلاغ عن الطوارئ', line2: 'وإعمار الكون بالتراحم', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+      ],
+      footerTip: 'مفردات: هائلاً (عظيماً) · الإنصاف (العدل) · تعزيز (تقوية) · أواصر (روابط، مفردها آصرة)',
+    }),
+    'u3-l3a-tafsil-ijmal.svg': pipelineSvg({
+      titleAr: 'التفصيل بعد الإجمال (التذوق الجمالي)',
+      badgeAr: 'وحدة ٣ · تذوق ص ١١٢',
+      steps: [
+        { num: '١', head: 'الإجمال', sub: 'فكرة عامة مختصرة' },
+        { num: '٢', head: 'التفصيل', sub: 'ذكر الأجزاء والأمثلة' },
+        { num: '٣', head: 'الأثر الجمالي', sub: 'توضيح المعنى وتشويقه' },
+      ],
+      exampleAr: '«تبنى المجتمعات على قيم نبيلة (إجمال): الصدق، والعدل، والتسامح (تفصيل)»',
+      trapAr: 'انتبهي: الإجمال يأتي أولاً ثم النقطتان (:) ثم تعداد الأجزاء = تفصيل بعد إجمال!',
+    }),
+    'u3-l3b-grammar-master.svg': fourGridSvg({
+      titleAr: 'خريطة نحو الترم الأول كاملة (٤ قواعد)',
+      badgeAr: 'وحدة ٣ · مراجعة شاملة ص ١١٣',
+      cells: [
+        { head: '١. اللازم والمتعدي', detail: 'تحويل اللازم بالهمزة: جلس ← أجلسَ', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: '٢. المجرد والمزيد', detail: 'آثر (بحرف) · توحّد (بحرفين) · استفهم (بـ٣)', color: '#059669', bg: '#ECFDF5' },
+        { head: '٣. الصحيح والمعتل', detail: 'سالم/مهموز/مضعف × مثال/أجوف/ناقص', color: '#D97706', bg: '#FFFBEB' },
+        { head: '٤. ظنّ وأخواتها', detail: 'تنصب مفعولين (يقين · رجحان · تحويل)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'بهذه اللوحة الواحدة راجعتِ ١٠٠٪ من قواعد النحو المقررة في الفصل الدراسي الأول!',
+    }),
+    'u3-l3b-grammar-traps.svg': pipelineSvg({
+      titleAr: 'أشهر ٣ فخوخ في المراجعة الشاملة للنحو',
+      badgeAr: 'وحدة ٣ · مراجعة ص ١١٤–١١٥',
+      steps: [
+        { num: '١', head: 'يُكِنّ × يَكُن', sub: 'كنّ (مضعف) × كان (أجوف)' },
+        { num: '٢', head: 'جمع المؤنث', sub: 'علمتُ المهملاتِ كسولاتٍ' },
+        { num: '٣', head: 'حذف ظنّ', sub: 'حسبتُك قادراً ← أنتَ قادرٌ' },
+      ],
+      exampleAr: 'عند حذف «حسبتُك»: الضمير المتصل (الكاف) يتحول لمنفصل (أنتَ) والخبر يعود مرفوعاً!',
+      trapAr: 'جمع المؤنث السالم يُنصب بالكسرة (المهملاتِ كسولاتٍ) — أوعي تحطي فتحة!',
+    }),
+    'u3-l3b-hamza-all.svg': threePillarsSvg({
+      titleAr: 'مقارنة الهمزات الثلاث في منهج الترم الأول',
+      badgeAr: 'وحدة ٣ · إملاء ص ١١٦',
+      pillars: [
+        { head: 'على الألف (أ / إ)', line1: 'الفتحة أقوى', line2: 'سَأَلَ · مَسْأَلَة · نَشَأَ', color: '#4F46E5', bg: '#EEF2FF', border: '#A5B4FC' },
+        { head: 'على الواو (ؤ)', line1: 'الضمة تغلب الفتح', line2: 'التَّفَاؤُل · رُؤْيَة · يَجْرُؤ', color: '#D97706', bg: '#FFFBEB', border: '#FCD34D' },
+        { head: 'على الياء (ئـ / ئ)', line1: 'الكسرة ملكة الحركات', line2: 'أَسْئِلَة · الفِئَة · مَبَادِئ', color: '#059669', bg: '#ECFDF5', border: '#6EE7B7' },
+      ],
+      footerTip: 'سُلّم القوة: الكسرة (ئـ) > الضمة (ؤ) > الفتحة (أ) > السكون — والهمزة المتطرفة تتبع ما قبلها!',
+    }),
+    'u3-l3b-bio-mukhtar.svg': fourGridSvg({
+      titleAr: 'تطبيقات السيرة الغيرية: محمود مختار',
+      badgeAr: 'وحدة ٣ · تعبير كتابي ص ١١٨ و١٢٠',
+      cells: [
+        { head: 'الاسم والميلاد', detail: 'النحات المصري محمود مختار (١٨٩١م)', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'أبرز الأعمال', detail: 'تمثال نهضة مصر · تمثال سعد زغلول', color: '#059669', bg: '#ECFDF5' },
+        { head: 'بطاقة ٥ أسئلة', detail: 'مَن؟ أين؟ ماذا أنجز؟ ما التحدي؟ ما الدرس؟', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'قاعدة التحويل', detail: 'حوّلي إجابات البطاقة لفقرات بضمير الغائب', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'قبل ما تكتبي السيرة الغيرية في الامتحان، جاوبي الـ ٥ أسئلة في المسودة ثم اربطيها بفصحى جميلة',
+    }),
+    'u3-l4-dua-peace.svg': annotatedQuoteSvg({
+      titleAr: 'دعاء شاعرة (جليلة رضا) — الأبيات ١–٣',
+      badgeAr: 'وحدة ٣ · نص شعري ص ١٢٢',
+      quoteLine1: 'يَا رَبِّ أَعْطِ السَّائِلَ المَحْرُومَ أَسْبَابَ السُّرُورْ ۞ أَطْفِئْ وُقُودَ الحَرْبِ فِي الدُّوَلِ المُؤَجَّجَةِ السَّعِيرْ',
+      quoteLine2: 'وَعَلَى جَبِينِ الكَوْنِ ضَعْ قُبَلَ المَحَبَّةِ وَالضَّمِيرْ',
+      tags: [
+        { label: 'يا رب / أطفئ / أعطِ', value: 'نداء وأمر غرضهما الدعاء', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'المؤجّجة السعير', value: 'المشعلة النار (ض: المطفأة)', color: '#E11D48', bg: '#FFF1F2' },
+        { label: 'على جبين الكون', value: 'تصوير الكون بإنسان له جبين', color: '#059669', bg: '#ECFDF5' },
+        { label: 'قُبَل المحبة', value: 'تشبيه المحبة بقُبلة (مفرد: قُبلة)', color: '#D97706', bg: '#FFFBEB' },
+      ],
+      footerTip: 'جليلة رضا: شاعرة مصرية (١٩١٥–٢٠٠١ بالإسكندرية) · نالت جائزة الدولة التشجيعية',
+    }),
+    'u3-l4-dua-nature.svg': annotatedQuoteSvg({
+      titleAr: 'دعاء للطبيعة والطفولة — الأبيات ٤–٦',
+      badgeAr: 'وحدة ٣ · نص شعري ص ١٢٢',
+      quoteLine1: 'يَا رَبِّ هَبْ لِلرَّوْضِ بَهْجَتَهُ وَلِلزَّهْرِ العَبِيرْ ۞ وَالعُشَّ لِلْعُصْفُورِ وَالهَمْسَ المُنَغَّمَ لِلْغَدِيرْ',
+      quoteLine2: 'وَعَلَى فِرَاشِ الأُمِّ أَطْلِقْ ضِحْكَةَ الطِّفْلِ النَّضِيرْ',
+      tags: [
+        { label: 'هب / أطلق', value: 'أمر غرضه الدعاء والرجاء', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'الروض والغدير', value: 'البستان (ج: الرياض) · النهر الصغير', color: '#059669', bg: '#ECFDF5' },
+        { label: 'الطفل النضير', value: 'تصوير الطفل بنبات ناضر جميل', color: '#D97706', bg: '#FFFBEB' },
+        { label: 'العبير والهمس', value: 'صور حسية (شمية وسمعية)', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'الشاعرة لا تدعو للإنسان فقط بل للروض والزهر والعصفور والغدير والأم والطفل!',
+    }),
+    'u3-l4-dua-satisfaction.svg': annotatedQuoteSvg({
+      titleAr: 'الرضا التام بحب الله — الأبيات ٧–٨',
+      badgeAr: 'وحدة ٣ · نص شعري ص ١٢٢',
+      quoteLine1: 'وَأَنَا؟ أَنَا يَا رَبِّ جُزْءٌ مِنْ هَوَاكَ وَمِنْ سَنَاهْ',
+      quoteLine2: 'مَا دُمْتَ أَنْتَ تُحِبُّنِي مَاذَا أُرِيدُ مِنَ الحَيَاةْ..؟',
+      tags: [
+        { label: 'هواك / سناه', value: 'محبتك (ج: أهواء) / ضوئه', color: '#4F46E5', bg: '#EEF2FF' },
+        { label: 'أنا جزء من هواك', value: 'أسلوب خبري يفيد التقرير', color: '#059669', bg: '#ECFDF5' },
+        { label: 'ماذا أريد من الحياة؟', value: 'استفهام غرضه النفي والرضا', color: '#E11D48', bg: '#FFF1F2' },
+        { label: 'العاطفة المسيطرة', value: 'حب الخير والسلام والرضا التام', color: '#D97706', bg: '#FFFBEB' },
+      ],
+      footerTip: 'بدأت الشاعرة بالدعاء للآخرين وأخّرت نفسها لآخر بيتين = قمة الإيثار والرضا!',
+    }),
+    'u3-l4-dua-beauty.svg': fourGridSvg({
+      titleAr: 'مراجعة مفردات ومواطن جمال «دعاء شاعرة»',
+      badgeAr: 'وحدة ٣ · خلاصة النص ص ١٢٣',
+      cells: [
+        { head: 'أساليب الدعاء', detail: 'يا رب · أعطِ · أطفئ · ضع · هب · أطلق', color: '#4F46E5', bg: '#EEF2FF' },
+        { head: 'تضاد هام', detail: 'أطفئ × أشعل · هب × امنع · العبير × الرائحة الكريهة', color: '#059669', bg: '#ECFDF5' },
+        { head: 'التصويرات', detail: 'جبين الكون · قُبَل المحبة · الطفل النضير', color: '#D97706', bg: '#FFFBEB' },
+        { head: 'أسلوب الختام', detail: '«ماذا أريد من الحياة؟» استفهام غرضه النفي', color: '#E11D48', bg: '#FFF1F2' },
+      ],
+      footerTip: 'كل أمر أو نداء موجّه إلى الله سبحانه وتعالى في النصوص غرضه البلاغي: الدعاء!',
+    }),
+
+    // ================= BATCH 2 OFFICIAL EXAM WHITEBOARDS (4) =================
+    'exam3-unit3-map.svg': examMapSvg({
+      titleAr: 'خريطة النحو والإملاء — تقييم الوحدة ٣',
+      badgeAr: 'تقييم رسمي · الوحدة الثالثة',
+      centerLabel: 'قواعد الوحدة الثالثة (ظنّ · الهمزة · العلاقات)',
+      nodes: [
+        { num: '١', label: 'ظنّ وأخواتها', sub: 'يقين · رجحان · تحويل (مفعولان)', color: '#4F46E5' },
+        { num: '٢', label: 'الهمزة على الياء', sub: 'بئر · بيئة · موانئ · شواطئ', color: '#059669' },
+        { num: '٣', label: 'العلاقات والتفصيل', sub: 'تعليل · نتيجة · تفصيل بعد إجمال', color: '#D97706' },
+      ],
+      footerTip: 'تأمّلي الخريطة جيداً ثم أجيبي عن أسئلة التقييم الرسمي بدقة',
+    }),
+    'final-a-grammar-map.svg': examMapSvg({
+      titleAr: 'خريطة النحو الشاملة — امتحان نهاية الترم (أ)',
+      badgeAr: 'امتحان رسمي · نموذج أ',
+      centerLabel: 'اللازم والمتعدي · المجرد والمزيد · ظنّ وأخواتها',
+      nodes: [
+        { num: '١', label: 'اللازم × المتعدي', sub: 'يكتفي بالفاعل × ينصب مفعولاً', color: '#4F46E5' },
+        { num: '٢', label: 'المجرد × المزيد', sub: 'ردّ الفعل للماضي مع «هو»', color: '#059669' },
+        { num: '٣', label: 'ظنّ وأخواتها', sub: 'تنصب المبتدأ والخبر مفعولين', color: '#E11D48' },
+      ],
+      footerTip: 'مراجعة بصرية لقواعد النحو في امتحان الفصل الدراسي الأول — نموذج أ',
+    }),
+    'final-b-hamza-map.svg': examMapSvg({
+      titleAr: 'خريطة الهمزات — امتحان نهاية الترم (ب)',
+      badgeAr: 'امتحان رسمي · نموذج ب',
+      centerLabel: 'سُلّم قوة الحركات: كسرة > ضمة > فتحة > سكون',
+      nodes: [
+        { num: '١', label: 'على الألف (أ/إ)', sub: 'نشأ · مسألة · إنسان', color: '#4F46E5' },
+        { num: '٢', label: 'على الواو (ؤ)', sub: 'مسؤول · تفاؤل · يجرؤ', color: '#D97706' },
+        { num: '٣', label: 'على الياء (ئـ/ئ)', sub: 'بيئة · وسائل · شواطئ', color: '#059669' },
+      ],
+      footerTip: 'استعيني بسُلّم قوة الحركات لتصويب الكلمات الإملائية في نموذج ب',
+    }),
+    'final-c-verbs-map.svg': examMapSvg({
+      titleAr: 'خريطة الأفعال — امتحان نهاية الترم (ج)',
+      badgeAr: 'امتحان رسمي · نموذج ج',
+      centerLabel: 'الفعل الصحيح والفعل المعتل (الماضي مع «هو»)',
+      nodes: [
+        { num: '١', label: 'الصحيح (بلا علة)', sub: 'سالم · مهموز · مضعّف', color: '#059669' },
+        { num: '٢', label: 'المعتل (ا·و·ي)', sub: 'مثال · أجوف · ناقص', color: '#4F46E5' },
+        { num: '٣', label: 'ظنّ والتحويل', sub: 'رأى · علم · وجد · حسب · جعل', color: '#E11D48' },
+      ],
+      footerTip: 'خريطة تحليل الأفعال الشاملة لامتحان الفصل الدراسي الأول — نموذج ج',
     }),
   };
 

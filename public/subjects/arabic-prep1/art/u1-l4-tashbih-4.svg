@@ -15,8 +15,8 @@
   <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ١ · تذوق جمالي ص ٤٥</text>
   
   <rect x="12" y="64" width="336" height="46" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.6"/>
-  <text x="180" y="84" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="800" fill="#1E1B4B">«الجُنْدِيُّ شُجَاعٌ كَالأَسَدِ»</text>
-  <text x="180" y="102" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">«تَبْقَى مَدَى الدَّهْرِ حِصْنًا عَرِيقًا» (تشبيه بليغ)</text>
+  <text x="180" y="84" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.8" font-weight="800" fill="#1E1B4B">«الجُنْدِيُّ شُجَاعٌ كَالأَسَدِ»</text>
+  <text x="180" y="102" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#4338CA">«تَبْقَى مَدَى الدَّهْرِ حِصْنًا عَرِيقًا» (تشبيه بليغ)</text>
   
   <rect x="184" y="118" width="164" height="28" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
   <text x="266" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#4F46E5">١. المشبّه: <tspan fill="#0F172A" font-weight="700">الجندي (ركن أساسي)</tspan></text>
@@ -25,11 +25,11 @@
   <text x="94" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#059669">٢. المشبّه به: <tspan fill="#0F172A" font-weight="700">الأسد (ركن أساسي)</tspan></text>
 
   <rect x="184" y="152" width="164" height="28" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
-  <text x="266" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#D97706">٣. أداة التشبيه: <tspan fill="#0F172A" font-weight="700">الكاف / مثل / كأن</tspan></text>
+  <text x="266" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#D97706">٣. أداة التشبيه: <tspan fill="#0F172A" font-weight="700">الكاف / مثل / كأن</tspan></text>
 
   <rect x="12" y="152" width="164" height="28" rx="9" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.2"/>
-  <text x="94" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#E11D48">٤. وجه الشبه: <tspan fill="#0F172A" font-weight="700">الشجاعة (الصفة المشتركة)</tspan></text>
+  <text x="94" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.9" font-weight="800" fill="#E11D48">٤. وجه الشبه: <tspan fill="#0F172A" font-weight="700">الشجاعة (الصفة المشتركة)</tspan></text>
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400E">المشبّه والمشبّه به ركنان أساسيان لا يُحذفان في التشبيه</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#92400E">المشبّه والمشبّه به ركنان أساسيان لا يُحذفان في التشبيه</text>
   
 </svg>

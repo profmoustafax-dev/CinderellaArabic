@@ -15,21 +15,21 @@
   <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ٢ · نقطة التحول</text>
   
   <rect x="12" y="64" width="336" height="46" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.6"/>
-  <text x="180" y="84" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="800" fill="#1E1B4B">«مَا أَجْدَرَ هَذَا أَنْ يَكُونَ كَاتِبًا بَعْدُ!»</text>
-  <text x="180" y="102" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">شهادة الإمام محمد عبده في كراسة العقاد التلميذ</text>
+  <text x="180" y="84" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.8" font-weight="800" fill="#1E1B4B">«مَا أَجْدَرَ هَذَا أَنْ يَكُونَ كَاتِبًا بَعْدُ!»</text>
+  <text x="180" y="102" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#4338CA">شهادة الإمام محمد عبده في كراسة العقاد التلميذ</text>
   
   <rect x="184" y="118" width="164" height="28" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
-  <text x="266" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#4F46E5">دور المعلم: <tspan fill="#0F172A" font-weight="700">أستاذ العربية قدّم كراسته</tspan></text>
+  <text x="266" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#4F46E5">دور المعلم: <tspan fill="#0F172A" font-weight="700">أستاذ العربية قدّم كراسته</tspan></text>
 
   <rect x="12" y="118" width="164" height="28" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
-  <text x="94" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#059669">أسلوب المقولة: <tspan fill="#0F172A" font-weight="700">أسلوب تعجب (إنشائي)</tspan></text>
+  <text x="94" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#059669">أسلوب المقولة: <tspan fill="#0F172A" font-weight="700">أسلوب تعجب (إنشائي)</tspan></text>
 
   <rect x="184" y="152" width="164" height="28" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
   <text x="266" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#D97706">معنى أجدر: <tspan fill="#0F172A" font-weight="700">أحقّ وأولى</tspan></text>
 
   <rect x="12" y="152" width="164" height="28" rx="9" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.2"/>
-  <text x="94" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#E11D48">الأثر النفسي: <tspan fill="#0F172A" font-weight="700">أعطت العقاد ثقة وطموحاً</tspan></text>
+  <text x="94" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#E11D48">الأثر النفسي: <tspan fill="#0F172A" font-weight="700">أعطت العقاد ثقة وطموحاً</tspan></text>
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400E">كلمة تشجيع واحدة في الوقت الصح قد تصنع كاتباً عظيماً</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#92400E">كلمة تشجيع واحدة في الوقت الصح قد تصنع كاتباً عظيماً</text>
   
 </svg>

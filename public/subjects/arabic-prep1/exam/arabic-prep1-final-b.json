@@ -1,0 +1,833 @@
+{
+  "examId": "arabic-prep1-final-b",
+  "titleAr": "امتحان نهاية الفصل الدراسي الأول الرسمي (نموذج ب)",
+  "titleEn": "Final Model B",
+  "totalMarks": 30,
+  "suggestedMinutes": 90,
+  "source": "مواصفة وزارة التربية والتعليم المصرية — الصف الأول الإعدادي (الترم الأول ٢٠٢٦–٢٠٢٧ · نموذج ب)",
+  "sections": [
+    {
+      "sectionId": "fb-sec1-writing",
+      "titleEn": "Section 1: Written Expression (Biography)",
+      "titleAr": "أولاً: التعبير الكتابي — السيرة الغيرية (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "fb-q1",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u2-biography",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 118,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي سيرة غيرية (بضمير الغائب) عن عالم أو فنان أو بطل مصري درستِه (مثل ابن النفيس، محمود مختار، طه حسين، أو أحمد الجندي) متضمنةً النشأة والإنجاز والتحدي والدرس المستفاد:"
+            }
+          ],
+          "writingChecklistAr": [
+            "ضمير الغائب (هو / وُلدَ / أبدعَ)",
+            "التعريف بالشخصية وميلادها",
+            "أبرز الإنجازات والتحديات",
+            "الأثر والدرس الذي نتعلمه منها"
+          ],
+          "minWords": 12,
+          "promptHintAr": "وُلد العالم ابن النفيس في دمشق واكتشف الدورة الدموية الصغرى وعالج الفقراء برحمة وعلم",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "الشخصية وضمير الغائب",
+                "any": [
+                  "هو",
+                  "ولد",
+                  "نفيس",
+                  "مختار",
+                  "طه",
+                  "جندي",
+                  "فرج",
+                  "صلاح",
+                  "زويل",
+                  "مشرف",
+                  "رشوان"
+                ]
+              },
+              {
+                "labelAr": "الإنجاز أو التحدي",
+                "any": [
+                  "دور",
+                  "دموي",
+                  "نهض",
+                  "تمثال",
+                  "عميد",
+                  "ذهبي",
+                  "نوبل",
+                  "فيزياء",
+                  "بيمارستان",
+                  "لعب",
+                  "نظيف"
+                ]
+              },
+              {
+                "labelAr": "الدرس المستفاد والخاتمة",
+                "any": [
+                  "نتعلم",
+                  "قدو",
+                  "رحم",
+                  "علم",
+                  "اخلاق",
+                  "مثابر",
+                  "وطن",
+                  "مصر"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "وُلد العالم ابن النفيس في دمشق، وكان باحثاً ناقداً وصف الدورة الدموية الصغرى قبل الغرب بقرون، وعالج الفقراء مجاناً في البيمارستان الناصري، ونتعلم منه الجمع بين العلم والرحمة."
+          },
+          "interventionCardIds": [
+            "u3-l3b-c4",
+            "u2-l3b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة غيرية بضمير الغائب مكتملة العناصر."
+            }
+          ],
+          "explanationAr": "أولاً: التعبير الكتابي — نموذج ب."
+        }
+      ]
+    },
+    {
+      "sectionId": "fb-sec2-reading",
+      "titleEn": "Section 2: Prescribed & Unseen Reading",
+      "titleAr": "ثانياً: القراءة المقررة والمتحررة (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fb-q2",
+          "lessonId": "u2-l1",
+          "kcId": "kc-u2-gem-design",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 52,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «المتحف المصري الكبير»: إلام يرمز التصميم المثلث لواجهة المتحف، وما الذي يميّز برامجه للشباب والأطفال؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يرمز لأهرامات الجيزة — ويقدّم برامج تعليمية وتفاعلية حديثة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يرمز لقلعة صلاح الدين — ولا يسمح بدخول الأطفال"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يرمز لقناة السويس — ويعرض اللوحات الحديثة فقط"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l1-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "يرمز لأهرامات الجيزة ويقدم برامج تعليمية وتفاعلية حديثة."
+            }
+          ],
+          "explanationAr": "المتحف المصري الكبير ص ٥٢."
+        },
+        {
+          "itemId": "fb-q3",
+          "lessonId": "u2-l3a",
+          "kcId": "kc-u2-champions-values",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 70,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «بطولات مصرية»: كيف استطاع البطل علي فرج الجمع بين التفوق الدراسي في كلية الهندسة والتتويج ببطولة العالم في الإسكواش؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "بترتيب الأولويات وتنظيم الوقت والانضباط"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "بترك التدريب الرياضي حتى التخرج"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "بتأجيل الامتحانات الجامعية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l3a-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "بفضل تنظيم الوقت وترتيب الأولويات والانضباط."
+            }
+          ],
+          "explanationAr": "بطولات مصرية ص ٧٠."
+        },
+        {
+          "itemId": "fb-q4",
+          "lessonId": "u3-l1",
+          "kcId": "kc-u3-life-lessons",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 135,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "قراءة متحررة (قصة يوسف ص ١٣٥): «في صباح شتائي بارد رأى يوسف طفلاً تائهاً يبكي، فطمأنه واصطحبه إلى قسم الشرطة حتى حضر والده». ماذا يدل تصرف يوسف؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "على الشهامة والرحمة والتصرف الحكيم تجاه المحتاجين"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "على الخوف واللامبالاة بمشكلات الآخرين"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "على أن الشتاء يمنع الناس من فعل الخير"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l1-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "يدل تصرف يوسف على الرحمة والشهامة وحسن التصرف."
+            }
+          ],
+          "explanationAr": "النص المتحرر المرفق بكتاب الطالب ص ١٣٥."
+        }
+      ]
+    },
+    {
+      "sectionId": "fb-sec3-texts",
+      "titleEn": "Section 3: Poetry & Literary Appreciation",
+      "titleAr": "ثالثاً: النصوص الشعرية والتذوق الجمالي (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fb-q5",
+          "lessonId": "u2-l4",
+          "kcId": "kc-u2-shabab-vocab",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 82,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «شباب اليوم.. صُنّاع الغد»: «تَعَالَوْا نَقُلْ لِلصَّعْبِ أَهْلًا؛ فَإِنَّنَا ۞ شَبَابٌ أَلِفْنَا الصَّعْبَ وَالمَطْلَبَ الوَعْرَا». ما معنى «أَلِفْنَا»، وما مضاد «الوَعْر»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ألفنا: اعتدنا — ومضاد الوعر: السهل"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ألفنا: خفنا — ومضاد الوعر: الصعب"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "ألفنا: تركنا — ومضاد الوعر: الطويل"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l4-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "ألفنا = اعتدنا، ومضاد الوعر = السهل."
+            }
+          ],
+          "explanationAr": "مفردات نص شباب اليوم ص ٨٣."
+        },
+        {
+          "itemId": "fb-q6",
+          "lessonId": "u3-l4",
+          "kcId": "kc-u3-poem-dua",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 122,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «دعاء شاعرة» لجليلة رضا: «وَأَنَا؟ أَنَا يَا رَبِّ جُزْءٌ مِنْ هَوَاكَ وَمِنْ سَنَاهْ ۞ مَا دُمْتَ أَنْتَ تُحِبُّنِي مَاذَا أُرِيدُ مِنَ الحَيَاةْ..؟». ما معنى «سَنَاه»، وماذا يدل تأخير الشاعرة لنفسها للختام؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "سناه: ضوئه ونوره — وتأخيرها لنفسها يدل على الإيثار وحب الخير للناس أولاً"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "سناه: عامه — ويدل على الأنانية"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "سناه: مطره — ويدل على اليأس"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l4-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سناه = ضوئه ونوره، وتأخيرها لنفسها قمة الإيثار والرضا."
+            }
+          ],
+          "explanationAr": "نص دعاء شاعرة ص ١٢٢."
+        },
+        {
+          "itemId": "fb-q7",
+          "lessonId": "u2-l2a",
+          "kcId": "kc-u2-khabari-inshai",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 59,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "ميّزي بين الأسلوبين في: (١) «مَا أَجْدَرَ هَذَا أَنْ يَكُونَ كَاتِبًا بَعْدُ!» و(٢) «وُلد العقاد بأسوان عام ١٨٨٩م»:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأول إنشائي (تعجب لجذب الانتباه) — والثاني خبري (للتقرير والتوكيد)"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأول خبري — والثاني إنشائي"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "كلاهما أسلوب نهي"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2a-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الأول إنشائي (تعجب) والثاني خبري للتقرير."
+            }
+          ],
+          "explanationAr": "الأسلوب الخبري والإنشائي ص ٥٩."
+        }
+      ]
+    },
+    {
+      "sectionId": "fb-sec4-grammar",
+      "titleEn": "Section 4: Comprehensive Grammar (Nahw)",
+      "titleAr": "رابعاً: القواعد النحوية الشاملة (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fb-q8",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "irab_stepper",
+          "difficulty": 0.3,
+          "sourcePage": 115,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "أعربي الكلمة التي تحتها خط (انتبهي لعلامة نصب جمع المؤنث السالم):"
+            }
+          ],
+          "irabSentenceAr": "عَلِمْتُ الطَّالِبَاتِ مُجْتَهِدَاتٍ.",
+          "irabTargetWord": "مُجْتَهِدَاتٍ",
+          "irabRoleOptions": [
+            "مفعول به ثانٍ",
+            "مفعول به أول",
+            "فاعل",
+            "مبتدأ"
+          ],
+          "irabCorrectRole": "مفعول به ثانٍ",
+          "irabSignOptions": [
+            "منصوب وعلامة نصبه الكسرة",
+            "منصوب وعلامة نصبه الفتحة",
+            "مرفوع وعلامة رفعه الضمة"
+          ],
+          "irabCorrectSign": "منصوب وعلامة نصبه الكسرة",
+          "irabFullAccepted": [
+            "مفعول به ثان منصوب وعلامة نصبه الكسرة",
+            "مفعول به ثاني منصوب وعلامة نصبه الكسرة",
+            "مفعول به ثان منصوب بالكسرة"
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«مُجْتَهِدَاتٍ»: مفعول به ثانٍ منصوب وعلامة نصبه الكسرة لأنه جمع مؤنث سالم."
+            }
+          ],
+          "explanationAr": "إعراب جمع المؤنث السالم مع ظن وأخواتها ص ١١٥."
+        },
+        {
+          "itemId": "fb-q9",
+          "lessonId": "u2-l3b",
+          "kcId": "kc-u2-mutal-verbs",
+          "format": "tap_extract",
+          "difficulty": 0.3,
+          "sourcePage": 75,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "استخرجي بالضغط المباشر على الفعل المعتل الناقص:"
+            }
+          ],
+          "extractRuleLabelAr": "فعلاً معتلاً ناقصاً (آخره حرف علة)",
+          "passageTokens": [
+            "قَالَ",
+            "المُعَلِّمُ:",
+            "اسْعَ",
+            "لِلْخَيْرِ",
+            "وَوَاصِلْ",
+            "اجْتِهَادَكَ"
+          ],
+          "extractTargetIndices": [
+            2
+          ],
+          "interventionCardIds": [
+            "u2-l3b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«اسْعَ» ← ماضيه «سَعَى» (معتل ناقص)، أما «قال» فأجوف و«واصل ← وصل» فمثال."
+            }
+          ],
+          "explanationAr": "فخ «اسعَ» من كتاب الطالب ص ٧٥."
+        },
+        {
+          "itemId": "fb-q10",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-grammar-review",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 113,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "عند تحويل الفعل اللازم «فَرِحَ» إلى فعل متعدٍ بالهمزة، أي جملة صحيحة؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "أَفْرَحَ النَّجَاحُ قُلُوبَ الأُسْرَةِ"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "يَفْرَحُ الطَّالِبُ فِي المَدْرَسَةِ"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "فَرِحَ الطُّلَّابُ جَمِيعًا"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "بزيادة همزة التعدية «أفرحَ» صار الفعل متعدياً نصب المفعول به «قلوبَ»."
+            }
+          ],
+          "explanationAr": "تحويل اللازم لمتعدٍ بالمراجعة الشاملة ص ١١٣."
+        },
+        {
+          "itemId": "fb-q11",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-grammar-review",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 114,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "ما نوع الفعلين «يُكِنُّ» (في يُكِنُّ الابنُ الحبَّ) و«يَكُنْ» (في لم يَكُنْ مهملاً) على الترتيب؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "صحيح مضعّف (كَنَّ) — ومعتل أجوف (كَانَ)"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "معتل ناقص — وصحيح مهموز"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "كلاهما صحيح سالم"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«يُكِنُّ ← كَنَّ» صحيح مضعف، و«يَكُنْ ← كَانَ» معتل أجوف."
+            }
+          ],
+          "explanationAr": "فخ المراجعة الشاملة ص ١١٤."
+        }
+      ]
+    },
+    {
+      "sectionId": "fb-sec5-spelling",
+      "titleEn": "Section 5: Dictation, Spelling & Calligraphy",
+      "titleAr": "خامساً: الإملاء والخط (٦ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fb-q12",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 116,
+          "figureAsset": "art/final-b-hamza-map.svg",
+          "figureAlt": "خريطة الهمزات الثلاث لنموذج ب",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي خريطة الهمزات ثم صوّبي الخطأ الإملائي في الجملة التالية:"
+            }
+          ],
+          "passageTokens": [
+            "تُنشأ",
+            "الدولة",
+            "مدارس",
+            "ذكية",
+            "لأبنائها"
+          ],
+          "wrongTokenIndex": 0,
+          "acceptedCorrections": [
+            "تنشئ",
+            "تُنْشِئ",
+            "تُنْشِئُ"
+          ],
+          "supportCorrections": [
+            "تنشئ",
+            "تنشأ",
+            "تنشؤ"
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «تُنْشِئ» — الهمزة المتطرفة بعد شين مكسورة تُكتب على ياء."
+            }
+          ],
+          "explanationAr": "الهمزة المتطرفة على الياء ص ١١٦."
+        },
+        {
+          "itemId": "fb-q13",
+          "lessonId": "u2-l2b",
+          "kcId": "kc-u2-hamza-waw",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 63,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "الإملاء: اكتبي الكلمة الناقصة بالهمزة الصحيحة على الواو:"
+            }
+          ],
+          "dictationSpeechAr": "كُلُّ فَرْدٍ مَسْؤُولٌ عَنْ حِمَايَةِ الوَطَنِ. اكتبي كلمة مَسْؤُول.",
+          "dictationPromptHintAr": "كُلُّ إِنْسَانٍ مَسْـ(ـ؟ـ)ـولٌ عَنْ عَمَلِهِ — اكتبي كلمة «مسؤول» بالهمزة على الواو:",
+          "acceptedAnswers": [
+            "مسؤول",
+            "مَسْؤُول",
+            "مَسْؤُولٌ"
+          ],
+          "dictationWordBank": [
+            "مسؤول",
+            "مسأل",
+            "مسءول",
+            "مسئول"
+          ],
+          "interventionCardIds": [
+            "u2-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«مَسْؤُول» — همزة مضمومة بعد سكون فتُكتب على واو وفق منهج الوزارة."
+            }
+          ],
+          "explanationAr": "كلمة «مسؤول» في كتاب الطالب ص ٦٣."
+        },
+        {
+          "itemId": "fb-q14",
+          "lessonId": "u1-l2b",
+          "kcId": "kc-u1-hamza-alif",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 23,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "لماذا كُتبت الهمزة في «مَسْأَلَة» على الألف وفي «بِئْر» على الياء؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "«مسألة» مفتوحة بعد سكون (الفتحة أقوى) — و«بئر» ساكنة بعد كسر (الكسرة أقوى)"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "لأن ما قبلهما مضموم في الكلمتين"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "لأنهما همزتان متطرفتان في آخر الكلمة"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l2b-c3",
+            "u3-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "في «مسألة» الفتحة تغلب السكون (أ)، وفي «بئر» الكسرة تغلب السكون (ئـ)."
+            }
+          ],
+          "explanationAr": "مقارنة سُلّم قوة الحركات."
+        }
+      ]
+    }
+  ]
+}

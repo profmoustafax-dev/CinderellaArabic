@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="ظَنَّ وأخواتها (تنصب مفعولين)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="100%" stop-color="#F1F5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
+  <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">ظَنَّ وأخواتها (تنصب مفعولين)</text>
+  <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ٣ · نحو ص ١٠٢</text>
+  
+  
+  <rect x="242" y="66" width="106" height="112" rx="12" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+  <rect x="242" y="66" width="106" height="26" rx="12" fill="#4F46E5"/>
+  <text x="295" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">١. اليقين</text>
+  <text x="295" y="114" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#0F172A">رَأَى · عَلِمَ · وَجَدَ</text>
+  <line x1="256" y1="126" x2="334" y2="126" stroke="#A5B4FC" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="295" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#334155">تأكد تام من الخبر</text>
+  <circle cx="295" cy="166" r="8" fill="#4F46E5" opacity="0.18"/>
+  <text x="295" y="170" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#4F46E5">1</text>
+
+  <rect x="127" y="66" width="106" height="112" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="127" y="66" width="106" height="26" rx="12" fill="#D97706"/>
+  <text x="180" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">٢. الشك والرجحان</text>
+  <text x="180" y="114" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.6" font-weight="800" fill="#0F172A">ظَنَّ · حَسِبَ · زَعَمَ · خَالَ</text>
+  <line x1="141" y1="126" x2="219" y2="126" stroke="#FCD34D" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="180" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#334155">توقع غير مؤكد</text>
+  <circle cx="180" cy="166" r="8" fill="#D97706" opacity="0.18"/>
+  <text x="180" y="170" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#D97706">2</text>
+
+  <rect x="12" y="66" width="106" height="112" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <rect x="12" y="66" width="106" height="26" rx="12" fill="#059669"/>
+  <text x="65" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">٣. التحويل</text>
+  <text x="65" y="114" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#0F172A">جَعَلَ</text>
+  <line x1="26" y1="126" x2="104" y2="126" stroke="#6EE7B7" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="65" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.8" font-weight="700" fill="#334155">تحويل حال إلى حال</text>
+  <circle cx="65" cy="166" r="8" fill="#059669" opacity="0.18"/>
+  <text x="65" y="170" text-anchor="middle" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10" font-weight="800" fill="#059669">3</text>
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.2"/>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#065F46">تدخل على الجملة الاسمية فتنصب المبتدأ (مفعول به أول) والخبر (مفعول به ثانٍ)!</text>
+  
+</svg>

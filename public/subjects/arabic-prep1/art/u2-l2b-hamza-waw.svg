@@ -17,7 +17,7 @@
   <!-- Right Column (Emerald) -->
   <rect x="184" y="66" width="164" height="114" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
   <rect x="184" y="66" width="164" height="26" rx="12" fill="#059669"/>
-  <text x="266" y="83" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">في وسط الكلمة</text>
+  <text x="266" y="83" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">في وسط الكلمة</text>
   <text x="266" y="106" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#065F46">الضمة أقوى من الفتحة والسكون</text>
   <text x="266" y="128" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">ساكنة بعد ضم: مُؤْمِن · يُؤْثِر</text>
   <text x="266" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0F172A">مفتوحة بعد ضم: فُؤَاد · سُؤَال</text>
@@ -34,6 +34,6 @@
 
   <!-- Footer Golden Tip -->
   <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
-  <text x="180" y="202" text-anchor="middle" direction="rtl" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400E">المعادلة السحرية: ضمة + (فتحة أو سكون أو ضمة) دون كسرة = همزة على واو (ؤ)!</text>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.7" font-weight="800" fill="#92400E">المعادلة السحرية: ضمة + (فتحة أو سكون أو ضمة) دون كسرة = همزة على واو (ؤ)!</text>
   
 </svg>

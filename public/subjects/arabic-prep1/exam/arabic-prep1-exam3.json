@@ -1,0 +1,522 @@
+{
+  "examId": "arabic-prep1-exam3",
+  "titleAr": "تقييم الوحدة الثالثة الرسمي: مَوَاقِفُ إِنْسَانِيَّةٌ",
+  "titleEn": "Unit 3 Official Exam",
+  "totalMarks": 20,
+  "suggestedMinutes": 40,
+  "source": "كتاب الطالب + الأداءات والتقييمات — الصف الأول الإعدادي (الوحدة الثالثة ص ٩٣–١٣٨)",
+  "sections": [
+    {
+      "sectionId": "sec-u3-reading",
+      "titleEn": "Section 1: Listening, Reading & Poetry",
+      "titleAr": "أولاً: الاستماع والقراءة والنصوص (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-q1",
+          "lessonId": "u3-l1",
+          "kcId": "kc-u3-life-lessons",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 138,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص الاستماع التقييمي للوحدة الثالثة ص ١٣٨ («الرحمة خلق عظيم»): مع مَن يجب أن تكون الرحمة كما علّمنا النص؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "مع الإنسان والحيوان والنبات وكل ما في الحياة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "مع الأصدقاء فقط دون غيرهم"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "في الأقوال فقط دون الأفعال"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l1-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الرحمة لا تكون مع الإنسان فقط بل يجب أن تكون مع الحيوان والنبات وكل ما في الحياة."
+            }
+          ],
+          "explanationAr": "نص استماع تقييم الوحدة الثالثة ص ١٣٨."
+        },
+        {
+          "itemId": "ex3-q2",
+          "lessonId": "u3-l2a",
+          "kcId": "kc-u3-ibn-al-nafis",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 98,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «رحمة تداوي وعلم يضيء»: ما الإنجاز الطبي الذي خالف فيه ابن النفيس «جالينوس»، وما علاقة جملة «ليكون علمه في خدمة المرضى» بما قبلها؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "وصف الدورة الدموية الصغرى بدقة — وعلاقة الجملة: تعليل لما قبلها"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "اختراع التلسكوب — وعلاقة الجملة: تضاد"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تأليف كتاب الأيام — وعلاقة الجملة: تفصيل بعد إجمال"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l2a-c1",
+            "u3-l2a-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "وصف الدورة الدموية الصغرى، و«ليكون علمه في خدمة المرضى» تعليل."
+            }
+          ],
+          "explanationAr": "ابن النفيس والعلاقات بين الجمل ص ٩٨–١٠١."
+        },
+        {
+          "itemId": "ex3-q3",
+          "lessonId": "u3-l3a",
+          "kcId": "kc-u3-tafsil-ijmal",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 112,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من درس «إنسان في عصر التكنولوجيا»: «تُبنى المجتمعات على قيم نبيلة: الصدق والعدل والتسامح». ما العلاقة بين «الصدق والعدل والتسامح» وما قبلها، وما مفرد «أواصر»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تفصيل بعد إجمال — ومفرد أواصر: آصرة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تعليل — ومفرد أواصر: عصر"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "تأكيد — ومفرد أواصر: صارم"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l3a-c2",
+            "u3-l3a-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "تفصيل بعد إجمال، ومفرد أواصر: آصرة."
+            }
+          ],
+          "explanationAr": "إنسان في عصر التكنولوجيا والتفصيل بعد الإجمال ص ١١١–١١٢."
+        },
+        {
+          "itemId": "ex3-q4",
+          "lessonId": "u3-l4",
+          "kcId": "kc-u3-poem-dua",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 122,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من نص «دعاء شاعرة» لجليلة رضا: ما غرض الأمر في «أَطْفِئْ وُقُودَ الحَرْبِ» وما غرض الاستفهام في «مَاذَا أُرِيدُ مِنَ الحَيَاةْ..؟»؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأمر غرضه الدعاء والرجاء — والاستفهام غرضه النفي والرضا التام"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "الأمر للتهديد — والاستفهام للاستنكار والغضب"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "ar",
+                  "v": "كلاهما أسلوب خبري للتقرير"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l4-c1",
+            "u3-l4-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "الأمر الموجّه لله غرضه الدعاء، و«ماذا أريد من الحياة؟» استفهام غرضه النفي والرضا."
+            }
+          ],
+          "explanationAr": "مواطن جمال نص دعاء شاعرة ص ١٢٢."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-u3-grammar",
+      "titleEn": "Section 2: Zanna & Sisters + Hamza on Ya",
+      "titleAr": "ثانياً: ظَنَّ وأخواتها والهمزة على الياء (٨ درجات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-q5",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "irab_stepper",
+          "difficulty": 0.25,
+          "sourcePage": 102,
+          "figureAsset": "art/exam3-unit3-map.svg",
+          "figureAlt": "خريطة النحو والإملاء لتقييم الوحدة الثالثة",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "تأمّلي الخريطة النحوية ثم أعربي الكلمة التي تحتها خط:"
+            }
+          ],
+          "irabSentenceAr": "عَلِمَ الطَّالِبُ الرَّحْمَةَ نُورًا لِلْقُلُوبِ.",
+          "irabTargetWord": "نُورًا",
+          "irabRoleOptions": [
+            "مفعول به ثانٍ",
+            "مفعول به أول",
+            "فاعل",
+            "خبر"
+          ],
+          "irabCorrectRole": "مفعول به ثانٍ",
+          "irabSignOptions": [
+            "منصوب وعلامة نصبه الفتحة",
+            "مرفوع وعلامة رفعه الضمة",
+            "مجرور وعلامة جره الكسرة"
+          ],
+          "irabCorrectSign": "منصوب وعلامة نصبه الفتحة",
+          "irabFullAccepted": [
+            "مفعول به ثان منصوب وعلامة نصبه الفتحة",
+            "مفعول به ثاني منصوب وعلامة نصبه الفتحة",
+            "مفعول به ثان منصوب بالفتحة"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c1"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«نُوراً»: مفعول به ثانٍ منصوب وعلامة نصبه الفتحة الظاهرة."
+            }
+          ],
+          "explanationAr": "«علم» من أفعال اليقين تنصب مفعولين: الرحمةَ (أول) ونوراً (ثانٍ)."
+        },
+        {
+          "itemId": "ex3-q6",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-zanna-sisters",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 103,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "صوّبي الخطأ النحوي في الجملة التالية مع فعل اليقين «وجدتُ»:"
+            }
+          ],
+          "passageTokens": [
+            "وَجَدْتُ",
+            "المخلصون",
+            "محبوبين",
+            "في",
+            "المجتمع"
+          ],
+          "wrongTokenIndex": 1,
+          "acceptedCorrections": [
+            "المخلصين",
+            "المُخْلِصِينَ"
+          ],
+          "supportCorrections": [
+            "المخلصين",
+            "المخلصون",
+            "المخلصان"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c2"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «المخلصين» مفعول به أول منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم."
+            }
+          ],
+          "explanationAr": "نصب جمع المذكر السالم بالياء بعد ظنّ وأخواتها."
+        },
+        {
+          "itemId": "ex3-q7",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "tap_correct",
+          "difficulty": 0.3,
+          "sourcePage": 127,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "من تقييم الوحدة الثالثة ص ١٢٧: صوّبي الخطأ الإملائي في الجملة التالية:"
+            }
+          ],
+          "passageTokens": [
+            "تطل",
+            "مصر",
+            "على",
+            "موانء",
+            "بحرية",
+            "استراتيجية"
+          ],
+          "wrongTokenIndex": 3,
+          "acceptedCorrections": [
+            "موانئ",
+            "مَوَانِئ"
+          ],
+          "supportCorrections": [
+            "موانئ",
+            "موانء",
+            "موانأ"
+          ],
+          "interventionCardIds": [
+            "u3-l2b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "التصويب: «مَوَانِئ» لأن الهمزة المتطرفة سُبقت بحرف مكسور فتُكتب على ياء."
+            }
+          ],
+          "explanationAr": "إملاء تقييم الوحدة الثالثة ص ١٢٧."
+        },
+        {
+          "itemId": "ex3-q8",
+          "lessonId": "u3-l3b",
+          "kcId": "kc-u3-hamza-ya",
+          "format": "dictation",
+          "difficulty": 0.3,
+          "sourcePage": 116,
+          "strictSpelling": true,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي الكلمة الناقصة بالهمزة الصحيحة على الياء:"
+            }
+          ],
+          "dictationSpeechAr": "أَطْلَقَتِ المَدْرَسَةُ مَبَادِئَ الرَّحْمَةِ وَالتَّعَاوُنِ. اكتبي كلمة مَبَادِئ.",
+          "dictationPromptHintAr": "نَتَمَسَّكُ بِمَبَادِ(ـ؟ـ) الخَيْرِ وَالتَّسَامُحِ — اكتبي كلمة «مبادئ» بالهمزة الصحيحة:",
+          "acceptedAnswers": [
+            "مبادئ",
+            "مَبَادِئ",
+            "مَبَادِئَ"
+          ],
+          "dictationWordBank": [
+            "مبادئ",
+            "مبادء",
+            "مبادأ",
+            "مبادؤ"
+          ],
+          "interventionCardIds": [
+            "u3-l3b-c3"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "«مَبَادِئ» — همزة متطرفة على الياء لأن الدال قبلها مكسورة."
+            }
+          ],
+          "explanationAr": "الهمزة المتطرفة على الياء ص ١١٦."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-u3-writing",
+      "titleEn": "Section 3: Written Expression (Humanitarian Stance / Biography)",
+      "titleAr": "ثالثاً: التعبير الكتابي — بطاقة وسيرة ذاتية أو غيرية (٤ درجات)",
+      "marksPerItem": 4,
+      "items": [
+        {
+          "itemId": "ex3-q9",
+          "lessonId": "u3-l2b",
+          "kcId": "kc-u1-autobio",
+          "format": "written_expression",
+          "difficulty": 0.4,
+          "sourcePage": 106,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اكتبي فقرة من سيرتك الذاتية بعنوان «رحلتي مع المواقف الإنسانية» (بضمير المتكلم) تذكرين فيها موهبتك وشعارك الخاص وموقفاً إنسانياً عشتِه أو تعلمتِه:"
+            }
+          ],
+          "writingChecklistAr": [
+            "استخدام ضمير المتكلم (أنا / تعلمتُ / أحبُ)",
+            "ذكر موهبة أو شعار شخصي",
+            "ذكر قيمة إنسانية (الرحمة / التسامح / التعاون)",
+            "خاتمة منظمة وعلامات ترقيم"
+          ],
+          "minWords": 12,
+          "promptHintAr": "أنا طالبة أحب القراءة وشعاري الرحمة والتعاون وقد تعلمت من دروس الحياة أن أساعد الآخرين",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "ضمير المتكلم والذاتية",
+                "any": [
+                  "انا",
+                  "تعلمت",
+                  "احب",
+                  "شعار",
+                  "موهب",
+                  "اسمي",
+                  "نفسي"
+                ]
+              },
+              {
+                "labelAr": "قيمة إنسانية أو موقف",
+                "any": [
+                  "رحم",
+                  "تسامح",
+                  "تعاون",
+                  "مساعد",
+                  "خير",
+                  "محب",
+                  "انسان"
+                ]
+              },
+              {
+                "labelAr": "أثر أو خاتمة",
+                "any": [
+                  "مجتمع",
+                  "حيا",
+                  "قلب",
+                  "مستقبل",
+                  "دائم",
+                  "ختام",
+                  "هدف",
+                  "وطن"
+                ]
+              }
+            ],
+            "modelAnswerEn": "",
+            "modelAnswerAr": "أنا طالبة في الصف الأول الإعدادي، أهوى القراءة والرسم، وشعاري الخاص «بالرحمة والتعاون نرتقي». تعلمتُ أن أساعد المحتاج وأسامح بهدوء ليكون المجتمع دافئاً بالمحبة."
+          },
+          "interventionCardIds": [
+            "u3-l2b-c4"
+          ],
+          "spotlightHintAr": "",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "سيرة ذاتية منظمة بضمير المتكلم تشمل الموهبة والشعار والموقف الإنساني والخاتمة."
+            }
+          ],
+          "explanationAr": "التعبير الكتابي للوحدة الثالثة ص ١٠٦."
+        }
+      ]
+    }
+  ]
+}

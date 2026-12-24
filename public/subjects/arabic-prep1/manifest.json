@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "engineRange": ">=1.0.0",
-  "packId": "arabic-prep1-t1-batch1",
-  "packVersion": 1,
-  "sha256": "arabic-prep1-2026-2027-term1-batch1-verified",
+  "packId": "arabic-prep1-t1-complete",
+  "packVersion": 2,
+  "sha256": "arabic-prep1-2026-2027-term1-complete-verified",
   "subjectId": "arabic-prep1",
   "subjectNameAr": "اللغة العربية — الصف الأول الإعدادي",
   "subjectNameEn": "Prep 1 Arabic (Term 1)",
@@ -22,10 +22,17 @@
       "Arabic_Prep1_Term1_2026_2027_StudentBook__01_UnitChunk_p7-28_150dpi.pdf",
       "Arabic_Prep1_Term1_2026_2027_StudentBook__02_UnitChunk_p29-50_150dpi.pdf",
       "Arabic_Prep1_Term1_2026_2027_StudentBook__03_UnitChunk_p51-72_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__04_UnitChunk_p73-94_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__05_UnitChunk_p95-116_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__06_UnitChunk_p117-138_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_StudentBook__07_UnitChunk_p139-142_150dpi.pdf",
       "Arabic_Prep1_Term1_2026_2027_Assessments__00_TOC_Intro_p1-6_150dpi.pdf",
-      "Arabic_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf"
+      "Arabic_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_Assessments__02_Part_p29-50_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_Assessments__03_Part_p51-72_150dpi.pdf",
+      "Arabic_Prep1_Term1_2026_2027_Assessments__04_Part_p73-74_150dpi.pdf"
     ],
-    "tocHash": "moe-arabic-prep1-t1-2026-2027-b1",
+    "tocHash": "moe-arabic-prep1-t1-2026-2027-complete",
     "verificationStatus": "verified"
   },
   "units": [
@@ -139,19 +146,19 @@
           "lessonId": "u2-l3b",
           "officialOrder": 5,
           "officialTitleVerbatim": "نحو وإملاء وتعبير: أنواع الفعل المعتل · تطبيقات الهمزة على الواو والسيرة الغيرية",
-          "textbookPages": [74, 79],
-          "status": "coming_batch_2",
-          "kcIds": ["kc-u2-mutal-verbs"],
-          "audioFiles": []
+          "textbookPages": [74, 80],
+          "status": "ready",
+          "kcIds": ["kc-u2-mutal-verbs", "kc-u2-hamza-waw", "kc-u2-biography"],
+          "audioFiles": ["audio/u2-l3b-c1.m4a", "audio/u2-l3b-c2.m4a", "audio/u2-l3b-c3.m4a", "audio/u2-l3b-c4.m4a"]
         },
         {
           "lessonId": "u2-l4",
           "officialOrder": 6,
-          "officialTitleVerbatim": "نص شعري: شَبَابُ اليَوْمِ.. صُنَّاعُ الغَدِ (إبراهيم ناجي) + تقييم الوحدة الثانية",
+          "officialTitleVerbatim": "نص شعري: شَبَابُ اليَوْمِ.. صُنَّاعُ الغَدِ (إبراهيم ناجي) + الصور الحسية",
           "textbookPages": [81, 91],
-          "status": "coming_batch_2",
-          "kcIds": ["kc-u2-poem-shabab"],
-          "audioFiles": []
+          "status": "ready",
+          "kcIds": ["kc-u2-poem-shabab", "kc-u2-sensory-images", "kc-u2-shabab-vocab"],
+          "audioFiles": ["audio/u2-l4-c1.m4a", "audio/u2-l4-c2.m4a", "audio/u2-l4-c3.m4a", "audio/u2-l4-c4.m4a"]
         }
       ]
     },
@@ -160,43 +167,61 @@
       "officialOrder": 3,
       "officialTitleVerbatim": "الوحدة الثالثة: مواقف إنسانية",
       "dataFile": "unit-03.json",
-      "status": "coming_batch_2",
+      "status": "ready",
       "lessons": [
         {
           "lessonId": "u3-l1",
           "officialOrder": 1,
           "officialTitleVerbatim": "نص الاستماع: دُرُوسٌ مِنَ الحَيَاةِ",
           "textbookPages": [93, 96],
-          "status": "coming_batch_2",
-          "kcIds": [],
-          "audioFiles": []
+          "status": "ready",
+          "kcIds": ["kc-u3-life-lessons"],
+          "audioFiles": ["audio/u3-l1-c1.m4a", "audio/u3-l1-c2.m4a", "audio/u3-l1-c3.m4a"]
         },
         {
-          "lessonId": "u3-l2",
+          "lessonId": "u3-l2a",
           "officialOrder": 2,
-          "officialTitleVerbatim": "قراءة: رَحْمَةٌ تُدَاوِي وَعِلْمٌ يُضِيءُ (ابن النفيس) + ظن وأخواتها + الهمزة على الياء",
-          "textbookPages": [97, 107],
-          "status": "coming_batch_2",
-          "kcIds": [],
-          "audioFiles": []
+          "officialTitleVerbatim": "قراءة وتذوق: رَحْمَةٌ تُدَاوِي وَعِلْمٌ يُضِيءُ (ابن النفيس) + العلاقات بين الجمل",
+          "textbookPages": [97, 101],
+          "status": "ready",
+          "kcIds": ["kc-u3-ibn-al-nafis", "kc-u3-sentence-relations", "kc-u3-nafis-vocab"],
+          "audioFiles": ["audio/u3-l2a-c1.m4a", "audio/u3-l2a-c2.m4a", "audio/u3-l2a-c3.m4a", "audio/u3-l2a-c4.m4a"]
         },
         {
-          "lessonId": "u3-l3",
+          "lessonId": "u3-l2b",
           "officialOrder": 3,
-          "officialTitleVerbatim": "قراءة: إِنْسَانٌ فِي عَصْرِ التِّكْنُولُوجْيَا + مراجعة النحو + تطبيقات الهمزة والسيرة الغيرية",
-          "textbookPages": [109, 119],
-          "status": "coming_batch_2",
-          "kcIds": [],
-          "audioFiles": []
+          "officialTitleVerbatim": "نحو وإملاء وتعبير: ظَنَّ وَأَخَوَاتُهَا · كتابة الهمزة على الياء · السيرة الذاتية",
+          "textbookPages": [102, 108],
+          "status": "ready",
+          "kcIds": ["kc-u3-zanna-sisters", "kc-u3-hamza-ya", "kc-u1-autobio"],
+          "audioFiles": ["audio/u3-l2b-c1.m4a", "audio/u3-l2b-c2.m4a", "audio/u3-l2b-c3.m4a", "audio/u3-l2b-c4.m4a"]
+        },
+        {
+          "lessonId": "u3-l3a",
+          "officialOrder": 4,
+          "officialTitleVerbatim": "قراءة وتذوق: إِنْسَانٌ فِي عَصْرِ التِّكْنُولُوجْيَا + التفصيل بعد الإجمال",
+          "textbookPages": [109, 112],
+          "status": "ready",
+          "kcIds": ["kc-u3-human-tech", "kc-u3-tafsil-ijmal"],
+          "audioFiles": ["audio/u3-l3a-c1.m4a", "audio/u3-l3a-c2.m4a", "audio/u3-l3a-c3.m4a"]
+        },
+        {
+          "lessonId": "u3-l3b",
+          "officialOrder": 5,
+          "officialTitleVerbatim": "مراجعة شاملة للنحو · تطبيقات الهمزة على الياء · السيرة الغيرية",
+          "textbookPages": [113, 120],
+          "status": "ready",
+          "kcIds": ["kc-u3-grammar-review", "kc-u3-hamza-ya", "kc-u2-biography"],
+          "audioFiles": ["audio/u3-l3b-c1.m4a", "audio/u3-l3b-c2.m4a", "audio/u3-l3b-c3.m4a", "audio/u3-l3b-c4.m4a"]
         },
         {
           "lessonId": "u3-l4",
-          "officialOrder": 4,
+          "officialOrder": 6,
           "officialTitleVerbatim": "نص شعري: دُعَاءُ شَاعِرَةٍ (جليلة رضا) + تقييم الوحدة الثالثة",
           "textbookPages": [121, 129],
-          "status": "coming_batch_2",
-          "kcIds": [],
-          "audioFiles": []
+          "status": "ready",
+          "kcIds": ["kc-u3-poem-dua", "kc-u3-dua-vocab"],
+          "audioFiles": ["audio/u3-l4-c1.m4a", "audio/u3-l4-c2.m4a", "audio/u3-l4-c3.m4a", "audio/u3-l4-c4.m4a"]
         }
       ]
     }
@@ -205,16 +230,44 @@
     {
       "examId": "arabic-prep1-exam1",
       "titleAr": "تقييم الوحدة الأولى الرسمي: أنا مصري",
-      "titleEn": "Unit 1 Official Exam (Ana Masry)",
+      "titleEn": "Unit 1 Official Exam",
       "unitScope": ["unit-01"],
       "dataFile": "exam/arabic-prep1-exam1.json"
     },
     {
       "examId": "arabic-prep1-exam2",
-      "titleAr": "تقييم الوحدة الثانية (الجزء الأول): أصنع مستقبلي",
-      "titleEn": "Unit 2 Part 1 Official Exam",
+      "titleAr": "تقييم الوحدة الثانية الرسمي الكامل: أصنع مستقبلي",
+      "titleEn": "Unit 2 Full Official Exam",
       "unitScope": ["unit-02"],
       "dataFile": "exam/arabic-prep1-exam2.json"
+    },
+    {
+      "examId": "arabic-prep1-exam3",
+      "titleAr": "تقييم الوحدة الثالثة الرسمي: مواقف إنسانية",
+      "titleEn": "Unit 3 Official Exam",
+      "unitScope": ["unit-03"],
+      "dataFile": "exam/arabic-prep1-exam3.json"
+    },
+    {
+      "examId": "arabic-prep1-final-a",
+      "titleAr": "امتحان نهاية الفصل الدراسي الأول (نموذج أ)",
+      "titleEn": "Final Model A",
+      "unitScope": ["unit-01", "unit-02", "unit-03"],
+      "dataFile": "exam/arabic-prep1-final-a.json"
+    },
+    {
+      "examId": "arabic-prep1-final-b",
+      "titleAr": "امتحان نهاية الفصل الدراسي الأول (نموذج ب)",
+      "titleEn": "Final Model B",
+      "unitScope": ["unit-01", "unit-02", "unit-03"],
+      "dataFile": "exam/arabic-prep1-final-b.json"
+    },
+    {
+      "examId": "arabic-prep1-final-c",
+      "titleAr": "امتحان نهاية الفصل الدراسي الأول (نموذج ج)",
+      "titleEn": "Final Model C",
+      "unitScope": ["unit-01", "unit-02", "unit-03"],
+      "dataFile": "exam/arabic-prep1-final-c.json"
     }
   ]
 }

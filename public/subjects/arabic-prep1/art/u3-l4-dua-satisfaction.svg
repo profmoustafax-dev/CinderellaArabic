@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="الرضا التام بحب الله — الأبيات ٧–٨">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="100%" stop-color="#F1F5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="358" height="218" rx="15" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+  <!-- Header kept left of x=268 so top-right Zoom pill (x:276..352) NEVER overlaps -->
+  <rect x="12" y="10" width="252" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="29" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">الرضا التام بحب الله — الأبيات ٧–٨</text>
+  <rect x="12" y="42" width="144" height="18" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="84" y="54.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#4338CA">وحدة ٣ · نص شعري ص ١٢٢</text>
+  
+  <rect x="12" y="64" width="336" height="46" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.6"/>
+  <text x="180" y="84" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.8" font-weight="800" fill="#1E1B4B">وَأَنَا؟ أَنَا يَا رَبِّ جُزْءٌ مِنْ هَوَاكَ وَمِنْ سَنَاهْ</text>
+  <text x="180" y="102" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#4338CA">مَا دُمْتَ أَنْتَ تُحِبُّنِي مَاذَا أُرِيدُ مِنَ الحَيَاةْ..؟</text>
+  
+  <rect x="184" y="118" width="164" height="28" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="266" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#4F46E5">هواك / سناه: <tspan fill="#0F172A" font-weight="700">محبتك (ج: أهواء) / ضوئه</tspan></text>
+
+  <rect x="12" y="118" width="164" height="28" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="94" y="136" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.6" font-weight="800" fill="#059669">أنا جزء من هواك: <tspan fill="#0F172A" font-weight="700">أسلوب خبري يفيد التقرير</tspan></text>
+
+  <rect x="184" y="152" width="164" height="28" rx="9" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.2"/>
+  <text x="266" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.4" font-weight="800" fill="#E11D48">ماذا أريد من الحياة؟: <tspan fill="#0F172A" font-weight="700">استفهام غرضه النفي والرضا</tspan></text>
+
+  <rect x="12" y="152" width="164" height="28" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+  <text x="94" y="170" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="7.4" font-weight="800" fill="#D97706">العاطفة المسيطرة: <tspan fill="#0F172A" font-weight="700">حب الخير والسلام والرضا التام</tspan></text>
+  <rect x="12" y="186" width="336" height="24" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="180" y="201.5" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#92400E">بدأت الشاعرة بالدعاء للآخرين وأخّرت نفسها لآخر بيتين = قمة الإيثار والرضا!</text>
+  
+</svg>
